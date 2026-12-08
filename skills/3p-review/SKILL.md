@@ -128,14 +128,15 @@ subagent's tools, give these readers read-only ones.
   the tree until it returns**, Round 1's mutation checks included: run them once it has returned.
   Round 1 is not settled, and no finding of it is fixed, while the reader is still reading. A Round 1 restarted after a Rework Brief returns does not run it again;
   it gets a fix check.
-- **One fix check per round, on the last round's fixes**, whoever made them, started once your
-  next round's own sections have read those fixes and before you settle that round (RL-10).
+- **One fix check per round, on that round's fixes**, whoever made them, started once your fix review
+  of them is done (*Fixing them yourself*, step 5; on a rework, once the restarted Round 1 has read
+  the code), and settled before your next round settles (RL-10).
   Note where the tree stood when each round began (a commit, or a saved diff), so you can hand it
   exactly the fixes. Start a new one each time, on the fix-check model, under the outside-review
   brief's fence (read-only, findings in its final message), with only: the fixes (their commit
   range, or the working-tree diff since the round began), the findings they were meant to fix, and what the user
   ruled. It answers fixed or not fixed for each, and names anything the fixes broke. What it returns
-  is settled with that round's own findings, as one set; it does not start another fix check. It never replaces your
+  is settled with your next round's findings, as one set; it does not start another fix check. It never replaces your
   round. It is the independent eye on fixes you wrote yourself, which you are the author of and
   cannot review.
 
@@ -359,8 +360,9 @@ paths in two rounds while its requirement has not changed (one fix adding a miss
 not growth): re-derive it from the plan's requirement and put the simpler design to the user beside
 the patched one, in the RL-7 ask, before any edit to it (RL-11). Under `/build-model`, either of
 these that changes the plan is carried as a Build Halt Report instead, as *Plan & Decision Conformance* says. A restart
-at Round 1 after a Rework Brief keeps this review's history, for this and for RL-7; a unit's count starts again from the user's answer about it. Your next round reads the fixes
-before the work moves on or any outside reader sees them, the fix check included.
+at Round 1 after a Rework Brief keeps this review's history, for this and for RL-7; a unit's count starts again from the user's answer about it. The fix review (*Fixing them
+yourself*, step 5) reads the fixes through the lenses before the work moves on or any outside reader
+sees them, the fix check included.
 
 Fixing them yourself is the default, and the only route under `/build-model`, where you are the build model. Otherwise send the work back to the build model when any of these hold:
 
@@ -427,7 +429,8 @@ A brief is executed literally by a model that cannot see what you meant, so a wr
 2. **Investigate before patching.** If the behaviour surprises you, run `/systematic-debugging`. Fix the root cause; a symptom that disappears without explanation is a finding you hid rather than resolved.
 3. **Re-run in widening circles**, per `/test-scope`'s *"`/3p-review` while fixing findings inside a round"* row: the new test, then the impacted or segment suite. The full suite belongs at sign-off, not after every finding. Record which runs you did, at which rung, and what they reported, for the summary.
 4. **Preserve unrelated work.** Do not revert, stash, reformat, or tidy anything outside the scope established at intake. If a fix genuinely requires it, say so in the summary.
-5. **Go back to Part 2, Round N+1.** Re-read from disk, run the full checklist again.
+5. **Review the fixes through the lenses: the fix review (RL-10).** Take the diff this round's fixes made and run each lens over it and what it reaches, one at a time, in order: **impact** (what else calls, reads or depends on what changed: `/existing-mechanisms`' three axes at the depth the fix needs) · **removal** (each deleted line: its job, and where that job lives now) · **logic** (step the fixed code through the cases around each finding, not only the one reported) · **behaviour** (the fixed path, driven where you can drive it) · **business sense** (would a typical user find what the fix does odd) · **proof** (each fix's failing test fails on the revert, checked as *Tests* above asks) · **coherence** (each fix against the code around it, the other fixes, and the plan). One ledger line per lens: what it checked, what it found or that it found nothing; none is skipped. What it finds is settled as one set, the same way, and those fixes get a fix review of their own, until one finds nothing. Only then does the fix check start.
+6. **Go back to Part 2, Round N+1.** Re-read from disk, run the full checklist again.
 
 **Only when zero findings remain (CRITICAL = 0, MAJOR = 0, MINOR = 0), and a deep read that was started has returned or is recorded in the ledger as not having run:** take the sign-off run, then write the final summary, then suggest `/verify-completion`.
 

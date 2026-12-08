@@ -76,7 +76,7 @@ flowchart TD
     subgraph FullReview ["4 · Holistic Review — /3p-review · main model, fresh eyes"]
         R1["Senior Architect persona, fresh eyes<br/>read decision doc → plan → diff<br/>walk the removal table<br/>behaviour · business sense on the built thing<br/>at intake, once: re-derive claims, FULL suite - T4<br/>+ deep read by a fresh subagent, if chosen"] --> R2{"Findings?"}
         R2 -- "fixable in place" --> R3["Fix issues"]
-        R3 --> R4["Re-test<br/>scoped per /test-scope<br/>next round reads the fixes,<br/>then a fresh small model's fix check, if chosen"]
+        R3 --> R4["Re-test<br/>scoped per /test-scope<br/>lens review of the fixes,<br/>then a fresh small model's fix check, if chosen"]
         R4 --> R1
         R2 -- "too many / systemic" --> RB["Rework Brief<br/>a brief is a plan: trace, then verify<br/>back to the build model,<br/>then re-review from Round 1"]
         R2 -- "none" --> R5["Sign-off run<br/>FULL suite - T4,<br/>or cite this review's own"]
@@ -414,7 +414,7 @@ After all build phases, `/3p-review` runs on the **entire change set**.
   dropped. If the harness can start fresh subagents, it asks once which models to use for a
   **deep read** (a reader with none of the build's context, in the first round, judging whether the
   code is right rather than whether it matches the plan) and a cheap **fix check** on each
-  round's fixes, once its own next round has read them. It offers an outside review at sign-off only when no deep read ran, you did not
+  round's fixes, once its own lens review of them is done. It offers an outside review at sign-off only when no deep read ran, you did not
   answer "neither", and the change was not too small to ask about.
 - It lists every unit the diff adds and groups the ones that do the same job. Copies spread
   across files each read fine where they sit, so this is done by inventory, not by reading, and a

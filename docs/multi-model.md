@@ -223,7 +223,7 @@ rewrites half the feature has become its author and can no longer review it.
   and `/3p-review` each offer an outside review of what they just finished, in one line and in two
   forms: a fresh subagent on a model you name, or the brief from `review-lenses` written out for
   you to paste into another tool. `/3p-review` can also run two fresh readers itself: a deep read
-  on a capable model in its first round, and a cheap fix check on each round's fixes, after its own next round has read them. A model that
+  on a capable model in its first round, and a cheap fix check on each round's fixes, after its own lens review of them. A model that
   never heard the reasoning is the best reader for *business sense*, meaning what a typical user
   would find odd. Without a brief it drifts into editing files and filing tickets, answers "do the
   documents agree?" when the question was "is this right?", and pads the answer with what is fine.
