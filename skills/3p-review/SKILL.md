@@ -128,13 +128,14 @@ subagent's tools, give these readers read-only ones.
   the tree until it returns**, Round 1's mutation checks included: run them once it has returned.
   Round 1 is not settled, and no finding of it is fixed, while the reader is still reading. A Round 1 restarted after a Rework Brief returns does not run it again;
   it gets a fix check.
-- **One fix check per round, after that round's fixes**, whoever made them, before your next round.
+- **One fix check per round, on the last round's fixes**, whoever made them, started once your
+  next round's own sections have read those fixes and before you settle that round (RL-10).
   Note where the tree stood when each round began (a commit, or a saved diff), so you can hand it
   exactly the fixes. Start a new one each time, on the fix-check model, under the outside-review
   brief's fence (read-only, findings in its final message), with only: the fixes (their commit
   range, or the working-tree diff since the round began), the findings they were meant to fix, and what the user
   ruled. It answers fixed or not fixed for each, and names anything the fixes broke. What it returns
-  goes into the next round's ledger; it does not start another fix check. It never replaces your
+  is settled with that round's own findings, as one set; it does not start another fix check. It never replaces your
   round. It is the independent eye on fixes you wrote yourself, which you are the author of and
   cannot review.
 
@@ -345,6 +346,21 @@ unless the change depends on it or exposes it; when in doubt it is a Finding (*F
 Follow-ups*). Sites inside the change that repeat the same logic count toward the send-back test
 below: at three or more, the brief's *Systemic* section decides the mechanism and the builder writes
 it, so you stay the reviewer.
+
+**Design the round's fixes as one set before writing any test or code for them (RL-10).** Verify
+each finding, trace each kind to the decision or code that caused it, and decide every fix first:
+findings with one cause take one fix, at the cause; each fix is the simplest change that removes its
+cause, checked against the others and through the impact trace's three axes at the depth it needs
+(for a Rework Brief, *Before you hand it over* runs them, once). Before a fix adds a state, flag, special case or control, take the simpler
+design that could not have the defect. A fix that adds a control or feature the plan did not name
+changes the plan, and goes to the user before it is made. **Stop patching** a unit that has taken
+findings of one kind in three rounds, or that fixes have grown in states, flags, special cases or
+paths in two rounds while its requirement has not changed (one fix adding a missing error path is
+not growth): re-derive it from the plan's requirement and put the simpler design to the user beside
+the patched one, in the RL-7 ask, before any edit to it (RL-11). Under `/build-model`, either of
+these that changes the plan is carried as a Build Halt Report instead, as *Plan & Decision Conformance* says. A restart
+at Round 1 after a Rework Brief keeps this review's history, for this and for RL-7; a unit's count starts again from the user's answer about it. Your next round reads the fixes
+before the work moves on or any outside reader sees them, the fix check included.
 
 Fixing them yourself is the default, and the only route under `/build-model`, where you are the build model. Otherwise send the work back to the build model when any of these hold:
 

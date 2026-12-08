@@ -13,7 +13,7 @@ the one before it cannot. Costs are rough orders of magnitude, to compare the le
 | 5. The driver's check of every build run | After each build-model run | Whoever drives the build: the planner, or a phase driver | Hollow tests, claims the build model did not do, files it should not touch | Driver's time |
 | 6. Mutation check | Once, after the run that wrote the test; again only if that test or its code changes | The driver, never the build model's word | Tests that pass with the code broken | Minutes per mutation |
 | 7. Deep post-build review | Once per `/3p-review`, at its first round (a long build reviewed phase by phase runs one review per phase) | A capable model with none of the build's context (`/3p-review`'s deep read) | Behaviour changes from the main branch, missed rules, design problems in the built code | One to several dollars, growing with the diff |
-| 8. Fix check | After each review round's fixes | The smallest model tier, fresh, given only the fixes and the findings (`/3p-review`'s fix check) | Findings not really fixed; new breakage in the rework | Cents |
+| 8. Fix check | On each review round's fixes, once the reviewer's next round has read them | The smallest model tier, fresh, given only the fixes and the findings (`/3p-review`'s fix check) | Findings not really fixed; new breakage in the rework | Cents |
 | 9. Close gates | End of phase | The planner itself: the full suite, type check, lint, and any mutation nothing first-party has witnessed | Anything the reviews and the driver did not run | The suite's wall time |
 
 Levels 7 and 8 are built into `/3p-review` when the harness can start a fresh subagent on a named

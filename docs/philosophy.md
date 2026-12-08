@@ -166,6 +166,13 @@ builder's. Business sense is judged best by someone who never heard the reasonin
 odd choice looks sensible to the person who knows why it was made. That is why each gate can hand
 its work to another model with a brief.
 
+Most of what a later round finds comes from the last round's fixes, not from the original work. So
+findings that arrive together are fixed as one set, thought through before the first edit, and the reviewer's
+own lenses read the fixes before the work moves on or any outside reviewer reads it. Each fix is the simplest change that
+removes its cause. Answering every finding on its own terms adds a flag here and a special case
+there, and a simple design turns complex with nobody having chosen it; when one part keeps taking
+findings, it is designed again from the requirement rather than patched once more.
+
 ### 10. Brainstorm Decides; the Plan Makes It Concrete
 
 Brainstorm is where you decide what gets built and how: the business decisions first, then the
