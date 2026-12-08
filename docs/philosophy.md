@@ -88,7 +88,7 @@ blind spots; the reviewer does not share them.
 ### 4. Minimize Context Thrash
 
 AI conversations have a finite context window, and loading new context is expensive — both
-in tokens and in the agent's ability to stay coherent. The triage strategy exists to respect
+in tokens and in the agent's ability to stay coherent. The task-selection strategy exists to respect
 this:
 
 - When context is thin, pick **bugs** — small, self-contained, no brainstorm or plan, though review and verification are still owed

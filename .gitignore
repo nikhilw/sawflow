@@ -25,3 +25,6 @@ docs/superpowers-learnings.md
 # Project-scope installs, from ./install.sh . while developing
 .agents/
 .claude/skills/
+
+# graphify index (generated)
+graphify-out/

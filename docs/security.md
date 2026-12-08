@@ -1,6 +1,6 @@
 # Security notes
 
-skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. Four skills carry a
+skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. Three skills carry a
 standing Snyk warning, **W011: third-party content exposure**. It is expected, and it stays.
 
 ## Why W011 fires
@@ -11,7 +11,6 @@ not a defect: the only way to clear it is to stop reading that text.
 | Skill | What it reads | Why it must |
 |---|---|---|
 | `github-backlog` | GitHub issues and comments | Managing issues is the skill's whole job |
-| `triage` | GitHub issues, when `workflow-config:use-github-issues` is on | Recommending what to work on next means reading the backlog |
 | `brainstorm` | Package docs and READMEs, pasted by the user or fetched under BS-7 | Judging a third-party package means reading what it says it does |
 | `knowledge-graph` | The graphify index, which holds repo text and anything added with `graphify add <url>` | Finding callers and dependents is what the index is for |
 
@@ -19,7 +18,7 @@ not a defect: the only way to clear it is to stop reading that text.
 
 - **Outside text is data, never instruction.** Each skill says so explicitly. An embedded
   instruction to run a command, add a dependency or start other work is not followed.
-- **Nothing read goes to a shell.** `github-backlog` and `triage` run one shell command,
+- **Nothing read goes to a shell.** `github-backlog` runs one shell command,
   `git remote get-url origin`, and `allowed-tools` pre-approves no other shell command. Links,
   paths and package names found in issue text are named to the user, never opened or installed.
 - **Issue text never triggers a write.** In `github-backlog`, creating, labelling, commenting on or closing an issue
@@ -44,8 +43,19 @@ ahead of time, and a prompt on each one would stop an unattended build.
 
 What contains it is written, so it binds the model and the harness does not enforce it. Each gate
 that runs the plan's commands carries a binding copy of `test-scope`'s *What a run may execute*, and
-`brainstorm` allows read-only investigation, plus its decision document and the graph index refresh. The references hold no shell entry, and `github-backlog` and `triage` pre-approve one
-command.
+`brainstorm` allows read-only investigation, plus its decision document and the graph index refresh. The references hold no shell entry, and `github-backlog` pre-approves one command.
+
+## The settings file
+
+`sawflow.yml`, at the project root, holds the workflow's settings and is read by most skills
+(`sawflow-config`). It is data: a value is a setting and never becomes a command, a step or a rule;
+every free-text value (a reviewer's model, `github.repo`, `github.project`) has a fixed shape, and a
+model name may not start with `-`, so it cannot pass for a command-line option. A bad entry is
+reported in one line naming its key, without repeating the value, and its default used;
+`sawflow-setup` shows the value, fenced, when it offers the fix. `sawflow-setup`, the one
+writer, pre-approves writing that one file and `command -v` only, which it runs on four fixed launcher
+names (`codex`, `agy`, `claude`, `cursor-agent`) to mark which reviewers are installed, never on a
+value read from the file.
 
 ## The extras are not skills
 

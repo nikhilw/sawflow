@@ -60,6 +60,11 @@ into your agent's skills directory.
 > If you already have the upstream one, remove it yourself; `./install.sh` never installs it and
 > never deletes it, and `/verify-completion` is still the gate.
 
+> **Upgrading: `workflow-config` and `triage` are gone.** `workflow-config` is now `sawflow-setup`,
+> and settings live in `sawflow.yml` instead of agent memory; `triage` was removed. `./install.sh`
+> deletes the old copies it installed. If you installed with `npx skills`, remove those two
+> yourself, then run `/sawflow-setup` once: it offers to copy your old settings from memory.
+
 ---
 
 ## The skills
@@ -69,7 +74,7 @@ into your agent's skills directory.
 | Skill | Source | Description |
 |---|---|---|
 | `agentic-workflow` | this project | Orchestrates the full development lifecycle |
-| `workflow-config` | this project | Configure preferences — TDD/BDD, caveman brevity, GitHub issues |
+| `sawflow-setup` | this project | Set this project's settings in `sawflow.yml`: TDD/BDD, caveman brevity, GitHub issues, outside reviewers |
 | `brainstorm` | this project | Explore approaches, challenge the design, estimate impact, produce decision documents |
 | `decision-summary` | this project | Plain-words summary of what has been decided, from what you get and how it works. Any time; changes nothing |
 | `write-plan` | this project | Write phased implementation plans |
@@ -83,7 +88,7 @@ into your agent's skills directory.
 | `existing-mechanisms` | this project | Shared reference: the eight questions about what the codebase already does, and the self-duplication inventory that catches a change duplicating its own code. Not invoked directly |
 | `review-lenses` | this project | Shared reference: the review perspectives, which gate runs each, and the outside-review brief. Not invoked directly |
 | `knowledge-graph` | this project | Shared reference: how to query a graphify index and what an answer is worth; loaded only when graphify is installed |
-| `triage` | this project | Recommend the next task, minimizing context thrash |
+| `sawflow-config` | this project | Shared reference: how every skill reads `sawflow.yml`, its keys and defaults, and what to do about a bad entry. Not invoked directly |
 | `github-backlog` | this project | Maintain features and bugs on GitHub |
 | `test-driven-development` | [superpowers](https://github.com/obra/superpowers) | RED-GREEN-REFACTOR discipline |
 | `systematic-debugging` | [superpowers](https://github.com/obra/superpowers) | Systematic 4-phase root cause investigation |
@@ -101,6 +106,8 @@ Installed, but not part of the workflow.
 | Skill | Why it is gone |
 |---|---|
 | `verification-before-completion` | Replaced by `verify-completion`, which does everything it did and adds the requirements tick-off and the drift audit. No longer pulled or installed; `pull-superpowers.sh` removes a stale copy from this repo, and an installed copy is yours to remove. The one upstream reference to it, in `systematic-debugging`'s related-skills list, is rewritten to `/verify-completion` at pull time. |
+| `workflow-config` | Renamed `sawflow-setup`; settings moved from agent memory to `sawflow.yml`. `./install.sh` removes an installed copy; with `npx skills`, remove it yourself. |
+| `triage` | Removed, at the owner's call: it was not in use. `./install.sh` removes an installed copy; with `npx skills`, remove it yourself. |
 
 ---
 
@@ -193,8 +200,9 @@ installs go through `npx skills` above. Tested on Linux.
 It copies every skill directory into `<project-dir>/.agents/skills/`, the common directory, and
 links each from `<project-dir>/.claude/skills/` with a relative link. An entry already in
 `.claude/skills/` that is not its link is left alone and named. For another agent, symlink that
-agent's skills directory entries to `.agents/skills/<name>`. A retired skill is never installed,
-and an installed copy of one is never removed, because it may have come from superpowers. Re-run it
+agent's skills directory entries to `.agents/skills/<name>`. A retired skill is never installed. An installed copy of an upstream one
+(`verification-before-completion`) is never removed, because it may have come from superpowers;
+one this repo wrote and dropped (`workflow-config`, `triage`) is removed, link included. Re-run it
 after pulling a newer version of this repo; the copies do not follow it.
 
 `--link` points each `.agents/skills/<name>` at this repo's `skills/<name>` instead of copying it,

@@ -27,6 +27,17 @@ RETIRED_SKILLS=(
     verification-before-completion
 )
 
+# Skills this repo wrote and no longer ships. Nothing else provides them, so installing
+# (and --remove) deletes an installed copy, and its link when the link is the one this
+# script made.
+#
+# workflow-config: renamed to sawflow-setup; settings moved from agent memory to sawflow.yml.
+# triage: removed.
+OWN_RETIRED_SKILLS=(
+    workflow-config
+    triage
+)
+
 # Every skill directory under skills/, minus anything retired. A retired skill can
 # still be sitting in skills/ from an older pull.
 discover_skills() {
@@ -46,12 +57,30 @@ link_target() {
     echo "../../.agents/skills/$1"
 }
 
+# Delete installed copies of OWN_RETIRED_SKILLS from one project.
+remove_own_retired() {
+    local common="$1/.agents/skills"
+    local claude="$1/.claude/skills"
+    local skill link
+    for skill in "${OWN_RETIRED_SKILLS[@]}"; do
+        link="${claude}/${skill}"
+        if [ -L "$link" ] && [ "$(readlink -- "$link")" = "$(link_target "$skill")" ]; then
+            rm -- "$link"
+        fi
+        if [ -e "${common}/${skill}" ] || [ -L "${common}/${skill}" ]; then
+            rm -rf -- "${common:?}/${skill}"
+            echo "  removed retired ${skill}"
+        fi
+    done
+}
+
 install_skills() {
     local project="$1"
     local common="${project}/.agents/skills"
     local claude="${project}/.claude/skills"
     local skill dst link count=0
     mkdir -p "$common" "$claude"
+    remove_own_retired "$project"
 
     while read -r skill; do
         [ -n "$skill" ] || continue
@@ -107,6 +136,7 @@ remove_skills() {
             count=$((count + 1))
         fi
     done < <(discover_skills)
+    remove_own_retired "$project"
 
     echo "Removed ${count} skills from ${common}, and their links in ${claude}."
 }

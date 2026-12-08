@@ -230,6 +230,8 @@ rewrites half the feature has become its author and can no longer review it.
   [Driving agy as the plan and code reviewer](extras/driving-agy-as-plan-and-code-reviewer.md) is
   a worked example. The other
   recipes in [extras](extras/) cover Codex, a Claude CLI reviewer, and which model runs which review.
+  `sawflow.yml` names each gate's reviewers, or turns outside review off
+  ([configuration](configuration.md#outside-reviewers-reviewers)).
 - **Never put a secret in the plan.** The plan file is committed and read by every
   downstream model and tool. `/write-plan` requires credentials to appear as
   `<from env: API_KEY>` — a named source, never a value.

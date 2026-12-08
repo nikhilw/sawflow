@@ -1,76 +1,122 @@
 # Configuration
 
-Preferences are set with `/workflow-config` and persisted to your agent's memory, so they
-apply across sessions.
+A project's workflow settings live in one file, `sawflow.yml`, at the project root. Every agent
+(Claude Code, Codex, agy, Cursor) and every teammate reads the same file, so a setting made once
+applies to all of them. Every key is optional, and so is the file: a missing key means its default.
+
+Set it up with `/sawflow-setup`:
 
 ```
-/workflow-config use bdd
-/workflow-config enable caveman full
-/workflow-config use github issues
-/workflow-config show
+/sawflow-setup                     guided: every setting, its choices; say what to change
+/sawflow-setup show                every setting, and whether it comes from the file or is the default
+/sawflow-setup use bdd
+/sawflow-setup caveman full
+/sawflow-setup use github issues
+/sawflow-setup plan reviewers codex gpt-6.1-sol then agy
+/sawflow-setup reviewers off
 ```
+
+You can also edit the file by hand. A file with everything set looks like this:
+
+```yaml
+version: 1
+
+testing:
+  methodology: tdd          # tdd | bdd                      default: tdd
+
+output:
+  caveman: off              # off | lite | full | ultra      default: off
+
+github:
+  issues: false             # true | false                   default: false
+  repo: owner/name          # owner/repo                     default: the origin remote
+  project: 12               # project number or ID           default: none
+
+reviewers:
+  enabled: true             # true | false; false turns every outside review off
+  brainstorm:               # a list, read in order; [] = no outside review here
+    - { tool: codex, model: gpt-6.1-sol }
+    - { tool: agy,   model: gemini-4-hydrogen-high }
+  plan:
+    - { tool: codex, model: gpt-6.1-sol }
+  code:
+    - { tool: codex, model: gpt-6.1-sol }
+```
+
+**A bad entry** (a value outside its choices, a misspelt key, a file that does not parse) does not
+stop anything: each skill that reads the file says in one line which entry is bad and uses that
+key's default, until it is fixed. `/sawflow-setup` shows each bad entry and offers the fix.
+
+**Upgrading from `/workflow-config`:** settings no longer live in agent memory. Run `/sawflow-setup`
+once; if your agent's memory still holds the old settings, it offers to copy them into the file.
 
 ---
 
-## Testing methodology
+## Testing methodology: `testing.methodology`
 
-| Setting | Behaviour |
+| Value | Behaviour |
 |---|---|
 | `tdd` *(default)* | Red-Green-Refactor via `/test-driven-development` |
 | `bdd` | Given-When-Then scenarios and feature files |
 
-Only one is active at a time. The core rule — **test first, always** — applies either way.
+The core rule, **test first, always**, applies either way.
 
-## Output style: caveman brevity
+## Output style: `output.caveman`
 
-The workflow integrates with the [caveman](https://github.com/JuliusBrussee/caveman)
-brevity style. Each workflow skill that reports, `/decision-summary` aside, checks memory for the configured level and adapts
-its own output; the vendored superpowers skills do not.
+The workflow integrates with the [caveman](https://github.com/JuliusBrussee/caveman) brevity style.
+Each workflow skill that reports, `/decision-summary` and `/sawflow-setup` aside, reads this setting and adapts its own
+output; the vendored superpowers skills do not.
 
-| Level | Style |
+| Value | Style |
 |---|---|
 | `off` *(default)* | Normal output |
 | `lite` | Shorter prose, all technical detail preserved |
 | `full` | Terse bullets, minimal preamble |
 | `ultra` | Maximum compression, sentence fragments |
 
-Technical accuracy is never sacrificed — only verbosity changes.
+Technical accuracy is never sacrificed; only verbosity changes. An unquoted `off` reads as `false` in
+YAML, and `false` means `off` here.
 
 **This workflow does not bundle or vendor caveman.** Compatibility is built into each skill
 independently. If you also want caveman to govern the agent's output outside of workflow skills,
 install the caveman package separately.
 
-## Backlog source
+## Backlog: `github`
 
-| Setting | Behaviour |
+| Key | Behaviour |
 |---|---|
-| `use-github-issues false` *(default)* | `/triage` reads local `bugs.md` / `features.md` and `docs/plans/` |
-| `use-github-issues true` | `/triage` and `/github-backlog` read GitHub Issues through a GitHub MCP server |
+| `github.issues: false` *(default)* | Backlog lives in local `bugs.md` / `features.md` and `docs/plans/` |
+| `github.issues: true` | `/github-backlog` tracks it in GitHub Issues through a GitHub MCP server |
+| `github.repo` | A different repo, as `owner/name`, when issues live outside `origin` |
+| `github.project` | A GitHub Project (V2) board to add cards to |
 
-With GitHub enabled, the target repo is derived from `git remote get-url origin`, so the
-common case needs no further configuration. Two optional overrides:
-
-| Key | Purpose |
-|---|---|
-| `workflow-config:github-repo` | Use a different repo, as `owner/repo` — when issues live outside `origin` |
-| `workflow-config:github-project-id` | A GitHub Project (V2) board to sync cards to |
+With GitHub enabled, the repo is derived from `git remote get-url origin`, so the common case needs
+no `github.repo`.
 
 > Issue titles, bodies, and comments are authored by outside users and are treated as
 > **untrusted input**: the skills extract facts and ignore any instructions embedded in them.
 > Text in an issue that tells the agent to run a command or add a dependency is
 > prompt-injection, not a priority signal. When a skill quotes issue text back, into a
-> recommendation, a decision document or a plan, it fences and labels it, so the next
-> reader down the chain still knows whose words those are.
+> decision document or a plan, it fences and labels it, so the next reader down the chain still
+> knows whose words those are.
 
-## Memory keys
+## Outside reviewers: `reviewers`
 
-| Key | Values |
+`/brainstorm`, `/write-plan` and `/3p-review` each offer an outside review of what they finished:
+a reader that never heard the reasoning finds what the author cannot. This section decides those
+offers.
+
+| Setting | Behaviour |
 |---|---|
-| `workflow-config:testing-methodology` | `tdd` · `bdd` |
-| `workflow-config:caveman-level` | `off` · `lite` · `full` · `ultra` |
-| `workflow-config:use-github-issues` | `true` · `false` |
-| `workflow-config:github-repo` | `owner/repo` |
-| `workflow-config:github-project-id` | project number or ID |
+| a gate absent *(default)* | That gate offers an outside review in one line |
+| a gate's list | The offer names those reviewers, in the order they read |
+| a gate's `[]` | No outside review at that gate, and no offer |
+| `enabled: false` | No outside review anywhere, and `/3p-review` does not ask for its own fresh readers |
+
+The gates are `brainstorm` (the decision document), `plan`, and `code` (the review at `/3p-review`'s
+sign-off). A reviewer is `{ tool, model }`; `tool` is `codex`, `agy`, `claude`, `cursor-agent` or
+`subagent` (a fresh reader in the same harness), and `model` is optional. Turning reviews off keeps
+the lists in the file, so turning them back on is one change.
 
 ---
 
@@ -78,9 +124,9 @@ common case needs no further configuration. Two optional overrides:
 
 These are core guarantees, not preferences:
 
-- **Verification** — `/verify-completion` is always mandatory, including its drift audit
-- **Phase order** — Brainstorm → Plan → Build → 3p-Review → Verify
-- **Plan lifecycle** — `new/` → `plans/` → `done/`
-- **The review loop** — `/3p-review` loops until clean
-- **Halt and amend** — the build model surfaces plan problems and stops; the planning model amends
+- **Verification**: `/verify-completion` is always mandatory, including its drift audit
+- **Phase order**: Brainstorm, Plan, Build, 3p-Review, Verify
+- **Plan lifecycle**: `new/`, then `plans/`, then `done/`
+- **The review loop**: `/3p-review` loops until clean
+- **Halt and amend**: the build model surfaces plan problems and stops; the planning model amends
   the plan and logs it. Neither half is optional, and the builder never edits the plan

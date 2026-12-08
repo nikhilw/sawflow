@@ -48,7 +48,8 @@ globally and define the development lifecycle:
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
 - `review-lenses` : the perspectives every review looks through, which gate runs which, and the outside-review brief
-- `/triage` — recommend the next task, minimizing context thrash
+- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, GitHub issues, outside reviewers)
+- `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 
 Startup default: load `agentic-workflow` at startup.
 
@@ -127,8 +128,8 @@ under pressure; absolutes do not.
 - Staged plans: `docs/plans/new/`
 ```
 
-`/triage` reads these. If you use GitHub issues instead, enable it once with
-`/workflow-config use github issues` and `/triage` will read the issue tracker.
+If you use GitHub issues instead, enable it once with `/sawflow-setup use github issues`, and
+`/github-backlog` tracks the backlog in the issue tracker.
 
 ---
 
@@ -157,7 +158,8 @@ globally and define the development lifecycle:
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
 - `review-lenses` : the perspectives every review looks through, which gate runs which, and the outside-review brief
-- `/triage` — recommend the next task, minimizing context thrash
+- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, GitHub issues, outside reviewers)
+- `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 
 Startup default: load `agentic-workflow` at startup.
 

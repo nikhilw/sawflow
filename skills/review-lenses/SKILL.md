@@ -184,7 +184,12 @@ it does not know why anything was decided, so it sees the result the way a newco
 different model from yours also misses different things. Every gate that finishes a reviewable
 artifact (a decision document, a plan, a build) offers the owner an outside review in one line,
 once per artifact, in one of two forms. `/3p-review` skips the offer in the cases its *Fresh
-readers* section names, such as when its own deep read already ran.
+readers* section names, such as when its own deep read already ran. **`sawflow.yml` decides the
+offer** (`/sawflow-config`), read just before it: `reviewers.enabled: false`, or `[]` for this gate
+(`brainstorm`, `plan`, `code`), means no offer; a list for this gate means the offer names those
+reviewers, in their order, and asks only whether to run them, never which model: a `subagent` entry
+is started here on its model, and the brief is written out once for the others; no entry means the
+offer as below.
 
 - **A reviewer started here**, when your harness can start a subagent with none of this
   conversation on a model you name. The offer asks which model; suggest one other than yours. The

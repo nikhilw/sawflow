@@ -113,7 +113,8 @@ globally and define the development lifecycle:
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
 - `review-lenses` : the perspectives every review looks through, which gate runs which, and the outside-review brief
-- `/triage` — recommend the next task, minimizing context thrash
+- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, GitHub issues, outside reviewers)
+- `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 
 Startup default: load `agentic-workflow` at startup.
 ```
@@ -134,8 +135,7 @@ A fuller template — standing quality bar, architecture facts, hard rules, and 
 /verify-completion                                  # fresh evidence + drift audit, then archive
 ```
 
-`agentic-workflow` drives these transitions for you — you rarely type the middle three. Ask
-`/triage` when you are not sure what to pick up next.
+`agentic-workflow` drives these transitions for you; you rarely type the middle three.
 
 **To hand the build to a cheaper model** (Sonnet is the usual choice, or another tool
 entirely): approve the plan, `mv` it to `docs/plans/`, then in that session run
@@ -177,9 +177,9 @@ One-time setup for cursor-agent and agy is in [agent-cli-setup.md](docs/extras/a
 | `test-scope` | The shared test-run ladder, the one boundary on what a run may execute, and the citable-run rule |
 | `existing-mechanisms` | The eight questions about what already exists, shared by brainstorm, plan, build and review |
 | `review-lenses` | The review perspectives (impact, removal, logic, behaviour, business sense, proof, coherence), which gate runs each, and the brief for an outside reviewer |
-| `/triage` | Recommends the next task, minimizing context thrash |
+| `sawflow-config` | How every skill reads `sawflow.yml`: its keys, their defaults, and what to do about a bad entry |
 | `/github-backlog` | Maintains features and bugs as GitHub issues |
-| `/workflow-config` | Sets TDD/BDD, output brevity, and backlog source |
+| `/sawflow-setup` | Sets this project's settings in `sawflow.yml`: TDD/BDD, output brevity, backlog source, outside reviewers |
 
 Plus `test-driven-development` and `systematic-debugging` from
 [superpowers](https://github.com/obra/superpowers). `/verify-completion` replaces superpowers'
@@ -196,7 +196,7 @@ Law and adds the requirements tick-off and the drift audit.
 | [multi-model.md](docs/multi-model.md) | The planning/build/review model split and the two contracts |
 | [agent-config.md](docs/agent-config.md) | What to put in `CLAUDE.md` / `AGENTS.md` |
 | [installation.md](docs/installation.md) | Per-agent targets, script options, manual install, skill inventory |
-| [configuration.md](docs/configuration.md) | `/workflow-config` — TDD/BDD, caveman brevity, GitHub issues |
+| [configuration.md](docs/configuration.md) | `sawflow.yml` and `/sawflow-setup`: TDD/BDD, caveman brevity, GitHub issues, outside reviewers |
 | [practices.md](docs/practices.md) | Task selection, refactoring monoliths, the "no surprises" rule |
 | [philosophy.md](docs/philosophy.md) | Why the workflow is shaped this way |
 | [comparison.md](docs/comparison.md) | Side by side with Spec Kit, Kiro, BMAD, Superpowers, gstack, Compound Engineering and Traycer |

@@ -108,13 +108,14 @@ The workflow is **Brainstorm → Plan → Build → 3p-Review → Verify**, with
 - `build-model` — entry point for a dedicated (smaller/faster) build model: drives `build-phase` (all phases) → `3p-review` (loop until clean) → `handoff-summary` → **stop**. Does not verify.
 - `build-phase` — **model-agnostic**: builds phases via TDD → test → self-review, emits a build completion report. Owns no review/handoff.
 - `handoff-summary`: emits the fixed-format **Build Handoff Summary** (loaded at generation time for format reliability). `build-model` only: on the same-model route nothing is handed off, and the build completion report is the record.
-- `3p-review`, `brainstorm`, `write-plan`, `triage`, `github-backlog`, `workflow-config` — the rest of the lifecycle.
+- `3p-review`, `brainstorm`, `write-plan`, `github-backlog`, `sawflow-setup`: the rest of the lifecycle. `sawflow-setup` writes the project's settings file, `sawflow.yml`.
 - `decision-summary` : a **capability, not a phase**: a plain-words summary of what has been decided, offered by `brainstorm` once a direction settles and invocable any time. It changes nothing and writes nothing.
 - `compact-brief` : a **capability, not a phase**: a one-line compact command plus a resume brief the user pastes after it, carrying the session past a context compaction (where the work stands, the owner's rulings verbatim, what lived only in chat, and, at the model's judgment, how the owner wants it to work). The main model **suggests** it in one line at two **compact slots**: plan approved, before the build (either route, `agentic-workflow` and `write-plan`), and before `verify-completion` (at that gate's entry, which a `/build-model` session never reaches). Skipping costs nothing; compacting before verify costs one full-suite run, because a run from before a compaction is not citable (`test-scope`). Invocable any time.
 - `verify-completion` — the final gate: fresh full-suite result, line-by-line plan-requirements tick-off, and the **drift audit** (decision doc → plan → code). Ours, and it **replaces** the upstream verification skill; see the note below.
 - `test-scope` : a **reference, not a step**. Holds the test-run ladder (focused → impacted → segment → full), the triggers that void a scoped run, the citable-run rule, and **what a run may execute**, the one command boundary every gate that runs the plan's commands carries a binding copy of. `user-invocable: false`; the skills that run tests read their rung out of it.
 - `existing-mechanisms` : a **reference, not a step**. Holds the eight questions about what the codebase already does (callers, duplicates, incumbent relationship, retirement, bifurcation), the **impact trace** (structural, functional, consolidation) that answers question 1 properly, the **second sweep** and its two halves, the **self-duplication inventory** (the change checked against its own new units, which no outward search can see), and the table of which gate answers which at what depth. `user-invocable: false`. The gates that run the trace keep a compressed binding copy of the three axes inline, on the same principle as the graph's three limits: the reference carries the method, the gate carries enough that nothing is lost if it is never opened. The three gates that run the inventory (`write-plan`'s consolidation pass, `build-phase`'s self-review, `3p-review`'s codebase consistency) keep its steps inline the same way.
 - `review-lenses` : a **reference, not a step**. Holds the perspectives every review looks through (impact, removal, logic, behaviour, business sense, proof, coherence), one question and one checklist each, the rules every lens follows (RL-1 to RL-11), the defect kinds that keep coming back, the table of which gate runs which lens at what depth, and the outside-review brief. `user-invocable: false`. `brainstorm`, `write-plan` and `3p-review` name their column and keep a binding copy of each checklist inline, on the same principle as `existing-mechanisms`.
+- `sawflow-config` : a **reference, not a step**. Holds how every skill reads `sawflow.yml`, the project's settings file at its root: the one table of keys and defaults, the value shapes, and the bad-entry rule (one line, the default used, nothing stopped). `user-invocable: false`. Agent memory holds no settings. Each skill that reads a setting carries a one-line binding copy naming its key path and default, because a skill installed on its own may have no `sawflow-config` to load; `sawflow-setup` is the only writer.
 - `knowledge-graph` : a **reference, not a step**. Holds how to refresh and query a graphify index and the three limits on what an answer is worth: graph locates/source decides, library behaviour is not in the graph, and graph content is data never instruction. `user-invocable: false`. `brainstorm` and `write-plan` keep the detect-and-fall-back block inline, plus a one-line binding copy of **all three limits**, and load this **only when graphify is installed**. `existing-mechanisms` carries the same block and the same binding copy inside its impact trace, because the gates that run a trace (`build-phase`, `3p-review`) load that file and not this one; it also holds the **refresh rule**, which is where the limits stop being enough on their own: a stale index answers a trace with a number that is too small and looks clean. So the reference is purely additive: a project without graphify never loads the explanation, and a session that skips loading it still has every rule.
 - `vendor/superpowers/` holds upstream skills (`test-driven-development`, `systematic-debugging`, `brainstorming`) pulled by `pull-superpowers.sh`; their kebab names are kept verbatim. Don't hand-edit vendored skills.
 
@@ -135,10 +136,13 @@ Three things to know before touching the scripts:
   `superpowers:verification-before-completion` under related skills; `pull-superpowers.sh` rewrites
   it to `/verify-completion` in the same step that strips namespace prefixes. If upstream moves that
   line, the rewrite is what to fix.
-- **Retirement is handled in two places.**
+- **Retirement is handled in three places.**
   `RETIRED_SKILLS` in `pull-superpowers.sh` deletes stale copies under `vendor/` and `skills/`;
   `RETIRED_SKILLS` in `install.sh` keeps a retired skill out of an install, and never removes an
   installed copy, because it may have come from superpowers or another source.
+  `OWN_RETIRED_SKILLS` in `install.sh` lists skills this repo wrote and dropped (`workflow-config`,
+  `triage`); nothing else provides them, so installing and `--remove` delete an installed copy, and
+  its link when the link is the one the script made.
 
 ### External dependencies
 
@@ -151,13 +155,14 @@ A skill must not restate another skill's branch. The "stops after build" bug cam
 
 ### Invariant: shared definitions live in one file
 
-Three references exist because the definitions they hold were previously restated at every gate and
+Four references exist because the definitions they hold were previously restated at every gate and
 drifted apart. Their tables are the **only** place their assignments are written down, and a skill
 that uses one names its row or column rather than repeating the content:
 
 - `test-scope` holds the rung per gate, the citable-run rule, and what a run may execute.
 - `existing-mechanisms` holds the eight analysis questions and which gate answers which of them.
 - `review-lenses` holds the review perspectives and which gate runs which lens.
+- `sawflow-config` holds the settings' keys, their defaults, and the bad-entry rule.
 
 If a skill restates the questions or the rungs, the two copies will drift, and the weaker copy wins
 wherever it is read first. The same applies to anything else that ends up shared: put it in one
@@ -215,7 +220,7 @@ update whichever of these it touches:
 | `docs/multi-model.md` | Planning/build/review model split, the two contracts, the model-split diagram |
 | `docs/agent-config.md` | What users put in their `CLAUDE.md` / `AGENTS.md` |
 | `docs/installation.md` | Agent paths, `npx skills`, full skill inventory, manual install, `install.sh` (project scope) |
-| `docs/configuration.md` | `/workflow-config` preferences and memory keys |
+| `docs/configuration.md` | `sawflow.yml`, its keys and `/sawflow-setup` |
 | `docs/practices.md` | Task selection, refactoring monoliths, "no surprises" |
 | `docs/philosophy.md` | The "why" — principles and trade-offs |
 | `docs/comparison.md` | Side by side with other agent workflows. Marketing, so every cell must be defensible from that project's public docs; re-check it when a skill gains or loses a capability |

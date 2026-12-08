@@ -8,8 +8,7 @@ handling work that does not fit a single feature.
 ## Task selection: bugs vs. features
 
 Not all work is equal, and your available resources — tokens, time, mental energy — should
-decide what you pick up next. This is deliberate triage, not procrastination. `/triage`
-implements it.
+decide what you pick up next. This is deliberate triage, not procrastination.
 
 **When tokens or context are low → pick bugs.** Bug fixes are small, well-scoped, and
 self-contained. They need minimal brainstorming and usually fit in one conversation. When
