@@ -319,7 +319,7 @@ say plainly what departed from what, and stop. Then:
 ```markdown
 ## Amendments
 ### YYYY-MM-DD — [what changed]  *(found at verification, accepted by the human)*
-- **Supersedes:** [the decision or consequence in this document, quoted so the original is legible]
+- **Supersedes:** [every decision, consequence or earlier amendment in this document it contradicts, each quoted so the original is legible; search the document for the mechanism's names first]
 - **Now:** [what was actually built]
 - **Because:** [what the build or the plan found that the decision did not know]
 - **Owner's words:** [verbatim]

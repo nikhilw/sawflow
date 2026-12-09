@@ -102,6 +102,8 @@ The moment you spot a technical, architectural, or practical problem with the pl
 2. **Propose a fix** — the concrete alternative you'd recommend, and what it costs. Don't just report a blocker.
 3. **Halt that phase.** Do not build the thing you believe is wrong while waiting, and do not quietly build your alternative instead — the plan is a contract, and unilaterally amending it is exactly the drift the workflow exists to prevent.
 
+**A rule whose letter would defeat its purpose here is the same kind of halt** (WP-19, AW-31), whether the plan, the workflow or the owner gave it: give both readings and stop. A gate's own rules are not among them; they apply as written.
+
 **A defect in the code you are porting is the same kind of halt.** When the plan says behaviour does not change and you find the old code wrong, do not copy the defect silently and do not fix it on your own. Halt with what it does, its effect, and its callers; the owner decides whether it is fixed now (a plan amendment) or kept as it is (an overrule, which you record; filing it is theirs).
 
 The user decides: send it to the planning model to amend, or overrule you and have it built as planned. "The plan said so" is not a defence for shipping something you knew was wrong — you are expected to have judgment and to use it. Raising a real design problem mid-build is a success of the process, not an interruption of it. Either way the outcome is recorded: an amendment ID, or an overrule you note in the phase report so it reaches the handoff.

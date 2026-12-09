@@ -248,6 +248,10 @@ explicit."
   carries it. The contracts pass walks that mapping line by line. Before approval, a difference from the
   decision document is a question for the owner rather than a departure — departures are only what
   is left standing after they have answered
+- A **Guarantees** table for a port, migration or refactor: each thing the old code guarantees, the
+  mechanism that gives it today and the one that will give it here, and the phase that builds it. The
+  decision document lists the guarantees, apart from how they are given today, and each one names
+  the phase that builds it
 - A **removal table** whenever the plan takes anything out: one row per removal, naming what it
   did, what replaces it, and what is lost. A blank replacement cell is a capability the plan is
   giving up, and that is the owner's call to make, not a detail to discover in the diff

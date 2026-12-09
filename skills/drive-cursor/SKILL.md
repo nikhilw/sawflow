@@ -76,7 +76,8 @@ implementation, surface them and halt, instead of pushing through or working aro
 
 If the plan cannot be followed as written, halt and report. Do not build a workaround
 inside the files the plan does name. A plan gap is mine to fix, not yours to route around.
-Size is never a reason to halt; halt only when the plan cannot be followed as written.
+Size is never a reason to halt; halt only when the plan cannot be followed as written, or when
+a plan rule's letter would defeat its stated purpose here.
 
 Do not modify any file the plan does not name.
 
@@ -92,7 +93,9 @@ Run one test suite at a time. Do not commit; the reviewer commits.
 Here is the plan file, build phases <N to M>: <plan file path>
 ```
 
-Add your code-style skill to the load list if you have one. Keep the halt lines although the skills
+If your project has a clean-code skill for a language the phases touch, add each to the load list. A prompt never replaces
+the build model's own review with "stop and report": `/build-model` runs its self-review and
+`/3p-review`, and a prompt that cuts them removes the gates the build is paid for. Keep the halt lines although the skills
 carry them too: the prompt is the only instruction you can be certain arrived.
 
 ### Safety before you launch
@@ -190,6 +193,11 @@ fix that.
   history every turn. Resume a batch's session only for its own reworks. On a short plan, resuming across
   two or three batches is fine.
 - **An atomic phase gets its own batch**: a cutover that deletes modules or drops columns.
+- **Before each batch after the first, the plan's reviewers read that batch's phases**, with every
+  amendment since approval: `sawflow.yml`'s `reviewers.plan` list, run as at approval
+  (`/review-lenses`, *Running a configured list*). With no list, or with `reviewers.enabled` false,
+  `off` or `no`, skip it. Reviews at this point have
+  found real defects in plans that had passed every plan pass.
 - **Every batch prompt tells it to re-read the plan file**, because a resumed thread carries the
   conversation, not the file.
 - **Batches do not overlap.** Say which earlier phases you verified, so finished work is not rebuilt.

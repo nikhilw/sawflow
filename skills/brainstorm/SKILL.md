@@ -433,6 +433,11 @@ is a thing a later reader can see.]
 
 **What would reverse this decision:** [the condition under which the runner-up wins]
 
+**What must stay true:** [only for a port, migration or refactor; omit otherwise. The purpose in the
+user's words, then each guarantee the old code gives, written apart from the mechanism that gives it
+today: "a deleted case's jobs stop", not "an advisory lock per case". The plan names the phase that
+builds each one, so a guarantee missing here is one nobody carries over.]
+
 **Scenario table:** [the table from §4 for the chosen approach. When this decision moves a rule: the
 cases, today's outcome, the decided outcome, and every differing row labelled as the fix or as
 collateral the user accepted. When it adds a capability: each situation, what the user does, what
@@ -467,7 +472,9 @@ them, and `/verify-completion` checks them again as part of the drift audit.)*
 plan moves out of `docs/plans/new/`, edit the document freely and leave this section alone. A
 change of mind before that point is not an amendment, it is content, and it belongs in Approaches
 Considered. After that move the document is append-only and only the user amends it — a gate
-proposes, the user declares, and the entry carries their words. See AW-27.)*
+proposes, the user declares, and the entry carries their words. Each entry names what it replaces:
+search the document for the mechanism's names first, and list every line the entry contradicts, or
+"nothing". See AW-27.)*
 ```
 
 This document is not a record of a conversation; it is the **baseline** the whole feature is later

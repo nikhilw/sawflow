@@ -18,7 +18,8 @@ the one before it cannot. Costs are rough orders of magnitude, to compare the le
 
 Levels 7 and 8 are built into `/3p-review`: on the models `sawflow.yml` names (`reviewers.deep_read`,
 `reviewers.fix_check`), or on models you choose at intake when the harness can start a fresh
-subagent. Level 2 runs on its own when `reviewers.plan` lists reviewers. The rest are what a long build adds around the workflow's gates.
+subagent. Level 2 runs on its own when `reviewers.plan` lists reviewers, and so does level 3, before each batch
+after the first (`drive-cursor`, *Long plans must be launched in phase batches*). The rest are what a long build adds around the workflow's gates.
 
 ## Rules that hold at every level
 

@@ -120,6 +120,8 @@ claude -p --model <model> --output-format json --max-budget-usd <cap> \
   (`timeout 590 bash -c 'while pgrep -f "<pattern unique to this run>" >/dev/null; do sleep 20; done'`,
   first letter of the pattern in brackets so it does not match itself; exit 124 means still running,
   so loop again); the test suite the same way, output to a file, the exit code read from the file.
+- **The build model's brief** keeps its self-review and review loop, and names the project's clean-code
+  skill for each language the phase touches, where it has one.
 - **Which reviewers it may use**, by name: one outside model for the deep read, a small model for fix
   checks. The prompt chooses models, not the driver.
 - **The hard rules:** commit by path; no push, reset, checkout, stash or rebase; kill by exact process
