@@ -1,4 +1,4 @@
-# The Structured Agentic Development Workflow
+# sawflow: the Structured Agentic Development Workflow
 
 *Agent skills for **intent-audited development**: you decide what to build, a frontier model
 plans and supervises, any model builds, and nothing is done until the work is checked against what
@@ -77,7 +77,7 @@ code](skills/knowledge-graph/SKILL.md#counting-in-typed-code) for how each is us
 
 ```bash
 # Works with Claude Code, Cursor, Gemini CLI, Copilot, and 40+ other agents
-npx skills add nikhilw/structured-agentic-workflow
+npx skills add nikhilw/sawflow
 
 # superpowers supplies TDD and systematic debugging — strongly recommended
 npx skills add obra/superpowers -s test-driven-development -s systematic-debugging

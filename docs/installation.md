@@ -35,10 +35,10 @@ Works with Claude Code, Cursor, Gemini CLI, GitHub Copilot, and 40+ other agents
 
 ```bash
 # Install workflow skills for your agent
-npx skills add nikhilw/structured-agentic-workflow
+npx skills add nikhilw/sawflow
 
 # Install for a specific agent
-npx skills add nikhilw/structured-agentic-workflow -a claude-code
+npx skills add nikhilw/sawflow -a claude-code
 
 # superpowers skills live in a separate repo — install them separately
 npx skills add obra/superpowers -s test-driven-development -s systematic-debugging
@@ -122,8 +122,8 @@ then symlink everything into your agent's skills directory.
 From a clone of this repo:
 
 ```bash
-git clone https://github.com/nikhilw/structured-agentic-workflow.git
-cd structured-agentic-workflow
+git clone https://github.com/nikhilw/sawflow.git
+cd sawflow
 
 git clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers
 
