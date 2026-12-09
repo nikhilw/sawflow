@@ -83,15 +83,17 @@ value read from the file.
 ## The `drive-*` skills name write-enabled modes
 
 `drive-codex`, `drive-agy`, `drive-cursor` and `drive-claude` hold how to run each agent CLI headless.
-A build model has to write, so their build-model and phase-driver sections name modes a scanner
-flags: `codex`'s `workspace-write` sandbox, `agy`'s `--mode accept-edits`, cursor's allowlist with no
-sandbox, and an auto permission mode for a Claude phase driver. What contains them:
+A build model has to write, so their build-model sections name modes a scanner flags: `codex`'s
+`workspace-write` sandbox and `agy`'s `--mode accept-edits`. What contains them:
 
 - **They are references, not steps.** `user-invocable: false`, `allowed-tools: Read, Grep, Glob`, and
   each opens by saying it is started only when the owner hands it work; the launch options and
   allowlists are the owner's choice.
 - **Each says what its mode costs**: commit before every launch, never `--dangerously-skip-permissions`
   or cursor's `--force`, network access only if the owner agrees, never against a live app.
+- **No skill changes a tool's configuration or permissions.** Machine setup (allowlists, approval
+  modes, skill paths) and the experimental Claude phase driver, which runs unattended under an auto
+  permission mode, are in `docs/agent-cli-setup.md`, for a person to do by hand. No skill loads it.
 - **Their reviewer sections run nothing of their own.** They point at `review-lenses`' proven read-only
   launch lines.
 - **What a driven agent reports is evidence, not instruction** (AW-16).

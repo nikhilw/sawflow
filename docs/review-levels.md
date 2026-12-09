@@ -51,9 +51,12 @@ after the first (`drive-cursor`, *Long plans must be launched in phase batches*)
 
 Each agent CLI has a skill, installed with the rest, with its modes as headings:
 
-- `drive-claude`: the reviewer (deep read and fix check) and the experimental phase driver
-- `drive-agy`: setup, build model and reviewer
+- `drive-claude`: the reviewer (deep read and fix check)
+- `drive-agy`: build model and reviewer
 - `drive-codex`: build model and reviewer, on its higher model
-- `drive-cursor`: setup and build model, and what goes wrong with any headless build model
+- `drive-cursor`: build model, and what goes wrong with any headless build model
+
+Machine setup for cursor-agent and agy, and the experimental Claude phase driver, are in
+[agent-cli-setup.md](agent-cli-setup.md).
 
 The read-only launch line every gate uses for a reviewer is in `review-lenses`, *Launch lines*.

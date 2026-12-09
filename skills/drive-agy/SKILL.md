@@ -1,6 +1,6 @@
 ---
 name: drive-agy
-description: "How to run Google's Antigravity CLI (agy) headless for this workflow: setup, as the build model for a plan's phases, and as an outside reviewer. Launch lines, permissions, runs that stop early, and finding a run. A reference loaded by the main model when the owner hands work to agy; it is not a step of its own."
+description: "How to run Google's Antigravity CLI (agy) headless for this workflow: as the build model for a plan's phases, and as an outside reviewer. Launch lines, runs that stop early, and finding a run. A reference loaded by the main model when the owner hands work to agy; it is not a step of its own."
 user-invocable: false
 allowed-tools: Read, Grep, Glob
 ---
@@ -19,53 +19,11 @@ config file, because agy rejects it.
 
 ## Setup
 
-**Skills.** agy reads skills through `$HOME/.gemini/config/skills.json`. The path must be absolute:
-`~/...` fails with "must be an absolute path" in agy's log, and agy then shows only its built-in skills,
-silently.
-
-```bash
-printf '{\n  "entries": [\n    { "path": "%s" }\n  ]\n}\n' "<absolute path to the skills directory>" > "$HOME/.gemini/config/skills.json"
-```
-
-Because it points at a directory, a skill added or updated there is seen on the next launch with no
-copying. Delete any skill copies made earlier under `$HOME/.gemini/config/`.
-
-**Permissions**, in `$HOME/.gemini/antigravity-cli/settings.json`: `permissions.allow` entries written
-`command(<command>)`. The match is by prefix: `command(git status)` also allows `git status --short`.
-If you keep cursor's allowlist as the source (`/drive-cursor`, *Setup*), copy it into agy's format; this
-**replaces** agy's allow list and keeps its other keys. Launch agy once first so the file exists:
-
-```bash
-python3 - <<'PY'
-import json, pathlib
-home = pathlib.Path.home()
-allow = json.load(open(home / ".cursor/cli-config.json"))["permissions"]["allow"]
-commands = [entry[len("Shell("):-1] for entry in allow if entry.startswith("Shell(")]
-settings_path = home / ".gemini/antigravity-cli/settings.json"
-settings = json.load(open(settings_path))
-settings.setdefault("permissions", {})["allow"] = [f"command({c})" for c in commands]
-settings_path.write_text(json.dumps(settings, indent=2) + "\n")
-PY
-```
-
-cursor's `Mcp(...)` entries are not copied; agy's syntax for MCP permission entries has not been
-checked. **The allowlist does not stop agy's own file-writing tool**: on agy 1.5.27 it wrote in the
-default mode and in `--mode plan` alike. Only a `deny` rule for `write_file(*)` stops it.
-
-**Probes**, in a throwaway clone (`git clone --no-hardlinks --depth 1 file://<repo> <scratch>`), never
-in a working tree you care about, because the second one writes files:
-
-```bash
-agy --output-format json -p "setup probe
-Do not run any tools. List the names of every skill available to you, comma separated."
-```
-Expect `build-model` and the rest of your skills directory.
-
-```bash
-agy --mode accept-edits --output-format json -p "setup probe 2
-Run: wc -l AGENTS.md, then cp AGENTS.md probe-copy.md, then mv probe-copy.md probe-moved.md. Reply DONE."
-```
-Expect `DONE` and no `denied_actions` key in the JSON.
+Setting up the machine (the skills path, the allowlist, the probes) is the owner's job, done once by
+hand: `docs/agent-cli-setup.md` in this workflow's repository. Do not edit agy's configuration or
+permissions on the owner's behalf. One fact a launch depends on: **the allowlist does not stop agy's
+own file-writing tool**; on agy 1.5.27 it wrote in the default mode and in `--mode plan` alike, and
+only a `deny` rule for `write_file(*)` stops it.
 
 ## Build model
 

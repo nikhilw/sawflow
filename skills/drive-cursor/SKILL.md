@@ -1,6 +1,6 @@
 ---
 name: drive-cursor
-description: "How to run Cursor's CLI agent (cursor-agent) headless as the build model for a plan's phases: setup, launch, the launch prompt, permissions, confirming a run, and what goes wrong with any headless build model. A reference loaded by the main model when the owner hands a build to Cursor; it is not a step of its own."
+description: "How to run Cursor's CLI agent (cursor-agent) headless as the build model for a plan's phases: launch, the launch prompt, permissions, confirming a run, and what goes wrong with any headless build model. A reference loaded by the main model when the owner hands a build to Cursor; it is not a step of its own."
 user-invocable: false
 allowed-tools: Read, Grep, Glob
 ---
@@ -19,23 +19,9 @@ here for them. Cursor has no reviewer mode here: no read-only launch line has be
 
 ## Setup
 
-CLIs change; check `--help` before relying on a flag. Install the workflow's skills where your agents
-read them: per project with `./install.sh --local <project>` (into the project's `.agents/skills/`), or
-user-wide with `npx skills`. cursor-agent reads `AGENTS.md` in the repo, and the skills through the
-prompt.
-
-**Permissions**, in `$HOME/.cursor/cli-config.json`: `"approvalMode": "allowlist"`,
-`"sandbox": {"mode": "disabled"}`, and `permissions.allow` entries written `Shell(<command>)`. Paths in
-config files use `$HOME` written out, never `~`.
-
-**A starting list**, to trim to your stack: reading commands (`ls`, `cat`, `head`, `tail`, `wc`,
-`grep`, `rg`, `sort`, `stat`, `pwd`, `which`, `date`, `ps`), reading git
-(`git diff`, `git log`, `git status`, `git show`, `git ls-files`, `git merge-base`, `git rev-parse`),
-`git add`, your project's test, lint, type-check and build runners, and file moves (`cp`, `mv`,
-`mkdir`). **Never** `rm`, `chmod`, `sudo`, `curl`, `wget`, `ssh`, `git push`, `git reset`,
-`git checkout`, `git clean`. The match is by prefix, so no entry is truly read-only: `sed -i`,
-`find -delete` and `awk`'s `system()` write or execute, which is why they are left off. A language
-runtime or build tool on the list is a shell, and there is no sandbox, so commit before every launch.
+Setting up the machine (the allowlist, the approval mode, where the skills are read from) is the
+owner's job, done once by hand: `docs/agent-cli-setup.md` in this workflow's repository. Do not edit
+an agent CLI's configuration or permissions on the owner's behalf.
 
 ## Build model
 
@@ -60,10 +46,8 @@ cd <repo> && cursor-agent -p --output-format json --model <model> \
   the process. A killed run leaves no account of itself, only the code on disk.
 - **A fresh git worktree is untrusted**, and the run dies in seconds with "Workspace Trust Required".
   Add `--trust`. It leaves the allowlist in force.
-- **`--auto-review` is opt-in and widens the boundary.** A server classifier auto-runs what it judges
-  safe, and it has let through `rm` and `git checkout`. Add it only with the prompt's git line in place
-  and everything committed. It can be refused per session; the run then continues on the allowlist,
-  with the notice on stderr only.
+- **Never add `--auto-review` yourself.** It lets a server approve commands off the allowlist; whether
+  to use it is the owner's choice (`docs/agent-cli-setup.md`).
 
 ### The launch prompt
 
@@ -110,11 +94,9 @@ carry them too: the prompt is the only instruction you can be certain arrived.
 
 ### Permissions
 
-- `approvalMode: allowlist` in `$HOME/.cursor/cli-config.json`. A command off the list is denied and
+- Under an allowlist (`docs/agent-cli-setup.md`), a command off the list is denied and
   the agent exits cleanly (`subtype: success`); it does not hang and does not auto-approve.
-- There is no sandbox (`sandbox.mode: disabled`). The allowlist is the only fence.
-- **Under `--auto-review`, `rm` and `git checkout` are not blocked.** Keep nothing in a scratch directory
-  you want to survive a run.
+- There is no sandbox. The allowlist is the only fence.
 - If `git commit` is on the allowlist, the prompt still says not to commit.
 
 ### Confirming a run, and whose it is

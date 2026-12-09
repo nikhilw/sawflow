@@ -341,7 +341,7 @@ git clone -q --no-hardlinks . <s>/snap
 cd <s>/snap && git checkout -q --detach "$(git -C <repo> rev-parse HEAD)"
 git apply ../change.patch
 mkdir -p <its directory> && cp <repo>/<document> <its directory>/   # each document the brief names
-git add -A && git -c user.name=review -c user.email=review@invalid commit -qm reviewed --no-verify --allow-empty && git tag reviewed
+git add -A && git tag reviewed "$(git write-tree)"
 cp ../review.diff REVIEW-CHANGE.diff
 ```
 
@@ -350,8 +350,8 @@ is all uncommitted), so `REVIEW-CHANGE.diff` holds committed parts of the change
 is only what the copy needs on top of `HEAD`. When the tree holds someone else's uncommitted work
 (`/3p-review`, *Establish the comparison base*), end every `git diff` line with
 `-- <the change's paths>`, so theirs stays out. Leave out the `add -N` line when the change adds no
-untracked file, and `git apply` when `change.patch` is empty. The commit and its tag are made in the
-copy only; they mark what was reviewed. `REVIEW-CHANGE.diff` is for the readers with no shell.
+untracked file, and `git apply` when `change.patch` is empty. The tag is made in the copy only, on
+the staged tree, with no commit; it marks what was reviewed. `REVIEW-CHANGE.diff` is for the readers with no shell.
 
 **A fix check** reuses its review's snapshot, and gets only the fixes. Make a new `change.patch` with
 the first three lines, then run these in the snapshot. Copy in the same documents the review had, or
@@ -363,7 +363,7 @@ rm -f REVIEW-CHANGE.diff && git fetch -q <repo> HEAD && git checkout -q -f --det
 git apply ../change.patch
 mkdir -p <its directory> && cp <repo>/<document> <its directory>/   # each document the review's brief named
 git add -A && git diff --cached --binary reviewed > ../fixes.patch
-git -c user.name=review -c user.email=review@invalid commit -qm reviewed --no-verify --allow-empty && git tag -f reviewed
+git tag -f reviewed "$(git write-tree)"
 cp ../fixes.patch REVIEW-CHANGE.diff
 ```
 

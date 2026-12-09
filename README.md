@@ -155,10 +155,11 @@ What I run day to day. Any capable model works in each seat; these are the ones 
 | Outside reviewer | Gemini Flash 3.8 | Antigravity CLI (agy) | [`drive-agy`](skills/drive-agy/SKILL.md) |
 
 Each agent CLI has a skill, installed with the rest, with its modes as headings: the Codex CLI as
-the build model or a reviewer ([`drive-codex`](skills/drive-codex/SKILL.md)), agy in either seat plus its setup
-([`drive-agy`](skills/drive-agy/SKILL.md)), and a separate `claude -p` process as a reviewer or phase driver
+the build model or a reviewer ([`drive-codex`](skills/drive-codex/SKILL.md)), agy in either seat
+([`drive-agy`](skills/drive-agy/SKILL.md)), and a separate `claude -p` process as a reviewer
 ([`drive-claude`](skills/drive-claude/SKILL.md)). [Review levels](docs/review-levels.md) maps which model runs which review
-on a long build.
+on a long build. One-time machine setup, and the experimental Claude phase driver, are in
+[agent-cli-setup.md](docs/agent-cli-setup.md).
 
 ### The skills
 
