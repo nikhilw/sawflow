@@ -174,7 +174,7 @@ The skill will:
 - Offer a **`/decision-summary`** once a direction settles, and give one whenever asked: everything
   decided so far in plain words, from what you will get and how it works. It is not a step; the
   brainstorm carries on if you do
-- Offer an **outside review** in one line (unless `sawflow.yml` turns it off), as a fresh subagent on a model the owner names or as a brief to paste elsewhere: another model that never heard the reasoning reads the
+- Run the **outside reviewers** `sawflow.yml` lists for this gate, one after another, each settled before the next; with no list, offer one in one line, as a fresh subagent on a model the owner names or as a brief to paste elsewhere: another model that never heard the reasoning reads the
   decision the way a newcomer would, which is the reading that finds what makes no business sense
 
 **Your active role:** while the AI analyses, you research in parallel. Often you will find a
@@ -253,8 +253,9 @@ explicit."
   giving up, and that is the owner's call to make, not a detail to discover in the diff
 - An **Amendment Log**, empty at first, which is where every later change to the plan is recorded
 
-Before approval it offers an **outside review** in one line (unless `sawflow.yml` turns it off), as a fresh subagent on a model you
-name or as a brief to paste elsewhere.
+Before approval it runs the **outside reviewers** `sawflow.yml` lists for plans, one after another,
+each settled and its fixes put through the passes before the next reads; with no list, it offers one
+in one line, as a fresh subagent on a model you name or as a brief to paste elsewhere.
 
 **On approval:** move the plan from `docs/plans/new/` to `docs/plans/` with plain `mv` — not
 `git mv`, since the plan file may not be tracked yet. That move is also what freezes the decision
@@ -411,12 +412,16 @@ After all build phases, `/3p-review` runs on the **entire change set**.
   **business-sense** read that flags what a typical user would find odd even where the plan asked
   for it. An odd outcome nobody decided on is a defect, fixed like any finding. One a decision
   produced is a question for the owner rather than a finding, so it neither blocks the loop nor gets
-  dropped. If the harness can start fresh subagents, and `sawflow.yml` does not turn outside review
-  off, it asks once which models to use for a
+  dropped. It runs a
   **deep read** (a reader with none of the build's context, in the first round, judging whether the
   code is right rather than whether it matches the plan) and a cheap **fix check** on each
-  round's fixes, once its own lens review of them is done. It offers an outside review at sign-off only when no deep read ran, you did not
-  answer "neither", the change was not too small to ask about, and `sawflow.yml` does not turn it off.
+  round's fixes, once its own lens review of them is done, on the models `sawflow.yml` names, or asks
+  once which to use when it names none and the harness can start fresh subagents. Its ledger opens a
+  coverage row at Round 1 for every section, scenario, entry point and defect kind, and the review
+  ends only at zero findings with every row settled. When the first round reaches zero, the
+  reviewers `sawflow.yml` lists for code read, one after another, before the sign-off; with no list,
+  it offers an outside review at sign-off only when no deep read ran, you did not answer "neither",
+  the change was not too small to ask about, and `sawflow.yml` does not turn it off.
 - It lists every unit the diff adds and groups the ones that do the same job. Copies spread
   across files each read fine where they sit, so this is done by inventory, not by reading, and a
   duplicate the change created is a MAJOR finding.

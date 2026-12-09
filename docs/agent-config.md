@@ -47,7 +47,7 @@ globally and define the development lifecycle:
 - `/compact-brief` : a one-line compact command and a resume brief to paste after it; suggested at the compact slots, any time
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
-- `review-lenses` : the perspectives every review looks through, which gate runs which, and the outside-review brief
+- `review-lenses` : the perspectives every review looks through, which gate runs which, the outside-review brief, and how configured reviewers run
 - `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, GitHub issues, outside reviewers)
 - `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 
@@ -157,7 +157,7 @@ globally and define the development lifecycle:
 - `/compact-brief` : a one-line compact command and a resume brief to paste after it; suggested at the compact slots, any time
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
-- `review-lenses` : the perspectives every review looks through, which gate runs which, and the outside-review brief
+- `review-lenses` : the perspectives every review looks through, which gate runs which, the outside-review brief, and how configured reviewers run
 - `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, GitHub issues, outside reviewers)
 - `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 

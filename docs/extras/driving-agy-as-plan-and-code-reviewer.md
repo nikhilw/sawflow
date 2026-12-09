@@ -6,12 +6,16 @@ Its findings are input to weigh, not verdicts: confirm each one against the code
 
 ## Launch
 
-Launch **without** `--mode accept-edits`, on a clean clone: the shell permissions from setup still apply, so this denies file edits and does not make the run read-only. A file write is then denied, which
-ends the run (see *A denied command ends the run and still reports success* in the build file). Run the
-same `jq` check after each run.
+Launch on a clean clone with agy's own file writes and shell denied for the session. Leaving out
+`--mode accept-edits` is not enough: on agy 1.5.27 its file-writing tool still wrote in the default
+mode and in `--mode plan`, and an allowed read command such as `git log --output=` writes too. This is
+the line the workflow's gates use (`review-lenses`, *Launch lines*); it was proven against a planted
+write. The reviewer reads with its file tool and has no shell, so put the change's diff in the clone
+as a file. Run the same `jq` check after each run.
 
 ```bash
-cd <repo> && agy --output-format json -p "<review prompt>" > <log>.json 2> <log>.err
+cd <clone> && agy --model <model> --sandbox --settings '{"permissions":{"deny":["write_file(*)","command(*)"]}}' \
+  --output-format json -p "<review prompt>" > <log>.json 2> <log>.err
 ```
 
 Save `conversation_id`. `--conversation <conversation_id>` resumes it, which finishes a review after a

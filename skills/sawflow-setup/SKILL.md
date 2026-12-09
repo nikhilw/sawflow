@@ -43,14 +43,18 @@ still has a bad entry in it.
 its current value, marked *from the file* or *default*, and its choices, then ask what to change.
 "Nothing" is an answer. For each gate's reviewers (`brainstorm`, `plan`, `code`) the choices are: the
 default (a one-line offer at that gate), none (`[]`), or a list of reviewers in the order they should
-read. Say that `code: []` stops only the sign-off offer; `/3p-review` still asks about its own fresh
-readers unless outside review is off (`reviewers.enabled: false`). Show every reviewer tool. Mark as *found* the ones installed here, looked up with
+read, which then run without asking (the first CLI run of a session asks once). Say that `code: []`
+stops only the outside review at sign-off; `/3p-review`'s own fresh readers follow `deep_read` and
+`fix_check` (a reviewer: runs without asking; `false`: never; absent: asked at intake), and stop
+only when outside review is off (`reviewers.enabled: false`). Show `skip_own_tool` too: by default a
+list skips the reviewer of the tool the session runs in. Show every reviewer tool. Mark as *found* the ones installed here, looked up with
 `command -v codex`, `command -v agy`, `command -v claude` and `command -v cursor-agent` and nothing
 else; a teammate's machine may have the others, so they stay choices. Mark `subagent` by whether this
 harness can start a fresh subagent on a model you name.
 
 **Words: one change.** `caveman full`, `use bdd`, `use github issues`, `reviewers off`,
-`no plan review`, `plan reviewers codex gpt-6.1-sol then agy`: change that key only, keep every other
+`no plan review`, `plan reviewers codex gpt-6.1-sol then agy`, `deep read codex gpt-6.1-sol`,
+`no fix check`, `keep own tool`: change that key only, keep every other
 line and comment as it is, and say the change in one line. If the words could mean two settings, ask
 which.
 
@@ -77,8 +81,11 @@ in, naming each. Settings live only in the file; write none to memory.
   # github.project       project number or ID        default: none
   # reviewers.enabled    true | false                default true (false turns every outside review off)
   # reviewers.brainstorm / plan / code: a list of { tool, model }, read in order; [] = none here;
-  #   absent = a one-line offer. tool: codex | agy | claude | cursor-agent | subagent
-  #   code: [] stops /3p-review's sign-off offer only; enabled: false also stops its fresh readers
+  #   absent = a one-line offer. A list runs without asking; the first CLI run of a session asks once.
+  #   tool: codex | agy | claude | cursor-agent | subagent
+  # reviewers.skip_own_tool  true | false            default true (a list skips the session's own tool)
+  # reviewers.deep_read / fix_check: { tool, model } or false; absent = /3p-review asks at intake
+  #   code: [] stops /3p-review's sign-off review only; enabled: false also stops its fresh readers
   version: 1
   ```
 

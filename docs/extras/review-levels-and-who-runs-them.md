@@ -16,8 +16,9 @@ the one before it cannot. Costs are rough orders of magnitude, to compare the le
 | 8. Fix check | On each review round's fixes, once the reviewer's own lens review of them is done | The smallest model tier, fresh, given only the fixes and the findings (`/3p-review`'s fix check) | Findings not really fixed; new breakage in the rework | Cents |
 | 9. Close gates | End of phase | The planner itself: the full suite, type check, lint, and any mutation nothing first-party has witnessed | Anything the reviews and the driver did not run | The suite's wall time |
 
-Levels 7 and 8 are built into `/3p-review` when the harness can start a fresh subagent on a named
-model. The rest are what a long build adds around the workflow's gates.
+Levels 7 and 8 are built into `/3p-review`: on the models `sawflow.yml` names (`reviewers.deep_read`,
+`reviewers.fix_check`), or on models you choose at intake when the harness can start a fresh
+subagent. Level 2 runs on its own when `reviewers.plan` lists reviewers. The rest are what a long build adds around the workflow's gates.
 
 ## Rules that hold at every level
 

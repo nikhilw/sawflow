@@ -16,6 +16,10 @@ claude -p --model <model> --output-format json --disallowedTools "ReportFindings
   < <brief file> > <run>.json 2> <run>.err
 ```
 
+- **This line can write, so it is not the gates' line.** It allows read commands, and an allowed
+  `git log` with `--output=` wrote a file when tested. The workflow's gates start `claude` with no shell
+  at all, under `--permission-mode dontAsk --setting-sources "" --tools "Read Grep Glob"`, in a copy of
+  the repo (`review-lenses`, *Launch lines*). Use the line above for a review you run and watch yourself.
 - **Pass the brief on stdin from a file.** Its first line is a short name for the run.
 - **Run it with your harness's background option and its maximum timeout.** A deep read can take a quarter of
   an hour.

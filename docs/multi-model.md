@@ -220,10 +220,12 @@ rewrites half the feature has become its author and can no longer review it.
   thought through before the first edit and kept as simple as the design allows, and your own lenses
   read those fixes before the work moves on or the next outside reviewer reads it.
 - **Brief an outside reviewer; do not just point it at the files.** `/brainstorm`, `/write-plan`
-  and `/3p-review` each offer an outside review of what they just finished, in one line and in two
-  forms: a fresh subagent on a model you name, or the brief from `review-lenses` written out for
-  you to paste into another tool. `/3p-review` can also run two fresh readers itself: a deep read
-  on a capable model in its first round, and a cheap fix check on each round's fixes, after its own lens review of them. A model that
+  and `/3p-review` each end with an outside review of what they just finished. The reviewers
+  `sawflow.yml` lists for that gate run on their own, one after another; with no list, the gate
+  offers one in one line and in two forms: a fresh subagent on a model you name, or the brief from
+  `review-lenses` written out for you to paste into another tool. `/3p-review` also runs two fresh
+  readers itself: a deep read on a capable model in its first round, and a cheap fix check on each
+  round's fixes, after its own lens review of them. A model that
   never heard the reasoning is the best reader for *business sense*, meaning what a typical user
   would find odd. Without a brief it drifts into editing files and filing tickets, answers "do the
   documents agree?" when the question was "is this right?", and pads the answer with what is fine.

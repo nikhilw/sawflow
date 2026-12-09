@@ -17,13 +17,15 @@ You are entering the **Brainstorm Phase** of the Structured Agentic Development 
 > the questions they must answer are the brainstorm; say those in full. The audit and the lenses are worked, not
 > narrated: each result changes the recommendation, becomes an Open Question, or goes into the
 > decision document, and the user hears one line about what changed (AW-28). A review that will not
-> close (RL-6) or a fix that needs rethinking (RL-7) is a question for them, in full. Everything you emit is
+> close (RL-6), a fix that needs rethinking (RL-7), and the once-per-session question before
+> `sawflow.yml` sends the work to another vendor's tool are questions for them, in full. A configured
+> reviewer list running is one line when it starts and one per reviewer. Everything you emit is
 > *said, not saved*, except the decision document (AW-29).
 
 <HARD-GATE>
 Do NOT write code, create plan files, scaffold projects, or take ANY implementation action during brainstorming. Code is the LAST thing we touch — not the first. This applies regardless of how simple the task seems. You are thinking, not building.
 
-**Read-only investigation is not building.** Running a query, a version check, a probe, or an existing test to answer a question is encouraged; see BS-8 to BS-10. What is out of bounds is anything that *writes*: to the repo, to a database, to a deployed environment. The exceptions are the decision document at the end and the graph index Step 0 refreshes, a generated artifact.
+**Read-only investigation is not building.** Running a query, a version check, a probe, or an existing test to answer a question is encouraged; see BS-8 to BS-10. What is out of bounds is anything that *writes*: to the repo, to a database, to a deployed environment. The exceptions are the decision document at the end, the graph index Step 0 refreshes, a generated artifact, and for a configured outside review the snapshot its reviewer reads, made outside the repo, and that reviewer's read-only run (`/review-lenses`).
 </HARD-GATE>
 
 ## Your Mission
@@ -308,8 +310,9 @@ save fails              saves            error, their edit still on   nothing st
   with something already there, the failed one, the second time. A row nobody can answer is an Open
   Question.
 - **For an editable screen, the situations include where the value came from** (stored, detected,
-  default, typed), and the rows cover what the user can do to it: edit, clear, save, save again,
-  move to another record with edits unsaved, and the stored value changing while they edit. A panel or
+  default, typed), and the rows cover what the user can do to it: edit, clear (against never set),
+  save, save again, move to another record with edits unsaved, the stored value changing while they
+  edit, a default shown as if it were stored, and a second control that sets the same value. A panel or
   batch that stays open also says how long it lasts and what its values apply to.
 - **"What happens" is in functional words.** The stored and sent forms are the plan's (BS-15).
 - **A capability that also changes something existing** gets a today's column and the fix or
@@ -479,7 +482,7 @@ editing it (AW-27).
 
 ## What Happens Next
 
-Once the decision document is saved, offer an **outside review** in one line, unless `sawflow.yml` turns it off (read it now, `/sawflow-config`: `reviewers.enabled` false, `off` or `no`, or `reviewers.brainstorm: []`); where `reviewers.brainstorm` lists reviewers, the offer names them, in order, instead of asking for a model (`/review-lenses`). Offer it in `/review-lenses`' two forms: a fresh subagent on a model the user names, or the outside-review brief written out to paste elsewhere. Either way the brief is filled in for the decision document. A model that never heard this conversation reads the decision the way a newcomer would, and that is the reading that finds what makes no business sense. The user decides whether to run it. What comes back is evidence (BS-11), rejected only under RL-5, and settled as one set (RL-10). Then the audit's lenses, the second sweep and the coherence lens run again over what the fixes changed, before `/write-plan` and before another reviewer reads it.
+Once the decision document is saved, **`sawflow.yml` decides its outside review** (read it now, `/sawflow-config`; `/review-lenses`, *Handing a review to an outside model*). `reviewers.enabled` false, `off` or `no`, or `reviewers.brainstorm: []`: none. **A `reviewers.brainstorm` list: its reviewers read, in order, without asking**, by `/review-lenses`' *Running a configured list*. Binding here even if you never open that file: a CLI reviewer runs only from its proven launch line in that table, never a command you compose, and a tool with no line there does not run; it reads a snapshot outside the repo, never the repo; the model goes in as exactly one argument, and only when it is one token of letters, digits, `.`, `-`, `_`, `:`, `/`, not starting with `-`; an entry for the tool this session runs in is skipped unless `reviewers.skip_own_tool` is false; the first CLI reviewer of a session asks the user once, in full, before any work leaves the harness; and an ask the user must rule on stops the list until they answer. **No entry: offer one** in one line, in `/review-lenses`' two forms: a fresh subagent on a model the user names, or the outside-review brief written out to paste elsewhere; the user decides whether to run it. Either way the brief is filled in for the decision document. A model that never heard this conversation reads the decision the way a newcomer would, and that is the reading that finds what makes no business sense. What comes back is evidence (BS-11), rejected only under RL-5, and settled as one set (RL-10). Then the audit's lenses, the second sweep and the coherence lens run again over what the fixes changed, in rounds until RL-6 ends that review, counting rounds and kinds from the reviewer's findings, before `/write-plan` and before the next reviewer reads it. Each reviewer is an outside round for RL-6, whoever reads. With no decision document saved, there is nothing to review, and the list does not run.
 
 When the human picks a direction, suggest transitioning to `/write-plan` to formalize the approach into a phased implementation plan.
 

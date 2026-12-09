@@ -20,7 +20,7 @@ the agent prove it?"
   are recorded before anything is planned. Once the plan is approved, only you can change them.
 - **A frontier model supervises.** It designs, writes a plan that leaves nothing to guess, and
   reviews through seven lenses, from impact to business sense. Another vendor's model can review
-  too, from a ready-made brief.
+  too: list it in `sawflow.yml` and each gate runs it, or take a ready-made brief.
 - **Any model or tool builds.** Claude, Codex, Cursor, Gemini, across vendors, at a fraction of the
   cost. A gap in the plan makes it stop and report, never improvise.
 - **Drift blocks "done".** Code is audited against the plan, and the plan against your intent.

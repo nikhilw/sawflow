@@ -102,21 +102,32 @@ no `github.repo`.
 
 ## Outside reviewers: `reviewers`
 
-`/brainstorm`, `/write-plan` and `/3p-review` each offer an outside review of what they finished:
-a reader that never heard the reasoning finds what the author cannot. This section decides those
-offers.
+`/brainstorm`, `/write-plan` and `/3p-review` each end with an outside review of what they
+finished: a reader that never heard the reasoning finds what the author cannot. This section decides
+who reads, and whether they run on their own.
 
 | Setting | Behaviour |
 |---|---|
 | a gate absent *(default)* | That gate offers an outside review in one line |
-| a gate's list | The offer names those reviewers, in the order they read |
+| a gate's list | Those reviewers run without asking, one after another. Each one's findings are settled, and the fixes reviewed through the lenses, before the next reads |
 | a gate's `[]` | No outside review at that gate, and no offer |
-| `enabled: false` | No outside review anywhere, and `/3p-review` does not ask for its own fresh readers |
+| `enabled: false` | No outside review anywhere, and `/3p-review` runs no fresh readers of its own |
+| `skip_own_tool` *(default `true`)* | A list skips the reviewer of the tool the session runs in, so Claude Code skips `claude` |
+| `deep_read`, `fix_check` | `/3p-review`'s own fresh readers: a reviewer runs without asking, on any change; `false` never runs; absent, it asks at intake |
 
-The gates are `brainstorm` (the decision document), `plan`, and `code` (the review at `/3p-review`'s
-sign-off). A reviewer is `{ tool, model }`; `tool` is `codex`, `agy`, `claude`, `cursor-agent` or
-`subagent` (a fresh reader in the same harness), and `model` is optional. Turning reviews off keeps
-the lists in the file, so turning them back on is one change.
+The gates are `brainstorm` (the decision document), `plan`, and `code` (read at `/3p-review`, once,
+before its sign-off). A reviewer is `{ tool, model }`; `tool` is `codex`, `agy`, `claude`,
+`cursor-agent` or `subagent` (a fresh reader in the same harness), and `model` is optional. Turning
+reviews off keeps the lists in the file, so turning them back on is one change.
+
+**Before work leaves your machine.** `sawflow.yml` is shared through the repo, so a list a teammate
+committed is not your consent to send your work to another vendor. The first time in a session that
+a gate would start a CLI reviewer, it asks once, naming the tools; your answer holds for the
+session. A CLI reviewer reads a copy of the repo made outside it, holding the tracked files, the
+change under review and the documents its brief names, and no other untracked or ignored file. It
+runs from a fixed launch line proven to refuse writes (`review-lenses`); `cursor-agent` has no
+proven line yet, so a list entry for it is skipped with a note. A failed run gets one retry; a quota
+error moves straight to the next reviewer.
 
 ---
 

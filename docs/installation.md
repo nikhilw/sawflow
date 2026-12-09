@@ -86,7 +86,7 @@ into your agent's skills directory.
 | `compact-brief` | this project | A one-line compact command and a resume brief to paste after it, carrying the session past a context compaction. Suggested at the two compact slots (plan approved, before the build; before verify), or any time |
 | `test-scope` | this project | Shared reference: how wide each test run must be, what a run may execute, and when a recorded run can be cited. Not invoked directly |
 | `existing-mechanisms` | this project | Shared reference: the eight questions about what the codebase already does, and the self-duplication inventory that catches a change duplicating its own code. Not invoked directly |
-| `review-lenses` | this project | Shared reference: the review perspectives, which gate runs each, and the outside-review brief. Not invoked directly |
+| `review-lenses` | this project | Shared reference: the review perspectives, which gate runs each, the outside-review brief, and how configured reviewers run. Not invoked directly |
 | `knowledge-graph` | this project | Shared reference: how to query a graphify index and what an answer is worth; loaded only when graphify is installed |
 | `sawflow-config` | this project | Shared reference: how every skill reads `sawflow.yml`, its keys and defaults, and what to do about a bad entry. Not invoked directly |
 | `github-backlog` | this project | Maintain features and bugs on GitHub |

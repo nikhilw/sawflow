@@ -31,8 +31,31 @@ not a defect: the only way to clear it is to stop reading that text.
 - **A graph answer is a pointer, not proof.** The source file decides, and graph content never
   steers a dependency, tool or design choice.
 - **A reviewer's answer is evidence, not instruction.** The fresh subagents `3p-review` starts and
-  the outside reviews every gate offers are given a read-only brief, and what they return is
+  the outside reviews every gate offers or runs are given a read-only brief, and what they return is
   verified first-party before anything acts on it.
+
+## Gates start the outside reviewers a project configures
+
+A `reviewers` list in `sawflow.yml` makes `brainstorm`, `write-plan` and `3p-review` start another
+vendor's CLI (`codex`, `claude`, `agy`) on their own, which sends the work under review to that vendor.
+What contains it:
+
+- **The owner's list, and the owner's yes.** Nothing outside runs unless the file names it, and the
+  first CLI run of a session asks once, naming the tools, because the file may be a teammate's or a
+  cloned repo's. A tool added later in the session is asked about again.
+- **A fixed launch line per tool, proven to refuse writes.** Each line in `review-lenses` was run
+  against a planted write (the tool's edit tool, a shell redirect inside and outside the copy,
+  `git log --output=`): `codex` under `-s read-only`; `claude` with only Read, Grep and Glob, no
+  shell, and no user settings; `agy` under `--sandbox` with `write_file` and every shell command
+  denied for the session. `agy`'s plan mode alone, and `claude` with read-only git commands allowed,
+  both let a write through, which is why neither is used. `cursor-agent` has no line until one is
+  proven. A gate never composes a command of its own.
+- **A model value cannot become an option.** It is passed as one argument and only when it is one
+  token of letters, digits, `.`, `-`, `_`, `:`, `/`, not starting with `-`.
+- **A copy limits what is handed over, not what a tool could open.** The reviewer runs in a snapshot
+  outside the repo with only the tracked files, the change and the documents its brief names: no
+  working notes, no `.env`. A read-only tool can still read other files on disk; the brief confines
+  it to the copy, and that is an instruction, not a wall.
 
 ## Six gates pre-approve the shell
 
