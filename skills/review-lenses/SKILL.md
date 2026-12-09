@@ -350,13 +350,13 @@ is all uncommitted), so `REVIEW-CHANGE.diff` holds committed parts of the change
 is only what the copy needs on top of `HEAD`. When the tree holds someone else's uncommitted work
 (`/3p-review`, *Establish the comparison base*), end every `git diff` line with
 `-- <the change's paths>`, so theirs stays out. Leave out the `add -N` line when the change adds no
-untracked file, and `git apply` when `change.patch` is empty. The commit and its tag are made in the copy only; they mark what was reviewed.
-`REVIEW-CHANGE.diff` is for the readers with no shell.
+untracked file, and `git apply` when `change.patch` is empty. The commit and its tag are made in the
+copy only; they mark what was reviewed. `REVIEW-CHANGE.diff` is for the readers with no shell.
 
 **A fix check** reuses its review's snapshot, and gets only the fixes. Make a new `change.patch` with
-the first three lines, and copy in the same documents the review had, or the fixes would show them
-deleted, then in the snapshot (each round starts from the fetched commit, so a second
-fix check works the same way):
+the first three lines, then run these in the snapshot. Copy in the same documents the review had, or
+the fixes would show them deleted. Each round starts from the fetched commit, so a second fix check
+works the same way:
 
 ```bash
 rm -f REVIEW-CHANGE.diff && git fetch -q <repo> HEAD && git checkout -q -f --detach FETCH_HEAD
@@ -368,8 +368,9 @@ cp ../fixes.patch REVIEW-CHANGE.diff
 ```
 
 That holds the round's fixes whether or not they were committed: it compares against the tag, and
-moves the tag to what this fix check read, where the next round begins. Where no snapshot exists, as after a `subagent` deep read, build one with the commands
-above before the first fix is written, so it records what was reviewed.
+moves the tag to what this fix check read, where the next round begins. Where no snapshot exists, as
+after a `subagent` deep read, build one with the commands above before the first fix is written, so it
+records what was reviewed.
 
 The copy limits what is handed over, not what a tool could open elsewhere on disk: the launch lines
 below make each tool unable to write, and the brief confines it to the copy. Dependencies are

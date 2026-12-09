@@ -165,7 +165,7 @@ the harness (declined: it does not run this session and is not asked about again
   snapshot records it), so you can hand it exactly the fixes. Start a new one each time, on the fix-check model, under the outside-review
   brief's fence (read-only, findings in its final message), with only: the fixes (their commit
   range, or the working-tree diff since the round began), the findings they were meant to fix, and what the user
-  ruled. A CLI fix check reads a snapshot with the fixes in it (`/review-lenses`), and gets the fixes as its `REVIEW-CHANGE.diff`, never as a commit range its copy may not hold. It answers fixed or not fixed for each, and names anything the fixes broke. What it returns
+  ruled. A CLI fix check reads a snapshot with the fixes in it (`/review-lenses`), and gets the fixes as its `REVIEW-CHANGE.diff`, never as a commit range its copy may not hold. After a `subagent` deep read there is no snapshot yet: build it before your first fix, or it cannot tell the fixes apart. It answers fixed or not fixed for each, and names anything the fixes broke. What it returns
   is settled with your next round's findings, as one set; it does not start another fix check. It never replaces your
   round. It is the independent eye on fixes you wrote yourself, which you are the author of and
   cannot review.
