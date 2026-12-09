@@ -89,6 +89,7 @@ into your agent's skills directory.
 | `review-lenses` | this project | Shared reference: the review perspectives, which gate runs each, the outside-review brief, and how configured reviewers run. Not invoked directly |
 | `knowledge-graph` | this project | Shared reference: how to query a graphify index and what an answer is worth; loaded only when graphify is installed |
 | `sawflow-config` | this project | Shared reference: how every skill reads `sawflow.yml`, its keys and defaults, and what to do about a bad entry. Not invoked directly |
+| `drive-codex`, `drive-agy`, `drive-cursor`, `drive-claude` | this project | Shared references: how to run each agent CLI headless, one skill per CLI with its modes (build model, reviewer, phase driver, setup) as headings. Loaded when you hand work to that CLI; not invoked directly |
 | `github-backlog` | this project | Maintain features and bugs on GitHub |
 | `test-driven-development` | [superpowers](https://github.com/obra/superpowers) | RED-GREEN-REFACTOR discipline |
 | `systematic-debugging` | [superpowers](https://github.com/obra/superpowers) | Systematic 4-phase root cause investigation |

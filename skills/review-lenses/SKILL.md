@@ -321,18 +321,55 @@ nothing runs: the main model's review of the handed-off build does.
 
 ### The snapshot a CLI reviewer reads
 
-A CLI reviewer reads a copy outside the repo, never the repo itself. Make it in a new directory in
-the session's temporary space: `git clone` the repo there (so the copy has its history) and check out
-the commit the repo's `HEAD` is at, a detached one included, then copy in from the working tree each tracked file that differs from `HEAD` (removing any the working tree
-deleted), each untracked file the change under review adds, the document under review, and every
-document its brief names (the decision document, the plan), tracked or not. Which untracked files
-are the change's is decided where the review already decides its scope: `/3p-review`'s comparison
-base, a plan's file list, or for a bug fix the files the fix touched. No other untracked file and no
-ignored file goes in, so the copy holds no working notes and no `.env`. Write the change's diff into
-it as `REVIEW-CHANGE.diff`, for the readers with no shell. A fix check reuses its review's snapshot where one
-exists, with the files its fixes touched copied in again, any they deleted removed, and the diff rewritten
-to the fixes, which is how it is given them (its history may predate them); where
-none exists, it makes one.
+A CLI reviewer reads a copy outside the repo, never the repo itself, built with the commands below
+and no others: no loop, no file-by-file copying. Run them from the repo's root `<repo>`, with `<s>` a new
+directory in the session's temporary space. They leave the repo's own index untouched: the change's
+untracked files are marked in a copy of it.
+
+Which untracked files are the change's is decided where the review already decides its scope:
+`/3p-review`'s comparison base, a plan's file list, or for a bug fix the files the fix touched. No
+other untracked file and no ignored file goes in, so the copy holds no working notes and no `.env`.
+The documents the brief names (the decision document, the plan, the document under review) go in by
+name, tracked or not.
+
+```bash
+cp "$(git rev-parse --git-path index)" <s>/index
+GIT_INDEX_FILE=<s>/index git add -N -- <the change's untracked files>
+GIT_INDEX_FILE=<s>/index git diff HEAD --binary > <s>/change.patch
+GIT_INDEX_FILE=<s>/index git diff <the comparison base> --binary > <s>/review.diff
+git clone -q --no-hardlinks . <s>/snap
+cd <s>/snap && git checkout -q --detach "$(git -C <repo> rev-parse HEAD)"
+git apply ../change.patch
+mkdir -p <its directory> && cp <repo>/<document> <its directory>/   # each document the brief names
+git add -A && git -c user.name=review -c user.email=review@invalid commit -qm reviewed --no-verify --allow-empty && git tag reviewed
+cp ../review.diff REVIEW-CHANGE.diff
+```
+
+The comparison base is where the review's scope starts (`/3p-review`'s, or `HEAD` when the change
+is all uncommitted), so `REVIEW-CHANGE.diff` holds committed parts of the change too; `change.patch`
+is only what the copy needs on top of `HEAD`. When the tree holds someone else's uncommitted work
+(`/3p-review`, *Establish the comparison base*), end every `git diff` line with
+`-- <the change's paths>`, so theirs stays out. Leave out the `add -N` line when the change adds no
+untracked file, and `git apply` when `change.patch` is empty. The commit and its tag are made in the copy only; they mark what was reviewed.
+`REVIEW-CHANGE.diff` is for the readers with no shell.
+
+**A fix check** reuses its review's snapshot, and gets only the fixes. Make a new `change.patch` with
+the first three lines, and copy in the same documents the review had, or the fixes would show them
+deleted, then in the snapshot (each round starts from the fetched commit, so a second
+fix check works the same way):
+
+```bash
+rm -f REVIEW-CHANGE.diff && git fetch -q <repo> HEAD && git checkout -q -f --detach FETCH_HEAD
+git apply ../change.patch
+mkdir -p <its directory> && cp <repo>/<document> <its directory>/   # each document the review's brief named
+git add -A && git diff --cached --binary reviewed > ../fixes.patch
+git -c user.name=review -c user.email=review@invalid commit -qm reviewed --no-verify --allow-empty && git tag -f reviewed
+cp ../fixes.patch REVIEW-CHANGE.diff
+```
+
+That holds the round's fixes whether or not they were committed: it compares against the tag, and
+moves the tag to what this fix check read, where the next round begins. Where no snapshot exists, as after a `subagent` deep read, build one with the commands
+above before the first fix is written, so it records what was reviewed.
 
 The copy limits what is handed over, not what a tool could open elsewhere on disk: the launch lines
 below make each tool unable to write, and the brief confines it to the copy. Dependencies are

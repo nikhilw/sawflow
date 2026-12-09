@@ -249,3 +249,6 @@ eight questions about what the codebase already does), `review-lenses` (the pers
 plan review and code review look through, one question each, and the outside-review brief), and
 `knowledge-graph` (what a graphify answer is worth, loaded only when graphify is actually installed), and
 `sawflow-config` (how a skill reads `sawflow.yml`: its keys, their defaults, and what to do about a bad entry). They do not belong in the list above.
+The four `drive-*` skills (`drive-codex`, `drive-agy`, `drive-cursor`, `drive-claude`) are references
+too, one per agent CLI with its modes as headings; load the one for the CLI the owner hands work to.
+They stay out of the list as well.

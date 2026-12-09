@@ -33,10 +33,9 @@ subagent. Level 2 runs on its own when `reviewers.plan` lists reviewers. The res
   and its findings are read. Two may run together only when their reviews are unrelated and they draw
   on unrelated quotas. Leave about five minutes between reviewers on one quota; stop at the first quota
   error and switch reviewer.
-- **An outside reviewer reads a clean clone, not your working tree,** when the tree holds anything
-  that should not go to another vendor: `git clone --no-hardlinks <repo> <scratch>` (`--local` fails
-  across filesystems). Chain the setup with `&&` so a failed clone cannot start the reviewer in the
-  wrong place, and confirm with `readlink /proc/<pid>/cwd` before saying where it runs.
+- **A CLI reviewer reads a snapshot, never your working tree**: a clone at HEAD with the change and
+  `REVIEW-CHANGE.diff` in it (`review-lenses`, *The snapshot a CLI reviewer reads*). Chain the setup
+  with `&&` so a failed clone cannot start the reviewer in the wrong place.
 - **Other providers' models first** where they find as much, so the planner's own credit goes further.
 
 ## Who not to use
@@ -49,9 +48,11 @@ subagent. Level 2 runs on its own when `reviewers.plan` lists reviewers. The res
 
 ## Where each one's mechanics live
 
-- Claude CLI reviewer (deep read and fix check): `driving-claude-cli-as-reviewer.md`
-- agy reviewer: `driving-agy-as-plan-and-code-reviewer.md`
-- A Claude CLI phase driver: `driving-claude-cli-as-phase-driver.md`
-- Codex reviewer, on its higher model: `driving-codex-as-build-model.md`, *As a reviewer*
-- Build models: `driving-cursor-as-build-model.md`, `driving-codex-as-build-model.md`,
-  `driving-agy-as-build-model.md`
+Each agent CLI has a skill, installed with the rest, with its modes as headings:
+
+- `drive-claude`: the reviewer (deep read and fix check) and the experimental phase driver
+- `drive-agy`: setup, build model and reviewer
+- `drive-codex`: build model and reviewer, on its higher model
+- `drive-cursor`: setup and build model, and what goes wrong with any headless build model
+
+The read-only launch line every gate uses for a reviewer is in `review-lenses`, *Launch lines*.

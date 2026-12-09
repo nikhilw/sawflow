@@ -161,8 +161,8 @@ the harness (declined: it does not run this session and is not asked about again
 - **One fix check per round, on that round's fixes**, whoever made them, started once your fix review
   of them is done (*Fixing them yourself*, step 5; on a rework, once the restarted Round 1 has read
   the code), and settled before your next round settles (RL-10).
-  Note where the tree stood when each round began (a commit, or a saved diff), so you can hand it
-  exactly the fixes. Start a new one each time, on the fix-check model, under the outside-review
+  Note where the tree stood when each round began (a commit, or a saved diff; a CLI fix check's
+  snapshot records it), so you can hand it exactly the fixes. Start a new one each time, on the fix-check model, under the outside-review
   brief's fence (read-only, findings in its final message), with only: the fixes (their commit
   range, or the working-tree diff since the round began), the findings they were meant to fix, and what the user
   ruled. A CLI fix check reads a snapshot with the fixes in it (`/review-lenses`), and gets the fixes as its `REVIEW-CHANGE.diff`, never as a commit range its copy may not hold. It answers fixed or not fixed for each, and names anything the fixes broke. What it returns

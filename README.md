@@ -151,14 +151,14 @@ What I run day to day. Any capable model works in each seat; these are the ones 
 | Role | Model | CLI | Driven from Claude Code |
 |---|---|---|---|
 | Brainstorm, plan, review, verify | Opus 5.5 | Claude Code | (the main session) |
-| Build | Composer 2.5 | Cursor CLI | [recipe](docs/extras/driving-cursor-as-build-model.md) |
-| Outside reviewer | Gemini Flash 3.8 | Antigravity CLI (agy) | [recipe](docs/extras/driving-agy-as-plan-and-code-reviewer.md) |
+| Build | Composer 2.5 | Cursor CLI | [`drive-cursor`](skills/drive-cursor/SKILL.md) |
+| Outside reviewer | Gemini Flash 3.8 | Antigravity CLI (agy) | [`drive-agy`](skills/drive-agy/SKILL.md) |
 
-The Codex CLI also works as the build model or a reviewer ([recipe](docs/extras/driving-codex-as-build-model.md)),
-and agy can take the build seat too ([recipe](docs/extras/driving-agy-as-build-model.md)).
-[Review levels](docs/extras/review-levels-and-who-runs-them.md) maps which model runs which review
+Each agent CLI has a skill, installed with the rest, with its modes as headings: the Codex CLI as
+the build model or a reviewer ([`drive-codex`](skills/drive-codex/SKILL.md)), agy in either seat plus its setup
+([`drive-agy`](skills/drive-agy/SKILL.md)), and a separate `claude -p` process as a reviewer or phase driver
+([`drive-claude`](skills/drive-claude/SKILL.md)). [Review levels](docs/review-levels.md) maps which model runs which review
 on a long build.
-One-time setup for cursor-agent and agy is in [agent-cli-setup.md](docs/extras/agent-cli-setup.md).
 
 ### The skills
 
@@ -201,14 +201,7 @@ Law and adds the requirements tick-off and the drift audit.
 | [philosophy.md](docs/philosophy.md) | Why the workflow is shaped this way |
 | [comparison.md](docs/comparison.md) | Side by side with Spec Kit, Kiro, BMAD, Superpowers, gstack, Compound Engineering and Traycer |
 | [security.md](docs/security.md) | The standing scanner warnings on skills.sh, and what contains them |
-| [extras/driving-cursor-as-build-model.md](docs/extras/driving-cursor-as-build-model.md) | Worked recipe: running Cursor's CLI agent headless as the build model |
-| [extras/driving-agy-as-build-model.md](docs/extras/driving-agy-as-build-model.md) | The same for Google's Antigravity CLI (agy): what differs from Cursor |
-| [extras/driving-agy-as-plan-and-code-reviewer.md](docs/extras/driving-agy-as-plan-and-code-reviewer.md) | agy as the outside reviewer: the prompt, what ends a run early, checking its citations |
-| [extras/agent-cli-setup.md](docs/extras/agent-cli-setup.md) | One-time setup for cursor-agent and agy: skills, one allowlist in two formats, two probes |
-| [extras/driving-codex-as-build-model.md](docs/extras/driving-codex-as-build-model.md) | Codex as the build model or a reviewer: the sandbox, resuming, taking over from another build model |
-| [extras/driving-claude-cli-as-reviewer.md](docs/extras/driving-claude-cli-as-reviewer.md) | A separate `claude -p` process for the deep read or the fix check |
-| [extras/driving-claude-cli-as-phase-driver.md](docs/extras/driving-claude-cli-as-phase-driver.md) | Experimental: a `claude -p` process driving the build model through one phase |
-| [extras/review-levels-and-who-runs-them.md](docs/extras/review-levels-and-who-runs-them.md) | The review levels of a long build, and which model runs each |
+| [review-levels.md](docs/review-levels.md) | The review levels of a long build, which model runs each, and the `drive-*` skill for each agent CLI |
 
 ---
 
@@ -228,7 +221,7 @@ for typing. → [multi-model.md](docs/multi-model.md)
 > *Concretely: plan with Opus, then let Cursor's agent build the plan headless in the
 > background. The whole build comes back to your expensive model as a few hundred bytes —
 > a result line, not a transcript. [Here's the exact
-> recipe.](docs/extras/driving-cursor-as-build-model.md)*
+> recipe.](skills/drive-cursor/SKILL.md)*
 
 **2 · A review gate that takes ownership.**
 `/3p-review` reviews as an independent Senior Architect who *owns the code on
@@ -356,8 +349,8 @@ memory store extends it to work that is not phase-shaped.
 take the build lane, which is the point of making the plan a file rather than a conversation.
 Driving Cursor's agent headless in the background is written up end to end, including the
 launch prompt, the failure modes and the lines that prevent them, in
-[driving-cursor-as-build-model.md](docs/extras/driving-cursor-as-build-model.md), and the same for
-Google's Antigravity CLI in [driving-agy-as-build-model.md](docs/extras/driving-agy-as-build-model.md).
+the [`drive-cursor`](skills/drive-cursor/SKILL.md) skill, and the same for
+Google's Antigravity CLI in [`drive-agy`](skills/drive-agy/SKILL.md) and the Codex CLI in [`drive-codex`](skills/drive-codex/SKILL.md).
 
 **Long-lived subagents for long-running work.** A one-off subagent starts cold every time: it
 re-establishes context, re-explores, reports, and throws all of it away. Across a long task

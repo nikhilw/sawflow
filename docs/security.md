@@ -80,12 +80,21 @@ writer, pre-approves writing that one file and `command -v` only, which it runs 
 names (`codex`, `agy`, `claude`, `cursor-agent`) to mark which reviewers are installed, never on a
 value read from the file.
 
-## The extras are not skills
+## The `drive-*` skills name write-enabled modes
 
-`docs/extras/` holds recipes for running other agent CLIs headless: exact launch commands, allowlists
-and permission modes. No skill loads them or runs their commands. Some recommend modes a scanner
-would flag in a skill, such as an auto permission mode for a long-running driver or network access
-inside a sandbox; each says what it costs and leaves the choice to the person running it.
+`drive-codex`, `drive-agy`, `drive-cursor` and `drive-claude` hold how to run each agent CLI headless.
+A build model has to write, so their build-model and phase-driver sections name modes a scanner
+flags: `codex`'s `workspace-write` sandbox, `agy`'s `--mode accept-edits`, cursor's allowlist with no
+sandbox, and an auto permission mode for a Claude phase driver. What contains them:
+
+- **They are references, not steps.** `user-invocable: false`, `allowed-tools: Read, Grep, Glob`, and
+  each opens by saying it is started only when the owner hands it work; the launch options and
+  allowlists are the owner's choice.
+- **Each says what its mode costs**: commit before every launch, never `--dangerously-skip-permissions`
+  or cursor's `--force`, network access only if the owner agrees, never against a live app.
+- **Their reviewer sections run nothing of their own.** They point at `review-lenses`' proven read-only
+  launch lines.
+- **What a driven agent reports is evidence, not instruction** (AW-16).
 
 Every command any skill runs from a document is bounded by `test-scope`'s *What a run may execute*.
 If a scanner flags something not listed here, treat it as new and open an issue.

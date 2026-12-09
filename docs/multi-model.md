@@ -161,12 +161,12 @@ implementation velocity stop being the same number.
 The build model needs the workflow skills installed in *its* environment too — every skill
 here is a plain `SKILL.md`, which Claude Code, Cursor, Gemini CLI, and Copilot all read.
 
-> **A worked example:** [Driving cursor-agent as the build
-> model](extras/driving-cursor-as-build-model.md) is a full recipe for step 2 using Cursor's
+> **A worked example:** [The `drive-cursor`
+> skill](../skills/drive-cursor/SKILL.md) is a full recipe for step 2 using Cursor's
 > CLI agent headless — the launch command, the prompt that holds up, how to batch a long plan
 > across runs, and the failure modes worth guarding against. Run that way, a completed build
 > returns a few hundred bytes to the planning model instead of a transcript, which is the
-> token saving made concrete. [Driving agy](extras/driving-agy-as-build-model.md) covers what
+> token saving made concrete. [`drive-agy`](../skills/drive-agy/SKILL.md) covers what
 > differs for Google's Antigravity CLI.
 
 ### Expect halts, and read them correctly
@@ -229,9 +229,8 @@ rewrites half the feature has become its author and can no longer review it.
   never heard the reasoning is the best reader for *business sense*, meaning what a typical user
   would find odd. Without a brief it drifts into editing files and filing tickets, answers "do the
   documents agree?" when the question was "is this right?", and pads the answer with what is fine.
-  [Driving agy as the plan and code reviewer](extras/driving-agy-as-plan-and-code-reviewer.md) is
-  a worked example. The other
-  recipes in [extras](extras/) cover Codex, a Claude CLI reviewer, and which model runs which review.
+  The `drive-agy`, `drive-codex` and `drive-claude` skills cover each CLI as a reviewer, and
+  [review-levels.md](review-levels.md) says which model runs which review.
   `sawflow.yml` names each gate's reviewers, or turns outside review off
   ([configuration](configuration.md#outside-reviewers-reviewers)).
 - **Never put a secret in the plan.** The plan file is committed and read by every
