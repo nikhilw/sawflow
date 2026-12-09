@@ -24,17 +24,19 @@ flowchart TD
         B4 -- "refine / pivot" --> B1
         B4 -. "any time" .-> DS["/decision-summary<br/>plain-words recap<br/>changes nothing"]
         B4 -- "direction chosen" --> B5["Decision audit, lenses in full,<br/>then save docs/discussions/<br/>with What the User Sees,<br/>then second sweep · coherence"]
+        B5 --> B6["Outside reviewers<br/>sawflow.yml brainstorm list, in order,<br/>each settled + lens review;<br/>no list: offer one"]
     end
 
-    B5 --> P1
+    B6 --> P1
 
     subgraph Plan ["2 · Plan — /write-plan · planning model"]
-        P1["Codebase analysis<br/>pattern scan · security · state · failure modes<br/>+ removal table, if anything is removed"] --> P2["Write phased plan<br/>zero ambiguity for external models"]
+        P1["Codebase analysis<br/>pattern scan · security · state · failure modes<br/>+ removal table, if anything is removed"] --> P2["Write phased plan<br/>zero ambiguity for external models<br/>+ Guarantees table, for a port or refactor"]
         P2 --> P3["Ten-pass plan review, in rounds<br/>impact · consolidation · removal · logic · behaviour<br/>business sense · contracts · proof · coherence · runnable"]
         P3 --> P4["Save to docs/plans/new/"]
+        P4 --> P5["Outside reviewers<br/>sawflow.yml plan list, in order,<br/>each settled + through the passes;<br/>no list: offer one"]
     end
 
-    P4 --> Approve{"Human reviews<br/>and approves plan"}
+    P5 --> Approve{"Human reviews<br/>and approves plan"}
     Approve -- "revise" --> P1
     Approve -- "approved" --> MovePlan["Move plan<br/>new/ → plans/"]
     MovePlan --> ModelChoice{"Who builds?"}
@@ -64,7 +66,7 @@ flowchart TD
 
     subgraph BuildModel ["Build-model session — /build-model"]
         direction TB
-        X1["/build-phase across ALL phases<br/>cheaper model, or another tool<br/>ends on FULL suite - T4"] --> X2["/3p-review<br/>loop until clean"]
+        X1["/build-phase across ALL phases<br/>cheaper model, or another tool<br/>long plan: in batches, plan reviewers<br/>read each batch first<br/>ends on FULL suite - T4"] --> X2["/3p-review<br/>loop until clean"]
         X2 --> X3["/handoff-summary"]
         X3 --> X4([" STOP — does not verify "])
     end
@@ -74,12 +76,14 @@ flowchart TD
     BC --> R1
 
     subgraph FullReview ["4 · Holistic Review — /3p-review · main model, fresh eyes"]
-        R1["Senior Architect persona, fresh eyes<br/>read decision doc → plan → diff<br/>walk the removal table<br/>behaviour · business sense on the built thing<br/>at intake, once: re-derive claims, FULL suite - T4<br/>+ deep read by a fresh subagent, if chosen"] --> R2{"Findings?"}
+        R1["Senior Architect persona, fresh eyes<br/>read decision doc → plan → diff<br/>walk the removal table<br/>behaviour · business sense on the built thing<br/>at intake, once: re-derive claims, FULL suite - T4<br/>+ deep read: sawflow.yml deep_read,<br/>or chosen at intake"] --> R2{"Findings?"}
         R2 -- "fixable in place" --> R3["Fix issues"]
-        R3 --> R4["Re-test<br/>scoped per /test-scope<br/>lens review of the fixes,<br/>then a fresh small model's fix check, if chosen"]
+        R3 --> R4["Re-test<br/>scoped per /test-scope<br/>lens review of the fixes,<br/>then a fix check: sawflow.yml fix_check,<br/>or chosen at intake"]
         R4 --> R1
         R2 -- "too many / systemic" --> RB["Rework Brief<br/>a brief is a plan: trace, then verify<br/>back to the build model,<br/>then re-review from Round 1"]
-        R2 -- "none" --> R5["Sign-off run<br/>FULL suite - T4,<br/>or cite this review's own"]
+        R2 -- "none" --> RC["sawflow.yml code list, in order,<br/>each settled; findings go<br/>back through the rounds"]
+        RC -- "new findings" --> R3
+        RC -- "clean, or no list" --> R5["Sign-off run<br/>FULL suite - T4,<br/>or cite this review's own"]
     end
 
     R5 --> V1
