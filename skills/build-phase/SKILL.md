@@ -16,7 +16,7 @@ You are entering the **Build Phase** of the Structured Agentic Development Workf
 > **Where the reports go, and how much of one to write.** Every report this skill names is *said,
 > not saved*: emitted into the conversation, never written to a file this workflow did not name
 > (AW-29). Volume follows need (AW-28): when the user must act, the ask opens the report; when they
-> need not, they get **one line**. Progress is not an ask. A step below that says "record" means
+> need not, they get **one line**, and what is behind it is theirs when they ask. Progress is not an ask. A step below that says "record" means
 > keep it for the completion report, not say it now.
 
 ## Your Mission

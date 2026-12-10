@@ -27,6 +27,12 @@ config files use `$HOME` written out, never `~`.
 `find -delete` and `awk`'s `system()` write or execute, which is why they are left off. A language
 runtime or build tool on the list is a shell, and there is no sandbox, so commit before every launch.
 
+**Subagent model.** Set `exploreSubagentModel` in the same file to `inherit`, so cursor's explore
+subagent runs on the model you launched, not one billed to another pool. It accepts only `default`
+or `inherit`; a model name fails validation, and cursor then silently rewrites **the whole file** to
+defaults at the next launch, allowlist included. After any hand edit, launch once and confirm the
+allowlist is still there.
+
 **`--auto-review`**, if you choose it for a cursor-agent run:
 
 - **`--auto-review` is opt-in and widens the boundary.** A server classifier auto-runs what it judges

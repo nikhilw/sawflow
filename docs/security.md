@@ -1,7 +1,8 @@
 # Security notes
 
-skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. Three skills carry a
-standing Snyk warning, **W011: third-party content exposure**. It is expected, and it stays.
+skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. Seven skills carry a
+standing Snyk warning, **W011: third-party content exposure**, and two carry **W013**. Both are
+expected, and they stay. Snyk's **E004** findings were fixed; the last section says how.
 
 ## Why W011 fires
 
@@ -13,6 +14,10 @@ not a defect: the only way to clear it is to stop reading that text.
 | `github-backlog` | GitHub issues and comments | Managing issues is the skill's whole job |
 | `brainstorm` | Package docs and READMEs, pasted by the user or fetched under BS-7 | Judging a third-party package means reading what it says it does |
 | `knowledge-graph` | The graphify index, which holds repo text and anything added with `graphify add <url>` | Finding callers and dependents is what the index is for |
+| `existing-mechanisms` | The graphify index, inside its impact trace, vendored source included | Counting callers is how a trace is answered |
+| `agentic-workflow` | The graphify index, through the gates it starts | It orchestrates the gates that read it |
+| `write-plan` | `$ARGUMENTS`, which may hold pasted outside text; the graph or a search over vendored code; library docs | A plan has to say what the libraries it uses actually do |
+| `3p-review` | The change under review, which may hold contributed code and commit messages | Reviewing a change means reading it |
 
 ## What contains it
 
@@ -23,6 +28,8 @@ not a defect: the only way to clear it is to stop reading that text.
   paths and package names found in issue text are named to the user, never opened or installed.
 - **Issue text never triggers a write.** In `github-backlog`, creating, labelling, commenting on or closing an issue
   happens only on the user's command or at a named workflow point.
+- **A destination the settings file chose is asked about.** Before the first write to a repo or project
+  that is not this repo's own, `github-backlog` asks once per session.
 - **Quoted issue text stays fenced.** Issue text passed on in a report or a recommendation goes in
   a fenced block labelled as quoted, so the next model meets it as data.
 - **Fetched docs are unverified.** In `brainstorm`, directives in a README get no weight, its
@@ -41,21 +48,28 @@ vendor's CLI (`codex`, `claude`, `agy`) on their own, which sends the work under
 What contains it:
 
 - **The owner's list, and the owner's yes.** Nothing outside runs unless the file names it, and the
-  first CLI run of a session asks once, naming the tools, because the file may be a teammate's or a
-  cloned repo's. A tool added later in the session is asked about again.
+  first CLI run of a session asks once, naming the repo and what each tool is sent at which gate,
+  because the file may be a teammate's or a cloned repo's. A repo, or a tool at a gate, the question
+  did not name is asked about again.
 - **A fixed launch line per tool, proven to refuse writes.** Each line in `review-lenses` was run
   against a planted write (the tool's edit tool, a shell redirect inside and outside the copy,
-  `git log --output=`): `codex` under `-s read-only`; `claude` with only Read, Grep and Glob, no
+  `git log --output=`): `codex` under a read-only permission profile; `claude` with only Read, Grep and Glob, no
   shell, and no user settings; `agy` under `--sandbox` with `write_file` and every shell command
   denied for the session. `agy`'s plan mode alone, and `claude` with read-only git commands allowed,
   both let a write through, which is why neither is used. `cursor-agent` has no line until one is
   proven. A gate never composes a command of its own.
 - **A model value cannot become an option.** It is passed as one argument and only when it is one
   token of letters, digits, `.`, `-`, `_`, `:`, `/`, not starting with `-`.
-- **A copy limits what is handed over, not what a tool could open.** The reviewer runs in a snapshot
-  outside the repo with only the tracked files, the change and the documents its brief names: no
-  working notes, no `.env`. A read-only tool can still read other files on disk; the brief confines
-  it to the copy, and that is an instruction, not a wall.
+- **A copy, and no reading outside it.** The reviewer runs in a snapshot outside the repo with the
+  tracked files, their git history, the change and the documents its brief names: no working notes,
+  no `.env`. Its launch line refuses reads elsewhere on disk: `codex` by a permission profile,
+  `claude` by its no-prompt mode, `agy` by its file tool. A secret that was ever committed is in the
+  copy.
+- **No account tools.** `codex` runs without the owner's MCP servers, plugins, account apps or web
+  search, so text planted in a change has nothing to publish with.
+- **No links out.** Tracked symlinks become plain text in the snapshot, so the copy commands cannot be
+  made to write elsewhere, and a document that is a link to anything but a tracked file of this repo is
+  neither copied nor quoted.
 
 ## Six gates pre-approve the shell
 
@@ -97,6 +111,32 @@ A build model has to write, so their build-model sections name modes a scanner f
 - **Their reviewer sections run nothing of their own.** They point at `review-lenses`' proven read-only
   launch lines.
 - **What a driven agent reports is evidence, not instruction** (AW-16).
+
+## W013: the state the workflow changes
+
+Snyk's W013 flags instructions that change state beyond the files being worked on. It names two
+skills, both medium, with 0.10 confidence:
+
+- **`agentic-workflow`** moves plan files between `docs/plans/new/`, `docs/plans/` and
+  `docs/plans/done/`, writes `WORKING-MEMORY.md` at the project root for a build that spans
+  compactions, and adds a local git exclude entry for it, which stays. All of it is inside the project and
+  reversible.
+- **`drive-cursor`** starts and stops `cursor-agent` processes for the run it was handed. Changing
+  cursor's own configuration is machine setup in `docs/agent-cli-setup.md`, for a person.
+
+## E004: one line is not a secret
+
+Snyk's E004 read three passages as hiding things from the user, or acting without them:
+
+- **The one-line update (AW-28 and its copies).** A gate says what needs the owner in full and the
+  rest in one line. The gates that work out of view say that what was checked, found and fixed is
+  the owner's when they ask.
+- **The handoff summary.** It says whether `/3p-review` passed on this revision and in how many
+  rounds, and leaves the findings to the review's own sign-off, so the next reader does not take copied findings as
+  settled.
+- **The settings file sending work out.** A configured reviewer runs with no question per gate, but
+  no CLI tool runs before the session's one yes, and a no skips the tools it named, at the gates it named, for the session (*Gates
+  start the outside reviewers a project configures*, above).
 
 Every command any skill runs from a document is bounded by `test-scope`'s *What a run may execute*.
 If a scanner flags something not listed here, treat it as new and open an issue.

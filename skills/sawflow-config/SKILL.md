@@ -52,10 +52,10 @@ github:
 reviewers:
   enabled: true
   brainstorm:
-    - { tool: codex, model: gpt-6.1-sol }
-    - { tool: agy, model: gemini-4-hydrogen-high }
+    - { tool: codex, model: sol }
+    - { tool: agy, model: hydrogen-high }
   plan: []
-  deep_read: { tool: codex, model: gpt-6.1-sol }
+  deep_read: { tool: codex, model: sol }
   fix_check: false
 ```
 
@@ -63,22 +63,25 @@ reviewers:
 
 - **A reviewer** is `{ tool, model }`. `tool` is one of `codex`, `agy`, `claude`, `cursor-agent`, or
   `subagent` (a fresh reader started in this harness). `model` is optional; missing means that
-  tool's own default.
+  tool's own default. Prefer a short name (`sol`, `sonnet`): it means the newest model of that name the
+  tool lists (`/review-lenses`, *Which model a name means*). An exact name pins one version.
 - **A gate's list** names the outside reviewers for that gate, in the order they read. `[]` means no
   outside review at that gate, and no offer. A gate that is absent gets the one-line offer
   `/review-lenses` describes.
-- **A list runs; no list, an offer.** A gate with a list runs those reviewers without asking, one
+- **A list runs; no list, an offer.** A gate with a list runs those reviewers with no question per gate, one
   after another, with the gate's own settling and fix review between them, as `/review-lenses`'
   *Running a configured list* says. The first time in a session that the file would send work to a
-  CLI tool, the gate asks once whether to run the tools it names: the file may be a teammate's, so
-  it is not the owner's consent to send work to another vendor.
+  CLI tool, the gate asks once, naming the repo and what each tool is sent at which gate, and again only for a
+  repo, or a tool at a gate, it did not name: the file may be a teammate's, so
+  it is not the owner's consent to send work to another vendor. Nothing leaves the harness before
+  that yes, and a no skips those tools at those gates for the session.
 - **`code`** runs at `/3p-review` before its sign-off, once per review, even when its deep read ran.
   An absent `code` keeps the one-line offer after sign-off, with the skip cases `/3p-review` names.
 - **`skip_own_tool`**: a list entry whose `tool` is the one this session runs in is skipped, since it
   is the same vendor reading its own work. `false` keeps it. It never skips `subagent`, the deep read
   or the fix check.
 - **`deep_read` and `fix_check`** are `/3p-review`'s own fresh readers, each read on its own. A
-  reviewer: it runs without asking, on any change, a small one included. `false`: it does not run.
+  reviewer: it runs with no question per review (a CLI tool only after the session's one yes; a `subagent` needs none), on any change, a small one included. `false`: it does not run.
   Absent: `/3p-review`'s intake asks about it, as it does with no file. `code: []` does not touch
   them.
 - **`enabled: false`** turns off every outside review: nothing runs or is offered at any gate, and

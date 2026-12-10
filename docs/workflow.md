@@ -399,7 +399,7 @@ compare against.
 ### The Build Handoff Summary
 
 When a dedicated build model's build is complete **and reviewed**, `/handoff-summary` emits a fixed-format record: the plan
-revision built against, every halt and how it was resolved, deviations from the plan, the
+revision built against, whether its `/3p-review` passed and in how many rounds, every halt and how it was resolved, deviations from the plan, the
 verification runs with their rungs and how many mutation checks were witnessed, unproven criteria,
 and open concerns. It lives in its own
 skill so the exact template is loaded into context at the moment it is written, which keeps

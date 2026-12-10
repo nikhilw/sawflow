@@ -12,7 +12,7 @@ Set it up with `/sawflow-setup`:
 /sawflow-setup use bdd
 /sawflow-setup caveman full
 /sawflow-setup use github issues
-/sawflow-setup plan reviewers codex gpt-6.1-sol then agy
+/sawflow-setup plan reviewers codex sol then agy
 /sawflow-setup reviewers off
 ```
 
@@ -35,12 +35,12 @@ github:
 reviewers:
   enabled: true             # true | false; false turns every outside review off
   brainstorm:               # a list, read in order; [] = no outside review here
-    - { tool: codex, model: gpt-6.1-sol }
-    - { tool: agy,   model: gemini-4-hydrogen-high }
+    - { tool: codex, model: sol }
+    - { tool: agy,   model: hydrogen-high }
   plan:
-    - { tool: codex, model: gpt-6.1-sol }
+    - { tool: codex, model: sol }
   code:
-    - { tool: codex, model: gpt-6.1-sol }
+    - { tool: codex, model: sol }
 ```
 
 **A bad entry** (a value outside its choices, a misspelt key, a file that does not parse) does not
@@ -87,8 +87,8 @@ install the caveman package separately.
 |---|---|
 | `github.issues: false` *(default)* | Backlog lives in local `bugs.md` / `features.md` and `docs/plans/` |
 | `github.issues: true` | `/github-backlog` tracks it in GitHub Issues through a GitHub MCP server |
-| `github.repo` | A different repo, as `owner/name`, when issues live outside `origin` |
-| `github.project` | A GitHub Project (V2) board to add cards to |
+| `github.repo` | A different repo, as `owner/name`, when issues live outside `origin`. The first write there in a session asks you first |
+| `github.project` | A GitHub Project (V2) board to add cards to. One that is not visibly owned by `origin`'s owner asks the same way |
 
 With GitHub enabled, the repo is derived from `git remote get-url origin`, so the common case needs
 no `github.repo`.
@@ -109,23 +109,25 @@ who reads, and whether they run on their own.
 | Setting | Behaviour |
 |---|---|
 | a gate absent *(default)* | That gate offers an outside review in one line |
-| a gate's list | Those reviewers run without asking, one after another. Each one's findings are settled, and the fixes reviewed through the lenses, before the next reads |
+| a gate's list | Those reviewers run with no question per gate, one after another, a CLI tool only after the session's one yes. Each one's findings are settled, and the fixes reviewed through the lenses, before the next reads |
 | a gate's `[]` | No outside review at that gate, and no offer |
 | `enabled: false` | No outside review anywhere, and `/3p-review` runs no fresh readers of its own |
 | `skip_own_tool` *(default `true`)* | A list skips the reviewer of the tool the session runs in, so Claude Code skips `claude` |
-| `deep_read`, `fix_check` | `/3p-review`'s own fresh readers: a reviewer runs without asking, on any change; `false` never runs; absent, it asks at intake |
+| `deep_read`, `fix_check` | `/3p-review`'s own fresh readers: a reviewer runs with no question per review (a CLI tool only after the session's one yes; a `subagent` needs none), on any change; `false` never runs; absent, it asks at intake |
 
 The gates are `brainstorm` (the decision document), `plan`, and `code` (read at `/3p-review`, once,
 before its sign-off). A reviewer is `{ tool, model }`; `tool` is `codex`, `agy`, `claude`,
-`cursor-agent` or `subagent` (a fresh reader in the same harness), and `model` is optional. Turning
+`cursor-agent` or `subagent` (a fresh reader in the same harness), and `model` is optional. A short name such as `sol` means
+the newest model of that name the tool lists, so the file does not go stale; an exact name pins one
+version. Each review's line names the model that ran. Turning
 reviews off keeps the lists in the file, so turning them back on is one change.
 
 **Before work leaves your machine.** `sawflow.yml` is shared through the repo, so a list a teammate
 committed is not your consent to send your work to another vendor. The first time in a session that
-a gate would start a CLI reviewer, it asks once, naming the tools; your answer holds for the
+a gate would start a CLI reviewer, it asks once, naming the repo and what each tool is sent at which gate; your answer holds for the
 session. A CLI reviewer reads a copy of the repo made outside it, holding the tracked files, the
 change under review and the documents its brief names, and no other untracked or ignored file. It
-runs from a fixed launch line proven to refuse writes (`review-lenses`); `cursor-agent` has no
+runs from a fixed launch line proven to refuse writes and reads outside that copy (`review-lenses`); `cursor-agent` has no
 proven line yet, so a list entry for it is skipped with a note. A failed run gets one retry; a quota
 error moves straight to the next reviewer.
 

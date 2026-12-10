@@ -15,7 +15,7 @@ You are emitting the **Build Handoff Summary** — the single artifact that carr
 
 ## When this runs
 
-This skill is invoked **after** the build is complete and **after** `/3p-review` has passed. It does not build, test, or review — it only produces the handoff record. If `/3p-review` has not run yet, stop and run it first; a rework under a Rework Brief is the exception (`/build-model`). `/3p-review` is its own artifact — the handoff summary does not restate or reference its findings.
+This skill is invoked **after** the build is complete and **after** `/3p-review` has passed. It does not build, test, or review; it only produces the handoff record. If `/3p-review` has not run yet, stop and run it first; a rework under a Rework Brief is the exception (`/build-model`). `/3p-review` is its own artifact: the handoff summary says whether it ran and passed, and in how many rounds, and does not restate its findings.
 
 ## Your only job
 
@@ -26,6 +26,7 @@ Follow the template below: same headings, same order, same casing. Fill each sec
 
 **Plan:** [plan file path]
 **Plan revision built against:** [amendment IDs applied during this build, e.g. "A1, A2", or "as approved"]
+**Review:** [`/3p-review` passed after N rounds, sign-off given in the build session / not run on this revision: rework under a Rework Brief]
 
 ### Halts
 - **Phase N** — [what was halted on, one line] → [resolved by amendment A1 / overruled by the user / withdrawn after investigation]
@@ -59,7 +60,7 @@ Follow the template below: same headings, same order, same casing. Fill each sec
 - **A judgement the plan or the brief explicitly left to you belongs in Concerns**, with which way you went and what you checked. It is the one kind of decision that is neither a deviation nor a halt, because the contract told you to decide, and the reviewing model is required to re-trace it. It can only do that against a choice you named, so an unreported one reads as no decision having been made.
 - **Unproven Criteria is the section you will be tempted to leave empty.** Anything you checked by reading rather than running, skipped as "obviously fine", or intended to come back to, goes here. A criterion omitted here reads as green to the next model, and that is how an unbuilt path ships.
 - **A rung is not decoration, and never round it up.** The reviewer re-runs from the plan and compares rung against rung; a T2 run reported as the full suite is a false claim that every later gate inherits. If a criterion was only ever proven at a scoped rung, say so, and if the distinction is genuinely unclear to you, report the narrower one.
-- **Do not mention `/3p-review`.** Review is its own artifact with its own outcome; the handoff summary is not the place to report it. Any residual concern worth carrying forward belongs under Concerns, in your own words, not attributed back to the review.
+- **Say whether `/3p-review` passed on this revision; do not restate its findings.** After a rework it has not, whatever an earlier round said. The findings are in its sign-off, and the next reader runs its own review, so findings copied here would be read as settled when they are not. An open *For the owner* question from that sign-off goes under Concerns, tagged `[BUSINESS SENSE]`, since the next reader may never see the sign-off. Any residual concern worth carrying forward belongs under Concerns, in your own words.
 
 ## What happens next
 

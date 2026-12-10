@@ -45,7 +45,8 @@ cd <repo> && cursor-agent -p --output-format json --model <model> \
 - **The JSON is written only at exit.** A 0-byte log means "still running" as often as "died"; check
   the process. A killed run leaves no account of itself, only the code on disk.
 - **A fresh git worktree is untrusted**, and the run dies in seconds with "Workspace Trust Required".
-  Add `--trust`. It leaves the allowlist in force.
+  Add `--trust`, and only for a worktree made from the owner's own repo for this build.
+  It leaves the allowlist in force.
 - **Never add `--auto-review` yourself.** It lets a server approve commands off the allowlist; whether
   to use it is the owner's choice (`docs/agent-cli-setup.md`).
 
@@ -191,10 +192,8 @@ fix that.
 different pool, and no flag turns subagents off. So keep the prompt's no-subagents line, and scope any
 "use a smaller model for bulk work" line in your project's instructions to the planning model.
 
-- `exploreSubagentModel` in `$HOME/.cursor/cli-config.json` should be `inherit`. It accepts only `default`
-  or `inherit`; a model name fails validation, and cursor then silently rewrites **the whole file** to
-  defaults at the next launch, allowlist included. After any hand edit, launch once and confirm the
-  allowlist is still there.
+- Which model cursor's own explore subagent uses is machine setup, done by a person:
+  `docs/agent-cli-setup.md`, *cursor-agent*. A skill never changes it.
 - To audit which models a run used: each chat is `$HOME/.cursor/chats/<hash>/<agent-id>/store.db`; search
   its `blobs` for `"modelName":"` and `"model":"`.
 

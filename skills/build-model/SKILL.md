@@ -51,7 +51,7 @@ Run these steps **in order**. Each step has a clear owner; do not collapse them 
 
 2. **Review: `/3p-review`.** Run a holistic third-person review of the **entire** implementation. This is a loop: if it raises any findings, fix them and re-review from scratch. Continue until **zero open findings**, with every row of its ledger settled. A criterion the plan marks manual, with WP-5's recorded check, that this session cannot perform is not a finding to loop on: it goes in the handoff's Unproven Criteria for the main model's review and the user (`/3p-review`, *Blocking Gates*). A path the plan gives no proof at all stays a finding. Completing the build is what triggers this step; do not stop after building.
 
-3. **Hand off: `/handoff-summary`.** Emit the Build Handoff Summary in its exact format. Review is a gate, not content: the summary does not restate the `/3p-review` result.
+3. **Hand off: `/handoff-summary`.** Emit the Build Handoff Summary in its exact format. Review is a gate, not content: the summary says `/3p-review` passed and in how many rounds, and does not restate its findings.
 
 4. **Pause.** Present the handoff summary and **STOP**. Do not run `/verify-completion`, do not archive the plan, do not start new work. The user carries the summary to the main model, which re-reviews and verifies. Say in one line that the work is not done until it has: this session never claims done (AW-30).
 
@@ -75,7 +75,7 @@ A halt suspends the sequence; it does not end your session and it does not skip 
 
 The reviewing model returns rework here when the findings are too many or too systemic for it to fix without losing its independence. When you receive one:
 
-1. **Work it item by item, in severity order.** Each item states where, what is wrong, what is required, and the command that proves it. Do not redesign around it — the required change is already decided.
+1. **Work it item by item, in severity order.** Each item states where, what is wrong, what is required, and the run that proves it: a plan criterion or a test. Take its command from the plan, or the repo's own test command for a test it names, within step 5's bound. Do not redesign around it: the required change is already decided.
 2. **Failing test first, every time.** Reproduce the defect, then fix it. An item fixed with no test that was red first is not done.
 3. **Fix the Systemic section as one change**, at every site listed — not site-by-site with three different shapes of fix.
 4. **Respect "Do not touch."** Files outside the brief's scope stay untouched, including anything already dirty in the worktree.
@@ -98,7 +98,7 @@ If an item is wrong or impossible as written, say so explicitly with the reason 
 - **Surface plan problems, don't paper over them.** This is the Standing Instruction above, and "If you halt" is the procedure. Anything still unresolved when you hand off goes in the handoff's Concerns.
 - **The review loop is a loop.** One clean pass is required; any fix triggers a fresh review. A `/3p-review` ask under RL-7 stops it until the user answers, and then it carries on.
 - **You pay for both mandatory full-suite runs, and you cannot net them out.** In this session you are the builder *and* the reviewer, so both of `/test-scope`'s "always" rows land on you: the one at Phase Completion and the one where `/3p-review` re-derives the builder's claims. They will often run minutes apart against an identical tree and that is not waste. The second exists precisely because the first was reported by the model being checked, which in this session is you. Scope the runs in between; never fold these two into one.
-- **A finished step is one line, not a report** (AW-28). This session emits up to five things in full:
+- **A finished step is one line, not a report** (AW-28), and what is behind it is the user's when they ask. This session emits up to five things in full:
   `/build-phase`'s build completion report, a Build Halt Report if you halt, a `/3p-review` ask under
   RL-7 if one comes, its sign-off, and the handoff summary. Each is *said, not saved* (AW-29). If
   this build will outlast a session, also keep `WORKING-MEMORY.md` at the project root, out of

@@ -29,8 +29,8 @@ Three roles. Two of them are mandatory; they are allowed to be the same model.
 
 | Role | Does | Needs | Reasonable choices |
 |---|---|---|---|
-| **Planning model** | `/brainstorm`, `/write-plan` — explores the problem, challenges the design, resolves every decision, writes the plan file | Deep reasoning, long context, architectural judgment | Your best available model — Opus 5, or whatever you reserve for hard thinking |
-| **Build model** | `/build-model` → `/build-phase` per phase → `/3p-review` → `/handoff-summary` | Accurate code generation, tool use, patience | **Sonnet 5 is the default choice** — it executes a well-specified plan without needing to design. Also: Cursor, Copilot, Gemini Flash, or a local model |
+| **Planning model** | `/brainstorm`, `/write-plan`: explores the problem, challenges the design, resolves every decision, writes the plan file | Deep reasoning, long context, architectural judgment | Your best available model: Opus, or whatever you reserve for hard thinking |
+| **Build model** | `/build-model` → `/build-phase` per phase → `/3p-review` → `/handoff-summary` | Accurate code generation, tool use, patience | **Sonnet is the default choice**: it executes a well-specified plan without needing to design. Also: Cursor, Copilot, Gemini Flash, or a local model |
 | **Review model** *(optional)* | `/3p-review` on the returning change set, then `/verify-completion` | Fresh eyes, no authorship bias | Usually the planning model. Occasionally a *third*, deliberately different model — a reviewer that shares no blind spots with either author |
 
 By default the planning model also reviews and verifies. Splitting the reviewer out is an
@@ -41,13 +41,13 @@ upgrade, not a requirement.
 The plan is what makes a smaller build model viable. The better the plan resolves decisions,
 the less judgment the build model needs, and the further down the tiers you can go:
 
-- **Opus 5 — planning.** Buy its reasoning once, for the work that decides the architecture.
+- **Opus: planning.** Buy its reasoning once, for the work that decides the architecture.
   Using it to type out a plan it already wrote is the waste this whole split exists to stop.
-- **Sonnet 5 — building.** The default build model. A `/write-plan` output that names exact
+- **Sonnet: building.** The default build model. A `/write-plan` output that names exact
   files, signatures, and test commands leaves execution, not design — which is what this tier
   is good at. It also has the judgment to run the plan review at the top of `/build-phase`
   and to halt on a defect rather than building around it.
-- **Haiku 4.5 — mechanical work.** Genuinely viable as a build model when the plan is
+- **Haiku: mechanical work.** Genuinely viable as a build model when the plan is
   *unusually* explicit and the phases are small and independent; expect it to halt more often,
   which is the fence working rather than a failure. Its more reliable home is subagent work,
   below.
@@ -113,7 +113,7 @@ left ambiguous is a decision the build model will make silently, at the worst po
 moment. The plan is where the expensive model's foresight gets *stored*.
 
 **Return contract — the Build Handoff Summary.** `/handoff-summary` emits a fixed-format
-record of the plan revision built against, every halt and how it was resolved, every deviation
+record of the plan revision built against, whether the build's own `/3p-review` passed, every halt and how it was resolved, every deviation
 from the plan, the verification runs with their rungs and the mutation checks witnessed, the
 criteria left unproven, and every open
 concern. The user carries it back. The main model then runs `/3p-review` **again**, with the summary

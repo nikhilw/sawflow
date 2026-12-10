@@ -95,6 +95,8 @@ snapshot, never in the repo (*The snapshot a CLI reviewer reads*). The brief is 
 brief from the same skill.
 
 - `-o` holds the review. Check it is not empty before counting the review as run.
-- `read-only` stops writes, not reads: it can still open files elsewhere on disk. After the run, check
-  its commands in the log for paths outside the snapshot.
+- Use that line exactly. `-s read-only` alone stops writes but reads the whole disk, and leaves the
+  owner's account apps on.
+- **More than one Codex can be installed.** `timeout` and scripts skip shell functions and can start
+  an older one. The log's first lines name the version and the model that ran.
 - Its findings are claims, like any reviewer's: verify each one.

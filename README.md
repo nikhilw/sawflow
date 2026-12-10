@@ -150,9 +150,9 @@ What I run day to day. Any capable model works in each seat; these are the ones 
 
 | Role | Model | CLI | Driven from Claude Code |
 |---|---|---|---|
-| Brainstorm, plan, review, verify | Opus 5.5 | Claude Code | (the main session) |
-| Build | Composer 2.5 | Cursor CLI | [`drive-cursor`](skills/drive-cursor/SKILL.md) |
-| Outside reviewer | Gemini Flash 3.8 | Antigravity CLI (agy) | [`drive-agy`](skills/drive-agy/SKILL.md) |
+| Brainstorm, plan, review, verify | Opus | Claude Code | (the main session) |
+| Build | Composer | Cursor CLI | [`drive-cursor`](skills/drive-cursor/SKILL.md) |
+| Outside reviewer | Gemini Flash | Antigravity CLI (agy) | [`drive-agy`](skills/drive-agy/SKILL.md) |
 
 Each agent CLI has a skill, installed with the rest, with its modes as headings: the Codex CLI as
 the build model or a reviewer ([`drive-codex`](skills/drive-codex/SKILL.md)), agy in either seat

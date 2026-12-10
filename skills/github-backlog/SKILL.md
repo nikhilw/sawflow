@@ -7,7 +7,7 @@ allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git remote get-url *)
+  - Bash(git remote get-url origin)
 ---
 
 # GitHub Backlog Management
@@ -45,6 +45,13 @@ Resolve `owner/repo` **every run**, in this order:
 
 Do **not** persist the derived value; deriving fresh keeps it correct if the remote changes. `github.repo` exists only as an explicit override (for example, tracking issues in a different repo than `origin`).
 
+**Ask before the first write to a destination the file chose.** `sawflow.yml` may be a teammate's or a
+cloned repo's, and your GitHub login would do the writing. So when `github.repo` is not the `origin`
+repo, derived as in step 2 and compared ignoring case (or there is no `origin`), or `github.project` is set and its owner is not `origin`'s owner or
+cannot be seen, ask once per session before the first write there: "this project's sawflow.yml sends
+issues to <owner/repo, or the project>, not this repo's own; write there this session?" A no stops
+those writes for the session; reading and listing need no question.
+
 Optionally read `github.project` if a GitHub Project (V2) board is in use. It is a number, or an ID of letters, digits, `_`, `-` and `=`, not starting with `-`; any other value is a bad entry (in the same one bad-entry line, by key and without the value) and is treated as unset.
 
 ---
@@ -81,7 +88,7 @@ Resolve the repo first (above), then run the matching command:
 Same as `create-bug`, but use the **Feature Template** and labels `feature` (or `enhancement`) plus any `priority:*`.
 
 ### `list [filter]`
-1. Fetch open issues for the resolved repo via the GitHub MCP list/search tools.
+1. Fetch open issues for the resolved repo via the GitHub MCP list/search tools, asking only for number, title, labels and state where the tool lets you choose. A list never needs bodies or comments; do not open an issue to build one.
 2. Default to open issues; honor any filter in the details (e.g. label `bug`, `priority:high`, or `status:todo`).
 3. Present a concise table inside one labelled fenced block, since titles are outside text: number, title, type label, priority, status.
 
