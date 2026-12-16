@@ -217,6 +217,7 @@ update whichever of these it touches:
 | File | Holds |
 |---|---|
 | `README.md` | Setup (3 steps), how to use it, the docs index, then differentiators + the reduced model-split diagram |
+| `docs/workflow-simplified.md` | The workflow at a glance: a simple diagram, the five steps, the intent audit, where the owner rules |
 | `docs/workflow.md` | The full lifecycle diagram and the phase-by-phase detail |
 | `docs/multi-model.md` | Planning/build/review model split, the two contracts, the model-split diagram |
 | `docs/agent-config.md` | What users put in their `CLAUDE.md` / `AGENTS.md` |
@@ -229,8 +230,8 @@ update whichever of these it touches:
 | `docs/agent-cli-setup.md` | One-time machine setup for cursor-agent and agy, and the experimental Claude phase driver; for people, never loaded by a skill |
 | `docs/review-levels.md` | The review levels of a long build, which model runs each, and the `drive-*` skill for each agent CLI |
 
-Two diagrams exist and both must stay in sync with the skills: the **full lifecycle** in
-`docs/workflow.md` and the **reduced model-split** duplicated in `README.md` and
-`docs/multi-model.md`. Render-check any diagram edit before committing:
+Three diagrams exist and all must stay in sync with the skills: the **full lifecycle** in
+`docs/workflow.md`, the **simplified lifecycle** in `docs/workflow-simplified.md`, and the
+**reduced model-split** duplicated in `README.md` and `docs/multi-model.md`. Render-check any diagram edit before committing:
 `npx -y -p @mermaid-js/mermaid-cli mmdc -i diagram.mmd -o out.png` — mermaid accepts syntax
 that lays out badly, so look at the image, don't just confirm it parses.

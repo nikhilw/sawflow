@@ -193,6 +193,7 @@ Law and adds the requirements tick-off and the drift audit.
 
 | Document | What's in it |
 |---|---|
+| [workflow-simplified.md](docs/workflow-simplified.md) | The workflow at a glance: five steps, one diagram, and how your intent is audited at the end |
 | [workflow.md](docs/workflow.md) | The full lifecycle, phase by phase, with the complete diagram |
 | [multi-model.md](docs/multi-model.md) | The planning/build/review model split and the two contracts |
 | [agent-config.md](docs/agent-config.md) | What to put in `CLAUDE.md` / `AGENTS.md` |
