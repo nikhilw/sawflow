@@ -117,7 +117,7 @@ who reads, and whether they run on their own.
 
 The gates are `brainstorm` (the decision document), `plan`, and `code` (read at `/3p-review`, once,
 before its sign-off). A reviewer is `{ tool, model }`; `tool` is `codex`, `agy`, `claude`,
-`cursor-agent` or `subagent` (a fresh reader in the same harness), and `model` is optional. A short name such as `sol` means
+`cursor-agent`, `grok` or `subagent` (a fresh reader in the same harness), and `model` is optional. A short name such as `sol` means
 the newest model of that name the tool lists, so the file does not go stale; an exact name pins one
 version. Each review's line names the model that ran. Turning
 reviews off keeps the lists in the file, so turning them back on is one change.
@@ -127,8 +127,8 @@ committed is not your consent to send your work to another vendor. The first tim
 a gate would start a CLI reviewer, it asks once, naming the repo and what each tool is sent at which gate; your answer holds for the
 session. A CLI reviewer reads a copy of the repo made outside it, holding the tracked files, the
 change under review and the documents its brief names, and no other untracked or ignored file. It
-runs from a fixed launch line proven to refuse writes and reads outside that copy (`review-lenses`); `cursor-agent` has no
-proven line yet, so a list entry for it is skipped with a note. A failed run gets one retry; a quota
+runs from a fixed launch line proven to refuse writes and reads outside that copy (`review-lenses`); `cursor-agent` and `grok` have no
+proven line yet, so a list entry for either is skipped with a note. A failed run gets one retry; a quota
 error moves straight to the next reviewer.
 
 ---

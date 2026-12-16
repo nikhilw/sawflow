@@ -161,9 +161,9 @@ implementation velocity stop being the same number.
 The build model needs the workflow skills installed in *its* environment too — every skill
 here is a plain `SKILL.md`, which Claude Code, Cursor, Gemini CLI, and Copilot all read.
 
-> **A worked example:** [The `drive-cursor`
-> skill](../skills/drive-cursor/SKILL.md) is a full recipe for step 2 using Cursor's
-> CLI agent headless — the launch command, the prompt that holds up, how to batch a long plan
+> **A worked example:** [The `drive-grok`
+> skill](../skills/drive-grok/SKILL.md) is a full recipe for step 2 using the Grok Build
+> CLI headless: the launch command, the prompt that holds up, how to batch a long plan
 > across runs, and the failure modes worth guarding against. Run that way, a completed build
 > returns a few hundred bytes to the planning model instead of a transcript, which is the
 > token saving made concrete. [`drive-agy`](../skills/drive-agy/SKILL.md) covers what

@@ -140,7 +140,7 @@ subagent, say so once and review without them.
 
 **How each one runs.** A `subagent` reader is started in this harness, with read-only tools where
 the harness lets you choose them, and reads the repo itself; in a harness that cannot start one it is
-recorded as not having run. A CLI reader (`codex`, `claude`, `agy`, `cursor-agent`) runs whether or
+recorded as not having run. A CLI reader (`codex`, `claude`, `agy`, `cursor-agent`, `grok`) runs whether or
 not the harness can start a subagent, by `/review-lenses`' *Running a configured list*, *The snapshot
 a CLI reviewer reads* and *Launch lines*. Binding here even if you never open that file: it runs only
 from its proven launch line in that table, never a command you compose, and a tool with no line

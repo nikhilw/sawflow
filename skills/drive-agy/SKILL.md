@@ -27,7 +27,7 @@ only a `deny` rule for `write_file(*)` stops it.
 
 ## Build model
 
-These sections of `/drive-cursor` apply to agy unchanged: *Safety before you launch* (never run it
+These sections of `/drive-grok` apply to agy unchanged: *Safety before you launch* (never run it
 against a live app), *After a killed run, check for unrestored mutations*, *Reported-done is not done*,
 *It will sometimes work around a gap instead of halting*, *Long plans must be launched in phase
 batches*, *Test suites*. The prompt is its *The launch prompt*, its "Do not commit" line included;
@@ -45,14 +45,14 @@ cd <repo> && agy --mode accept-edits --output-format json -p "<prompt>" > <log>.
   read-only (*Setup*, above).
 - `--model` picks the model; `agy models` lists them. Without it, agy uses its default.
 - Never `--dangerously-skip-permissions`; it approves every tool. The allowlist is the fence for
-  commands, as with cursor, and there is no sandbox, so commit everything before launching.
+  commands, and agy runs here with no sandbox, so commit everything before launching.
 - The result is one JSON object:
   `{"conversation_id":"...","status":"SUCCESS","response":"...","duration_seconds":...,"num_turns":...,"usage":{...}}`,
   plus `denied_actions` when a tool was refused.
 - Exit codes: 0 on success and on a denial (see below), 2 on a usage error, 3 on a model or agent
   failure, with an `AGY_ERROR: {...}` line on stderr.
-- A workspace missing from `trustedWorkspaces` still runs headless; there is no trust prompt to die
-  on, unlike cursor.
+- A workspace missing from `trustedWorkspaces` still runs headless; nothing is skipped for an
+  untrusted folder, unlike grok.
 
 ### A command off the allowlist ends the run and still reports success
 

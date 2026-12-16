@@ -10,7 +10,93 @@ config file, because agy rejects it.
 Install the skills where your agents read them: per project with `./install.sh --local <project>`
 (into the project's `.agents/skills/`), or user-wide with `npx skills`. Point every CLI at that one
 directory rather than copying the skills around. cursor-agent reads `AGENTS.md` in the repo, and the
-skills through the prompt.
+skills through the prompt; grok reads both from the project, once the folder is trusted.
+
+**Cursor or grok.** Cursor is moving its users to the Grok Build CLI, so a machine may have either.
+`cursor-agent --version` tells you: a date-style version (`2026.12.02-8b70b6c`) is Cursor's own agent
+(*cursor-agent*, below, and `drive-cursor`); `grok ...` means Cursor has switched this machine, and
+`cursor-agent` is now a link to `grok` (*grok*, below, and `drive-grok`). The skills check this
+themselves when you ask for Cursor.
+
+## grok
+
+The Grok Build CLI, signed in with the same Cursor account. It reads nothing in
+`$HOME/.cursor/cli-config.json`, so after the switch the allowlist has to be written again, below. `grok inspect`, run in a project, shows what grok loads
+there: the instructions, the skills and every permission rule, with where each came from.
+
+**Trust each project yourself, once**, by opening `grok` in it and accepting (or `/hooks-trust`).
+Until then grok skips the project's `AGENTS.md`, its skills and its permission rules, and a headless
+run starts anyway without them. Trust also turns on the project's hooks, MCP servers and permission
+rules, which can run commands, so trust only a repo whose `.grok/`, `.claude/` and `.cursor/`
+files, committed or local (such as `.claude/settings.local.json`), you have read. Read them
+directly: before trust, `grok inspect` leaves the project's own sources out of its list. The grant is saved in `$HOME/.grok/trusted_folders.toml`, and a git
+worktree needs its own. `drive-grok` never passes `--trust`; it asks you.
+
+**Permissions**, in `$HOME/.grok/config.toml`. `drive-grok` launches with `--permission-mode dontAsk`,
+so a command no rule allows is refused and ends the run, as under cursor's allowlist mode. File edits need a rule too (`Edit(./**)`),
+where cursor's allowlist mode allowed them without one:
+
+```toml
+[permission]
+allow = [
+  "Edit(./**)",
+  "Bash(git diff *)",
+  "Bash(git status *)",
+  "Bash(pnpm test *)",
+]
+```
+
+Cursor's setup had no `deny` rules, and neither does this: under `dontAsk` anything off the list is
+already refused, and a `deny` here would also bind your interactive sessions.
+
+The match is by prefix with no word boundary, so write a trailing ` *` (`Bash(git *)`, never
+`Bash(git)`, which also matches `gitleaks`). A chained command runs only when every part is allowed.
+Cursor's `Shell(x)` entries become `Bash(x *)`, and its `Mcp(server:tool)` entries become
+`MCPTool(server__tool)`. A `deny` anywhere wins over every `allow`.
+
+**Claude Code's rules apply too.** grok also reads `$HOME/.claude/settings.json` and a project's
+`.claude/settings.json` and `settings.local.json`, and merges their `allow` and `deny` lists with its
+own. So anything you allow Claude Code in a project, a grok build may run there as well. `drive-grok`
+names such a source to you in one line before the first build in a project. To narrow them,
+edit those files; a `deny` in `$HOME/.grok/config.toml` would also refuse the command in your
+interactive grok sessions.
+
+**A starting list**, to trim to your stack: reading commands (`ls`, `cat`, `head`, `tail`, `wc`,
+`grep`, `rg`, `sort`, `stat`, `pwd`, `which`, `date`, `ps`), reading git
+(`git diff`, `git log`, `git status`, `git show`, `git ls-files`, `git merge-base`, `git rev-parse`),
+`git add`, your project's test, lint, type-check and build runners, and file moves (`cp`, `mv`,
+`mkdir`). **Never** `rm`, `chmod`, `sudo`, `curl`, `wget`, `ssh`, `git push`, `git reset`,
+`git checkout`, `git clean`. No prefix is truly read-only: `sed -i`, `find -delete` and `awk`'s
+`system()` write or execute, which is why they are left off. A language runtime or build tool on the
+list is a shell, so commit before every launch.
+
+**No sandbox.** grok has an optional sandbox (`--sandbox`); this workflow does not use it, as it did
+not use cursor's. The allowlist is the fence, so commit before every launch.
+
+**Subagents.** `drive-grok` launches with `--no-subagents`. To turn them off for every grok session
+as well, set `[subagents] enabled = false` in `$HOME/.grok/config.toml`.
+
+**Interactive sessions.** grok's own interactive default is auto mode, where a classifier approves
+commands off your allowlist. To keep cursor's behaviour, where anything off the list asks you, set:
+
+```toml
+[ui]
+permission_mode = "ask"
+```
+
+### Auto mode
+
+`--permission-mode auto` sends each command no rule covers to a classifier. In a test on grok 2.0.15
+it approved `rm`, `git checkout -- <file>`, which discarded an edit, and a `curl` to the internet. Only
+a `deny` rule stopped a command, and the run then went on with the model told. So in auto mode
+`drive-grok` adds a `--deny` list to the launch line, for that build only: `git checkout`,
+`git restore`, `git reset`, `git stash`, `git clean`, `git commit`, `git push`, `sudo`, `curl`, `wget`,
+`ssh` and `scp`. Anything it does not name runs if the classifier approves it, `rm` included: a
+`Bash(rm)` deny would also refuse grok's own file-delete tool. `drive-grok` uses auto mode only when
+you say so.
+
+`--always-approve` (`--yolo`) runs every command no `deny` rule stops. No skill launches a build model
+that way.
 
 ## cursor-agent
 
@@ -56,8 +142,24 @@ copying. Delete any skill copies made earlier under `$HOME/.gemini/config/`.
 
 **Permissions**, in `$HOME/.gemini/antigravity-cli/settings.json`: `permissions.allow` entries written
 `command(<command>)`. The match is by prefix: `command(git status)` also allows `git status --short`.
-If you keep cursor's allowlist as the source (*cursor-agent*, above), copy it into agy's format; this
-**replaces** agy's allow list and keeps its other keys. Launch agy once first so the file exists:
+If you keep cursor's or grok's allowlist as the source (above), copy it into agy's format; this
+**replaces** agy's allow list and keeps its other keys, so read the result before your next agy run.
+Launch agy once first so the file exists. From grok's (Python 3.11 or later):
+
+```bash
+python3 - <<'PY'
+import json, pathlib, tomllib
+home = pathlib.Path.home()
+allow = tomllib.loads((home / ".grok/config.toml").read_text())["permission"]["allow"]
+commands = [entry[len("Bash("):-1].removesuffix(" *") for entry in allow if entry.startswith("Bash(")]
+settings_path = home / ".gemini/antigravity-cli/settings.json"
+settings = json.load(open(settings_path))
+settings.setdefault("permissions", {})["allow"] = [f"command({c})" for c in commands]
+settings_path.write_text(json.dumps(settings, indent=2) + "\n")
+PY
+```
+
+From cursor's:
 
 ```bash
 python3 - <<'PY'
@@ -72,7 +174,7 @@ settings_path.write_text(json.dumps(settings, indent=2) + "\n")
 PY
 ```
 
-cursor's `Mcp(...)` entries are not copied; agy's syntax for MCP permission entries has not been
+grok's `Edit(...)` and `MCPTool(...)` entries, and cursor's `Mcp(...)` ones, are not copied; agy's syntax for MCP permission entries has not been
 checked. **The allowlist does not stop agy's own file-writing tool**: on agy 1.5.27 it wrote in the
 default mode and in `--mode plan` alike. Only a `deny` rule for `write_file(*)` stops it.
 
@@ -126,7 +228,7 @@ claude -p --model <model> --output-format json --max-budget-usd <cap> \
 ### Its prompt
 
 - **A reading list, in order:** the project's instructions, the build's state notes and the driver's
-  checklist, the build model's skill (`/drive-cursor`, `/drive-codex` or `/drive-agy`), then the plan
+  checklist, the build model's skill (`/drive-cursor`, `/drive-grok`, `/drive-codex` or `/drive-agy`), then the plan
   sections and the phase.
 - **Scope:** exactly which amendments and which phase, and what it must not touch.
 - **How to run things headless:** the build model with the harness's background option rather than

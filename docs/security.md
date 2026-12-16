@@ -56,7 +56,7 @@ What contains it:
   `git log --output=`): `codex` under a read-only permission profile; `claude` with only Read, Grep and Glob, no
   shell, and no user settings; `agy` under `--sandbox` with `write_file` and every shell command
   denied for the session. `agy`'s plan mode alone, and `claude` with read-only git commands allowed,
-  both let a write through, which is why neither is used. `cursor-agent` has no line until one is
+  both let a write through, which is why neither is used. `cursor-agent` and `grok` have no line until one is
   proven. A gate never composes a command of its own.
 - **A model value cannot become an option.** It is passed as one argument and only when it is one
   token of letters, digits, `.`, `-`, `_`, `:`, `/`, not starting with `-`.
@@ -90,21 +90,25 @@ every free-text value (a reviewer's model, `github.repo`, `github.project`) has 
 model name may not start with `-`, so it cannot pass for a command-line option. A bad entry is
 reported in one line naming its key, without repeating the value, and its default used;
 `sawflow-setup` shows the value, fenced, when it offers the fix. `sawflow-setup`, the one
-writer, pre-approves writing that one file and `command -v` only, which it runs on four fixed launcher
-names (`codex`, `agy`, `claude`, `cursor-agent`) to mark which reviewers are installed, never on a
+writer, pre-approves writing that one file and `command -v` only, which it runs on three fixed launcher
+names (`codex`, `agy`, `claude`) to mark which reviewers are installed, never on a
 value read from the file.
 
 ## The `drive-*` skills name write-enabled modes
 
-`drive-codex`, `drive-agy`, `drive-cursor` and `drive-claude` hold how to run each agent CLI headless.
+`drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok` and `drive-claude` hold how to run each agent CLI headless.
 A build model has to write, so their build-model sections name modes a scanner flags: `codex`'s
-`workspace-write` sandbox and `agy`'s `--mode accept-edits`. What contains them:
+`workspace-write` sandbox, `agy`'s `--mode accept-edits`, and `grok`'s `--permission-mode auto`.
+`grok` launches under `--permission-mode dontAsk`, so a command off the allowlist ends the run, as
+under cursor's allowlist mode; auto mode only when the owner chose it, with a `--deny` list of
+selected command prefixes (the git commands the launch prompt forbids, `sudo`, the network commands). `drive-grok` never passes `--trust`:
+trusting a folder turns on its hooks and MCP servers, so the owner grants it. What contains them:
 
 - **They are references, not steps.** `user-invocable: false`, `allowed-tools: Read, Grep, Glob`, and
   each opens by saying it is started only when the owner hands it work; the launch options and
   allowlists are the owner's choice.
-- **Each says what its mode costs**: commit before every launch, never `--dangerously-skip-permissions`
-  or cursor's `--force`, network access only if the owner agrees, never against a live app.
+- **Each says what its mode costs**: commit before every launch, never `--dangerously-skip-permissions`,
+  cursor's `--force` or grok's `--always-approve`, network access only if the owner agrees, never against a live app.
 - **No skill changes a tool's configuration or permissions.** Machine setup (allowlists, approval
   modes, skill paths) and the experimental Claude phase driver, which runs unattended under an auto
   permission mode, are in `docs/agent-cli-setup.md`, for a person to do by hand. No skill loads it.
@@ -121,8 +125,8 @@ skills, each medium, with 0.10 confidence:
   `docs/plans/done/`, writes `WORKING-MEMORY.md` at the project root for a build that spans
   compactions, and adds a local git exclude entry for it, which stays. All of it is inside the project and
   reversible.
-- **`drive-cursor`** starts and stops `cursor-agent` processes for the run it was handed. Changing
-  cursor's own configuration is machine setup in `docs/agent-cli-setup.md`, for a person.
+- **`drive-cursor`** and **`drive-grok`** start and stop `cursor-agent` or `grok` processes for the run
+  they were handed. Changing either tool's own configuration is machine setup in `docs/agent-cli-setup.md`, for a person.
 - **`sawflow-setup`** writes `sawflow.yml`, whose settings can turn on GitHub issue tracking and
   name the outside reviewers each gate starts. It writes that one file, on the owner's command, and
   shows the change; what each setting then sends out is contained as *Gates start the outside

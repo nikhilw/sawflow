@@ -47,8 +47,8 @@ read, which then run with no question per gate (the first CLI run of a session a
 stops only the outside review at sign-off; `/3p-review`'s own fresh readers follow `deep_read` and
 `fix_check` (a reviewer: runs with no question per review; `false`: never; absent: asked at intake), and stop
 only when outside review is off (`reviewers.enabled: false`). Show `skip_own_tool` too: by default a
-list skips the reviewer of the tool the session runs in. Show every reviewer tool. Mark as *found* the ones installed here, looked up with
-`command -v codex`, `command -v agy`, `command -v claude` and `command -v cursor-agent` and nothing
+list skips the reviewer of the tool the session runs in. Show every reviewer tool. List `cursor-agent` and `grok` as *no reviewer launch line yet*, not as choices: an entry for either is skipped at every gate, so it would leave that gate with no review. If the owner names one in a change, say so in one line and write it only if they still want it. Mark as *found* the ones installed here, looked up with
+`command -v codex`, `command -v agy` and `command -v claude` and nothing
 else; a teammate's machine may have the others, so they stay choices. Mark `subagent` by whether this
 harness can start a fresh subagent on a model you name.
 
@@ -82,7 +82,7 @@ in, naming each. Settings live only in the file; write none to memory.
   # reviewers.enabled    true | false                default true (false turns every outside review off)
   # reviewers.brainstorm / plan / code: a list of { tool, model }, read in order; [] = none here;
   #   absent = a one-line offer. A list runs with no question per gate; the first CLI run of a session asks once.
-  #   tool: codex | agy | claude | cursor-agent | subagent
+  #   tool: codex | agy | claude | cursor-agent | grok | subagent
   # reviewers.skip_own_tool  true | false            default true (a list skips the session's own tool)
   # reviewers.deep_read / fix_check: { tool, model } or false; absent = /3p-review asks at intake
   #   code: [] stops /3p-review's sign-off review only; enabled: false also stops its fresh readers

@@ -61,7 +61,7 @@ reviewers:
 
 ## Reviewers
 
-- **A reviewer** is `{ tool, model }`. `tool` is one of `codex`, `agy`, `claude`, `cursor-agent`, or
+- **A reviewer** is `{ tool, model }`. `tool` is one of `codex`, `agy`, `claude`, `cursor-agent`, `grok`, or
   `subagent` (a fresh reader started in this harness). `model` is optional; missing means that
   tool's own default. Prefer a short name (`sol`, `sonnet`): it means the newest model of that name the
   tool lists (`/review-lenses`, *Which model a name means*). An exact name pins one version.

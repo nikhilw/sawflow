@@ -12,13 +12,16 @@ everything else: per-agent targets, the full skill inventory, manual installatio
 |---|---|
 | Claude Code | `~/.claude/skills/` |
 | Cursor | `~/.cursor/skills/` |
+| Grok Build | `~/.grok/skills/` |
 | Gemini CLI | `~/.gemini/skills/` |
 | GitHub Copilot | `~/.config/github-copilot/skills/` |
 
 > Cursor also reads `~/.claude/skills/` natively, so installing for Claude Code alone is
 > enough if you use both.
+> Grok Build reads `~/.agents/skills/` and `~/.claude/skills/` too, and a project's
+> `.agents/skills/` once the folder is trusted.
 
-Every skill uses the standard `SKILL.md` format, which all four agents read. That is what
+Every skill uses the standard `SKILL.md` format, which all of these agents read. That is what
 makes the [multi-model handoff](multi-model.md) work — the build model needs the same skills
 installed in *its* environment.
 
@@ -89,7 +92,7 @@ into your agent's skills directory.
 | `review-lenses` | this project | Shared reference: the review perspectives, which gate runs each, the outside-review brief, and how configured reviewers run. Not invoked directly |
 | `knowledge-graph` | this project | Shared reference: how to query a graphify index and what an answer is worth; loaded only when graphify is installed |
 | `sawflow-config` | this project | Shared reference: how every skill reads `sawflow.yml`, its keys and defaults, and what to do about a bad entry. Not invoked directly |
-| `drive-codex`, `drive-agy`, `drive-cursor`, `drive-claude` | this project | Shared references: how to run each agent CLI headless, one skill per CLI with its modes (build model, reviewer) as headings. Machine setup is in `docs/agent-cli-setup.md`. Loaded when you hand work to that CLI; not invoked directly |
+| `drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok`, `drive-claude` | this project | Shared references: how to run each agent CLI headless, one skill per CLI with its modes (build model, reviewer) as headings. Machine setup is in `docs/agent-cli-setup.md`. Loaded when you hand work to that CLI; not invoked directly |
 | `github-backlog` | this project | Maintain features and bugs on GitHub |
 | `test-driven-development` | [superpowers](https://github.com/obra/superpowers) | RED-GREEN-REFACTOR discipline |
 | `systematic-debugging` | [superpowers](https://github.com/obra/superpowers) | Systematic 4-phase root cause investigation |

@@ -19,7 +19,7 @@ the one before it cannot. Costs are rough orders of magnitude, to compare the le
 Levels 7 and 8 are built into `/3p-review`: on the models `sawflow.yml` names (`reviewers.deep_read`,
 `reviewers.fix_check`), or on models you choose at intake when the harness can start a fresh
 subagent. Level 2 runs on its own when `reviewers.plan` lists reviewers, and so does level 3, before each batch
-after the first (`drive-cursor`, *Long plans must be launched in phase batches*). The rest are what a long build adds around the workflow's gates.
+after the first (`drive-grok`, *Long plans must be launched in phase batches*). The rest are what a long build adds around the workflow's gates.
 
 ## Rules that hold at every level
 
@@ -56,9 +56,10 @@ Each agent CLI has a skill, installed with the rest, with its modes as headings:
 - `drive-claude`: the reviewer (deep read and fix check)
 - `drive-agy`: build model and reviewer
 - `drive-codex`: build model and reviewer, on its higher model
-- `drive-cursor`: build model, and what goes wrong with any headless build model
+- `drive-grok`: build model, and what goes wrong with any headless build model
+- `drive-cursor`: build model, on a machine where `cursor-agent` is still Cursor's own agent
 
-Machine setup for cursor-agent and agy, and the experimental Claude phase driver, are in
+Machine setup for cursor-agent, grok and agy, and the experimental Claude phase driver, are in
 [agent-cli-setup.md](agent-cli-setup.md).
 
 The read-only launch line every gate uses for a reviewer is in `review-lenses`, *Launch lines*.

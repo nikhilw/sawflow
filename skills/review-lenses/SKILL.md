@@ -280,7 +280,7 @@ A list for a gate runs when that gate's artifact is ready, in place of the offer
 nothing runs: the main model's review of the handed-off build does.
 
 1. **Who reads, in list order.** Skip an entry whose `tool` is the tool this session runs in
-   (`claude` in Claude Code, `codex` in Codex, `agy` in agy, `cursor-agent` in Cursor): it is the
+   (`claude` in Claude Code, `codex` in Codex, `agy` in agy, `cursor-agent` in Cursor, `grok` in Grok): it is the
    same vendor reading its own work. `reviewers.skip_own_tool: false` keeps it, and a session that
    cannot tell which tool it runs in skips nothing. A `subagent` entry is never skipped, and neither
    are `/3p-review`'s deep read and fix check.
@@ -410,6 +410,7 @@ option and its value, and the tool uses its own default.
 | `claude` | `claude -p --model <model> --permission-mode dontAsk --setting-sources "" --tools "Read Grep Glob" --output-format json "$(cat <brief-file>)" < /dev/null > <json-file> 2> <log-file>` | `.result` in the JSON; `.is_error`, and `<log-file>` |
 | `agy` | `agy --model <model> --sandbox --settings '{"permissions":{"deny":["write_file(*)","command(*)"]}}' --output-format json -p "$(cat <brief-file>)" > <json-file> 2> <log-file>` | `.response` in the JSON, which can be complete even when `.status` says `ERROR`; `<log-file>` |
 | `cursor-agent` | none: not yet proven | treated as a CLI with no launch line |
+| `grok` | none: not yet proven | treated as a CLI with no launch line |
 | `subagent` | the harness's own subagent tool, on `model`, with none of this conversation | its final message |
 
 `claude` and `agy` run with no shell, because an allowed read command can still write

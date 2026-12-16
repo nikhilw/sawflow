@@ -56,7 +56,7 @@ You MUST drive phase transitions forward automatically. Within the build loop (i
 | All build phases complete (main model) | `/build-phase` reported completion, its Phase Completion full-suite run (T4) passes | → `/3p-review` → `/verify-completion` |
 | Dedicated build model session | User launched the session to build a plan with a smaller/faster model | This is not your workflow — use `/build-model`, which drives `/build-phase` → `/3p-review` → `/handoff-summary` → STOP |
 | User returns with handoff summary | Build was done by a different model (e.g. a dedicated build model), and every phase of the plan is built | → `/3p-review` **with the handoff summary as argument** (review the full output and address all concerns from the summary), then `/verify-completion` |
-| A batch returns and the plan has later phases | A long plan built in batches (`/drive-cursor`); this batch's build completion report | Check the run yourself (the diff, every new test, its claims) and keep its report for the final review. A discrepancy goes back to that batch's session to fix, as its own rework (`/drive-cursor`), or, where the plan is what is wrong, through the amendment route above; the next batch waits for it. Then the next batch's plan review, then launch the next batch. No `/3p-review` until the plan is built |
+| A batch returns and the plan has later phases | A long plan built in batches (`/drive-grok`); this batch's build completion report | Check the run yourself (the diff, every new test, its claims) and keep its report for the final review. A discrepancy goes back to that batch's session to fix, as its own rework (`/drive-grok`), or, where the plan is what is wrong, through the amendment route above; the next batch waits for it. Then the next batch's plan review, then launch the next batch. No `/3p-review` until the plan is built |
 | 3p-review found too much to fix in place | >~8 findings, findings across most phases, a repeated systemic defect, or a missing/unwired phase | `/3p-review` emits a **Rework Brief** → user carries it back to the build model → on return, re-review from Round 1 |
 | Code written outside a plan (a bug fix, a quick fix, any context) | The change is ready, having answered `/existing-mechanisms`' no-plan row before the fix | → `/3p-review` → `/verify-completion` (AW-30) |
 | 3p-review passed | Review clean, zero open findings | → `/verify-completion`, suggesting compaction first (compact slot 2, AW-13) — the FINAL fresh-evidence gate, **not a re-review**, and **never optional** unless the owner waives it by name or the change is prose docs only (AW-30). Tick the plan's requirements line by line and audit drift from the decision doc through the plan to the code, both always fresh; for the suite, take `/test-scope`'s *"`/verify-completion`"* row, which is the full suite or a citation of `/3p-review`'s sign-off run under the citable-run rule. Do not skip the gate itself on the grounds that review already ran tests. |
@@ -129,7 +129,7 @@ You MUST drive phase transitions forward automatically. Within the build loop (i
   needed from them. The one line limits what is pushed at them, never what they may see: what
   was checked, found and fixed out of view is theirs when they ask.
 
-  > found 3 critical, 2 major, sending back to cursor with fixes aligned with decision-doc intent.
+  > found 3 critical, 2 major, sending back to grok with fixes aligned with decision-doc intent.
   > No action needed from you.
 
   That is the whole of a no-action update. A round that finished, a round that starts next, findings
@@ -257,6 +257,9 @@ eight questions about what the codebase already does), `review-lenses` (the pers
 plan review and code review look through, one question each, and the outside-review brief), and
 `knowledge-graph` (what a graphify answer is worth, loaded only when graphify is actually installed), and
 `sawflow-config` (how a skill reads `sawflow.yml`: its keys, their defaults, and what to do about a bad entry). They do not belong in the list above.
-The four `drive-*` skills (`drive-codex`, `drive-agy`, `drive-cursor`, `drive-claude`) are references
+The five `drive-*` skills (`drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok`, `drive-claude`) are references
 too, one per agent CLI with its modes as headings; load the one for the CLI the owner hands work to.
+Cursor is moving its users to grok, so when the owner names Cursor, run `cursor-agent --version`:
+`grok ...` means `drive-grok`, which you say in one line, and a date-style version means `drive-cursor`.
+If it fails or prints neither, say so in one line and launch nothing.
 They stay out of the list as well.

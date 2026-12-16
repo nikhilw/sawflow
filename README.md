@@ -151,7 +151,7 @@ What I run day to day. Any capable model works in each seat; these are the ones 
 | Role | Model | CLI | Driven from Claude Code |
 |---|---|---|---|
 | Brainstorm, plan, review, verify | Opus | Claude Code | (the main session) |
-| Build | Composer | Cursor CLI | [`drive-cursor`](skills/drive-cursor/SKILL.md) |
+| Build | Composer | Cursor CLI, or the Grok Build CLI it is moving to | [`drive-cursor`](skills/drive-cursor/SKILL.md) / [`drive-grok`](skills/drive-grok/SKILL.md) |
 | Outside reviewer | Gemini Flash | Antigravity CLI (agy) | [`drive-agy`](skills/drive-agy/SKILL.md) |
 
 Each agent CLI has a skill, installed with the rest, with its modes as headings: the Codex CLI as
@@ -220,10 +220,10 @@ the tokens a coding agent burns are not reasoning at all — they are reading fi
 boilerplate, and re-running tests. This workflow is built so you stop paying frontier prices
 for typing. → [multi-model.md](docs/multi-model.md)
 
-> *Concretely: plan with Opus, then let Cursor's agent build the plan headless in the
+> *Concretely: plan with Opus, then let the Grok Build CLI build the plan headless in the
 > background. The whole build comes back to your expensive model as a few hundred bytes —
 > a result line, not a transcript. [Here's the exact
-> recipe.](skills/drive-cursor/SKILL.md)*
+> recipe.](skills/drive-grok/SKILL.md)*
 
 **2 · A review gate that takes ownership.**
 `/3p-review` reviews as an independent Senior Architect who *owns the code on
@@ -349,9 +349,9 @@ memory store extends it to work that is not phase-shaped.
 
 **Another tool as the build model.** Anything that can read a plan file and edit a repo can
 take the build lane, which is the point of making the plan a file rather than a conversation.
-Driving Cursor's agent headless in the background is written up end to end, including the
+Driving the Grok Build CLI headless in the background is written up end to end, including the
 launch prompt, the failure modes and the lines that prevent them, in
-the [`drive-cursor`](skills/drive-cursor/SKILL.md) skill, and the same for
+the [`drive-grok`](skills/drive-grok/SKILL.md) skill ([`drive-cursor`](skills/drive-cursor/SKILL.md) where Cursor's own agent remains), and the same for
 Google's Antigravity CLI in [`drive-agy`](skills/drive-agy/SKILL.md) and the Codex CLI in [`drive-codex`](skills/drive-codex/SKILL.md).
 
 **Long-lived subagents for long-running work.** A one-off subagent starts cold every time: it
