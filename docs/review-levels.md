@@ -12,7 +12,7 @@ the one before it cannot. Costs are rough orders of magnitude, to compare the le
 | 4. Re-review of closed phases | After rules change mid-plan | An outside model, against the new rules | Closed phases that break a rule added later | As level 2 |
 | 5. The driver's check of every build run | After each build-model run | Whoever drives the build: the planner, or a phase driver | Hollow tests, claims the build model did not do, files it should not touch | Driver's time |
 | 6. Mutation check | Once, after the run that wrote the test; again only if that test or its code changes | The driver, never the build model's word | Tests that pass with the code broken | Minutes per mutation |
-| 7. Deep post-build review | Once per `/3p-review`, at its first round (a long build reviewed phase by phase runs one review per phase) | A capable model with none of the build's context (`/3p-review`'s deep read) | Behaviour changes from the main branch, missed rules, design problems in the built code | One to several dollars, growing with the diff |
+| 7. Deep post-build review | Once per `/3p-review`, at its first round, after the last phase is built; per phase only when the owner runs the experimental phase driver ([agent-cli-setup.md](agent-cli-setup.md)) | A capable model with none of the build's context (`/3p-review`'s deep read) | Behaviour changes from the main branch, missed rules, design problems in the built code | One to several dollars, growing with the diff |
 | 8. Fix check | On each review round's fixes, once the reviewer's own lens review of them is done | The smallest model tier, fresh, given only the fixes and the findings (`/3p-review`'s fix check) | Findings not really fixed; new breakage in the rework | Cents |
 | 9. Close gates | End of phase | The planner itself: the full suite, type check, lint, and any mutation nothing first-party has witnessed | Anything the reviews and the driver did not run | The suite's wall time |
 
@@ -31,8 +31,10 @@ after the first (`drive-cursor`, *Long plans must be launched in phase batches*)
 - **Reviewers read committed code** whenever a build or mutations are running in the tree.
 - **Each brief lists what is already known or ruled**, so the reviewer spends on new problems.
 - **Reviewers run in sequence** (`review-lenses`, RL-9). Start the next only when the last has reported
-  and its findings are read. Two may run together only when their reviews are unrelated and they draw
-  on unrelated quotas. Leave about five minutes between reviewers on one quota; stop at the first quota
+  and its findings are settled, fixed and read through the lenses in rounds until the gate's end rule
+  is met. Reviewers of the same work never run
+  together, whatever their quotas. Two may run together only on different work, drawing on unrelated
+  quotas. Leave about five minutes between reviewers on one quota; stop at the first quota
   error and switch reviewer.
 - **A CLI reviewer reads a snapshot, never your working tree**: a clone at HEAD with the change and
   `REVIEW-CHANGE.diff` in it (`review-lenses`, *The snapshot a CLI reviewer reads*). Chain the setup

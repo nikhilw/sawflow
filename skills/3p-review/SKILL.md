@@ -152,7 +152,7 @@ starting with `-`; and the first CLI reader of a session asks the user once befo
 the harness, naming the repo and what each tool is sent at which gate, and again only for a repo, or a tool at a
 gate, it did not name (declined: it does not run this session and is not asked about again).
 
-- **The deep read, once, in the first Round 1.** Reviewers you start run in sequence (RL-9). Start it alongside your own Round 1, with
+- **The deep read, once, in the first Round 1.** Reviewers you start run in sequence: the next only after the last one's findings are settled, fixed and through your fix review, and never two on this change at once, whatever their quotas (RL-9). Start it alongside your own Round 1, with
   `/review-lenses`' outside-review brief filled in for this build: the change as *Establish the
   comparison base* names it, the decision document, the business requirement, and its *Already
   settled* line filled in with what the user has ruled and the runs already witnessed. Not the plan and
@@ -469,15 +469,15 @@ A brief is executed literally by a model that cannot see what you meant, so a wr
 5. **Review the fixes through the lenses: the fix review (RL-10).** Take the diff this round's fixes made and run each lens over it and what it reaches, one at a time, in order: **impact** (what else calls, reads or depends on what changed: `/existing-mechanisms`' three axes at the depth the fix needs) · **removal** (each deleted line: its job, and where that job lives now) · **logic** (step the fixed code through the cases around each finding, not only the one reported) · **behaviour** (the fixed path, driven where you can drive it) · **business sense** (would a typical user find what the fix does odd) · **proof** (each fix's failing test fails on the revert, checked as *Tests* above asks) · **coherence** (each fix against the code around it, the other fixes, and the plan). One ledger line per lens: what it checked, what it found or that it found nothing; none is skipped. What it finds is settled as one set, the same way, and those fixes get a fix review of their own, until one finds nothing. Only then does the fix check start.
 6. **Go back to Part 2, Round N+1.** Re-read from disk, run the full checklist again.
 
-**Only when zero findings remain (CRITICAL = 0, MAJOR = 0, MINOR = 0), every ledger row is settled, a deep read that was started has returned or is recorded in the ledger as not having run, and a configured `code` list has run its course (*The code list*, below: each reviewer read, failed or was skipped; none runs under `/build-model` or with reviews off):** take the sign-off run, then write the final summary, then suggest `/verify-completion`.
+**Only when zero findings remain (CRITICAL = 0, MAJOR = 0, MINOR = 0), every ledger row is settled, a deep read that was started has returned or is recorded in the ledger as not having run, every fix check started has returned and been settled, and a configured `code` list has run its course (*The code list*, below: each reviewer read, failed or was skipped; none runs under `/build-model` or with reviews off):** take the sign-off run, then write the final summary, then start `/verify-completion` in the same turn, unless the owner waived it by name or the change is prose docs only (AW-30); under `/build-model`, hand back to it for its handoff instead. If you make the outside-review offer below, wait for its answer first: a review taken reopens this one, and verification starts only after the next sign-off. Otherwise verification's first step, the compact suggestion, is the one pause between the two gates; stopping after the sign-off with no other pause is not allowed (AW-30).
 
 ### The code list, before sign-off
 
 When `reviewers.code` in `sawflow.yml` lists reviewers (read it now, `/sawflow-config`) and
 `reviewers.enabled` is not false (`off` and `no` count), they read
-**once per review, when a round first reaches zero findings**, before the sign-off run and before
+**once per review, when a round first reaches zero findings and no fix check is still reading** (RL-9), before the sign-off run and before
 `## Review Complete` is written, so a sign-off means each has read, or its skip or failure is on record. They read even when the deep
-read ran. They run in order, with no question per review (a CLI tool only after the session's one yes; a `subagent` needs none), by `/review-lenses`' *Running a configured list*; the
+read ran. They run in order, one at a time (RL-9), with no question per review (a CLI tool only after the session's one yes; a `subagent` needs none), by `/review-lenses`' *Running a configured list*; the
 binding rules for starting them are the ones *Fresh readers* gives, and two more: an entry for the
 tool this session runs in is skipped unless `reviewers.skip_own_tool` is false, and an ask the user
 must rule on stops the list until they answer. Each gets the outside-review
@@ -534,16 +534,17 @@ Round 1: X critical, Y major, Z minor
 ...
 Final: 0 critical, 0 major, 0 minor
 
+**Fresh readers:** deep read [returned, N findings / not run: why]; fix checks [per round that had fixes: N of M fixed / not run: why; or "no fixes"]; code list [each reviewer: read, N findings / failed / skipped: why; or "no list", or "not run: /build-model" or "reviews off"]
+
 **Changes made during review:** [files touched while fixing — or "none"]
 **Manual gates / risk acceptance:** [what was accepted, by whom, in what words — or "none"]
 **Follow-ups (non-blocking):** [file:line — description, or "none"]
 **For the owner (business sense):** [each `[BUSINESS SENSE]` question: who is surprised, by what, what they expected; or "none", with the journeys walked]
 
-Status: PASSED — I am signing off on this code as its new owner.
-Not done: `/verify-completion` is still owed.
+Status: REVIEW PASSED, not done: `/verify-completion` is still owed [or: waived by the owner, in their words]. I sign off on this code as its new owner.
 ```
 
-If you cannot truthfully write `0 / 0 / 0`, you have not finished. Loop again.
+If you cannot truthfully write `0 / 0 / 0` and the *Fresh readers* line (a skip with its reason is an entry), you have not finished. Loop again.
 
 **Offer an outside review with the sign-off**, unless a deep read ran in this review, the user answered "neither" at intake, the change was too small to ask about (*Fresh readers*, Part 1), or you are running under `/build-model`: the main model re-reviews a handed-off build on its return, and that review is the one that offers it. Skip it too when `sawflow.yml` decides it (read it now, `/sawflow-config`): `reviewers.enabled` false, `off` or `no`, or `reviewers.code: []`, turns it off, and a `reviewers.code` list has already read before the sign-off. Offer it in one line, in `/review-lenses`' two forms (a fresh subagent on a model the user names, or the brief written out to paste elsewhere), with the outside-review brief filled in for this build: the commits, the decision document and the business requirement, not the plan. Say plainly that it asks whether the code is *right*, not whether it matches the plan. A second model with no stake in the reasoning is the cheapest source of business-sense findings there is. If the user runs it, its findings reopen this review at Round N+1, and are rejected only under RL-5.
 

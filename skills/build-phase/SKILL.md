@@ -230,6 +230,8 @@ If you find CRITICAL issues, fix them as one set (RL-10), re-test, and read what
 
 Record the self-review findings, then proceed. Do not block waiting for approval on a clean phase — flag and stop only for a plan defect or a CRITICAL you cannot fix.
 
+**Self-review is the only review a phase gets.** Start no outside reviewer, CLI or subagent, on a phase or between phases unless the owner asks for one: the code gets its outside readers once, in `/3p-review`, after the last phase.
+
 ### Step 5: Proceed
 
 **Record**, for Phase Completion: what was implemented; the test results, rung, exit
@@ -302,6 +304,6 @@ Whichever launched you takes over once you report completion. You do not need to
 
 ## What Happens Next
 
-If more phases remain, auto-advance: suggest and begin `/build-phase <plan-file> Phase N+1`.
+If more phases remain, auto-advance: suggest and begin `/build-phase <plan-file> Phase N+1`. When the launch named a range of phases (a batch), "more phases" and "all phases" mean that range: stop after its last phase, Phase Completion included.
 
 When all phases are complete, present the build completion report and return control to the orchestrating workflow. That workflow drives what comes next; do not start it yourself.

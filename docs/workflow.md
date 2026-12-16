@@ -1,7 +1,7 @@
 # The Development Lifecycle
 
 Every significant change follows a rigid, iterative cycle:
-**Brainstorm → Plan → Build → 3rd-Person Review → Verify**. It is intent-audited: Brainstorm
+**Brainstorm → Plan → Build → 3rd-Person Review → Verify/Audit**. It is intent-audited: Brainstorm
 records what you meant, and Verify checks what shipped against it.
 
 Phases are never skipped and never collapsed together. Each catches a different class of
@@ -23,27 +23,37 @@ flowchart TD
         B3 --> B4{"Human satisfied?"}
         B4 -- "refine / pivot" --> B1
         B4 -. "any time" .-> DS["/decision-summary<br/>plain-words recap<br/>changes nothing"]
-        B4 -- "direction chosen" --> B5["Decision audit, lenses in full,<br/>then save docs/discussions/<br/>with What the User Sees,<br/>then second sweep · coherence"]
-        B5 --> B6["Outside reviewers<br/>sawflow.yml brainstorm list, in order,<br/>each settled + lens review;<br/>no list: offer one"]
+        B4 -- "direction chosen" --> B5["Decision audit, lenses in full,<br/>in rounds until RL-6 ends,<br/>then save docs/discussions/<br/>with What the User Sees,<br/>then second sweep · coherence"]
+        B5 --> B6{"Next outside reviewer?<br/>sawflow.yml brainstorm list,<br/>one at a time"}
+        B6 -- "next" --> B7["Reviewer reads<br/>the decision doc"]
+        B7 --> B8["Settle its findings as one set, fix,<br/>then lens rounds over the fixes<br/>until RL-6 ends"]
+        B8 --> B6
     end
 
-    B6 --> P1
+    B6 -- "list done;<br/>no list: offer one" --> P1
 
     subgraph Plan ["2 · Plan — /write-plan · planning model"]
         P1["Codebase analysis<br/>pattern scan · security · state · failure modes<br/>+ removal table, if anything is removed"] --> P2["Write phased plan<br/>zero ambiguity for external models<br/>+ Guarantees table, for a port or refactor"]
-        P2 --> P3["Ten-pass plan review, in rounds<br/>impact · consolidation · removal · logic · behaviour<br/>business sense · contracts · proof · coherence · runnable"]
-        P3 --> P4["Save to docs/plans/new/"]
-        P4 --> P5["Outside reviewers<br/>sawflow.yml plan list, in order,<br/>each settled + through the passes;<br/>no list: offer one"]
+        P2 --> P3["Ten-pass plan review<br/>impact · consolidation · removal · logic · behaviour<br/>business sense · contracts · proof · coherence · runnable"]
+        P3 -- "RL-6: another round" --> P3
+        P3 -- "round 3 meets neither<br/>end condition" --> PS{"Owner: split the plan,<br/>or keep it whole?"}
+        PS -- "split" --> P1
+        PS -- "keep whole" --> P3
+        P3 -- "RL-6 ends the review" --> P4["Save to docs/plans/new/"]
+        P4 --> P5{"Next outside reviewer?<br/>sawflow.yml plan list,<br/>one at a time"}
+        P5 -- "next" --> P6["Reviewer reads the plan"]
+        P6 --> P7["Settle its findings as one set, fix,<br/>then the passes in rounds<br/>until RL-6 ends"]
+        P7 --> P5
     end
 
-    P5 --> Approve{"Human reviews<br/>and approves plan"}
+    P5 -- "list done;<br/>no list: offer one" --> Approve{"Human reviews<br/>and approves plan"}
     Approve -- "revise" --> P1
     Approve -- "approved" --> MovePlan["Move plan<br/>new/ → plans/"]
     MovePlan --> ModelChoice{"Who builds?"}
     MovePlan -. "suggested" .-> CB1["/compact-brief<br/>compact slot 1<br/>optional, you run it"]
 
     ModelChoice -- "same session" --> PR
-    ModelChoice -- "hand off the plan file" --> X1
+    ModelChoice -- "hand off the plan file;<br/>long plan: in batches, plan reviewers<br/>read each later batch first, if configured" --> X1
 
     subgraph Build ["3 · Build — /build-phase · per phase, model-agnostic"]
         direction TB
@@ -66,11 +76,15 @@ flowchart TD
 
     subgraph BuildModel ["Build-model session — /build-model"]
         direction TB
-        X1["/build-phase across ALL phases<br/>cheaper model, or another tool<br/>long plan: in batches, plan reviewers<br/>read each batch first<br/>ends on FULL suite - T4"] --> X2["/3p-review<br/>loop until clean"]
-        X2 --> X3["/handoff-summary"]
+        X1["/build-phase across ALL phases<br/>cheaper model, or another tool<br/>no outside readers, never per phase<br/>ends on FULL suite - T4"] -- "last batch,<br/>or no batches" --> X2["/3p-review round<br/>no outside readers in this session"]
+        X2 --> X2a{"Findings?"}
+        X2a -- "fix, review again<br/>from scratch" --> X2
+        X2a -- "zero" --> X3["/handoff-summary"]
         X3 --> X4([" STOP — does not verify "])
     end
 
+    X1 -- "a batch before the last:<br/>report, stop" --> BCK["Main model checks the batch,<br/>keeps its report,<br/>next batch's plan review"]
+    BCK -- "launch the next batch" --> X1
     X4 --> ReturnSummary["User carries the handoff summary<br/>back to the main model"]
     ReturnSummary --> R1
     BC --> R1
@@ -80,15 +94,21 @@ flowchart TD
         R2 -- "fixable in place" --> R3["Fix issues"]
         R3 --> R4["Re-test<br/>scoped per /test-scope<br/>lens review of the fixes,<br/>then a fix check: sawflow.yml fix_check,<br/>or chosen at intake"]
         R4 --> R1
-        R2 -- "too many / systemic" --> RB["Rework Brief<br/>a brief is a plan: trace, then verify<br/>back to the build model,<br/>then re-review from Round 1"]
-        R2 -- "none" --> RC["sawflow.yml code list, in order,<br/>each settled; findings go<br/>back through the rounds"]
-        RC -- "new findings" --> R3
-        RC -- "clean, or no list" --> R5["Sign-off run<br/>FULL suite - T4,<br/>or cite this review's own"]
+        R2 -- "too many / systemic" --> RB["Rework Brief<br/>a brief is a plan: trace, then verify<br/>back to the build model"]
+        RB -. "on return:<br/>Round 1, fresh intake" .-> R1
+        R2 -- "none" --> RC{"Next code reviewer?<br/>sawflow.yml code list,<br/>one at a time"}
+        RC -- "next" --> RC2["Reviewer reads the change"]
+        RC2 -- "findings" --> R2
+        RC2 -- "none" --> RC
+        RC -- "list done, or no list" --> R5["Sign-off run<br/>FULL suite - T4,<br/>or cite this review's own"]
     end
 
-    R5 --> V1
-    R5 -. "suggested" .-> CB2["/compact-brief<br/>compact slot 2<br/>optional, you run it"]
-    CB2 -.-> V1
+    R5 --> SO["Sign-off report<br/>REVIEW PASSED, not done"]
+    SO -. "outside review offered<br/>and taken" .-> R1
+    SO --> CW{"Compact first?<br/>the owner answers"}
+    CW -- "carry on" --> V1
+    CW -- "compact" --> CB2["/compact-brief<br/>compact slot 2<br/>you run it"]
+    CB2 --> V1
 
     subgraph Verify ["5 · Verify — /verify-completion"]
         V1["Full suite - T4,<br/>or cite the sign-off run<br/>if nothing changed since"] --> V2["Line-by-line check<br/>against plan requirements<br/>always fresh"]
@@ -317,7 +337,10 @@ handoff** — there is no "am I the build model?" guesswork inside the skills:
 - **Dedicated build model:** launch the session with `/build-model`. It is a self-contained
   mini-workflow — `/build-phase` across all phases, then `/3p-review` looping until clean,
   then `/handoff-summary`, then **stop**. It does not verify. You carry the summary back to
-  the main model for fresh-eyes re-review and verification.
+  the main model for fresh-eyes re-review and verification. A long plan is built in batches of
+  phases, each a fresh session: a batch before the last ends on its build completion report, which
+  the main model checks before launching the next, and review and handoff run once, when the last
+  batch has built the plan.
 
 `/build-phase` itself is **model-agnostic**: it builds phases and produces a build completion
 report. Review and handoff belong to whichever workflow launched it, never to `build-phase`.
@@ -427,7 +450,8 @@ After all build phases, `/3p-review` runs on the **entire change set**.
   once which to use when it names none and the harness can start fresh subagents. Its ledger opens a
   coverage row at Round 1 for every section, scenario, entry point and defect kind, and the review
   ends only at zero findings with every row settled. When the first round reaches zero, the
-  reviewers `sawflow.yml` lists for code read, one after another, before the sign-off; with no list,
+  reviewers `sawflow.yml` lists for code read one at a time, never two at once, each one's findings
+  fixed and reviewed back to zero before the next reads, all before the sign-off; with no list,
   it offers an outside review at sign-off only when no deep read ran, you did not answer "neither",
   the change was not too small to ask about, and `sawflow.yml` does not turn it off.
 - It lists every unit the diff adds and groups the ones that do the same job. Copies spread
@@ -443,13 +467,16 @@ After all build phases, `/3p-review` runs on the **entire change set**.
   fix that is inert without a second one named as a pair, every search pattern tested against every
   form of the defect, and the finished brief read back against the decision document. A wrong line number does not produce a question from the build model; it
   produces an invented implementation, and the round comes back green having moved nothing.
-- For a handed-off build, the main model runs `/3p-review` **again** on return — that second,
-  independent review is the entire point of the handoff.
+- For a handed-off build, the main model runs `/3p-review` **again** on return, once every phase
+  is built (after the last batch, for a plan built in batches). That second, independent review is
+  the entire point of the handoff. No outside reader reviews the code between phases or batches.
 - `/3p-review` can also be invoked standalone at any time, outside a build cycle.
 
 ## Step 5 — Verify and archive
 
-After `/3p-review` passes, `/verify-completion` runs next. On entry it suggests compacting first,
+After `/3p-review` passes, `/verify-completion` starts in the same turn; the review's sign-off says
+"not done" until it has run. If the review offered you an outside review, it waits for your answer
+first, and a review you take reopens it. On entry it suggests compacting first,
 in one line (**compact slot 2**): `/compact-brief` writes a one-line compact command and a brief
 to paste after it, carrying what the rest needs, including the build report or handoff summary and the sign-off that
 lived only in the chat and how you want the model to work. After you paste the brief, the model names the next step and waits for your go. Skip it and nothing changes. Compact, and verification runs its own

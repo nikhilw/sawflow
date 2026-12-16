@@ -79,8 +79,8 @@ Here is the plan file, build phases <N to M>: <plan file path>
 ```
 
 If your project has a clean-code skill for a language the phases touch, add each to the load list. A prompt never replaces
-the build model's own review with "stop and report": `/build-model` runs its self-review and
-`/3p-review`, and a prompt that cuts them removes the gates the build is paid for. Keep the halt lines although the skills
+the build model's own review with "stop and report": `/build-model` runs its self-review and,
+in the last batch, `/3p-review`, and a prompt that cuts them removes the gates the build is paid for. Keep the halt lines although the skills
 carry them too: the prompt is the only instruction you can be certain arrived.
 
 ### Safety before you launch
@@ -180,7 +180,17 @@ fix that.
   amendment since approval: `sawflow.yml`'s `reviewers.plan` list, run as at approval
   (`/review-lenses`, *Running a configured list*). With no list, or with `reviewers.enabled` false,
   `off` or `no`, skip it. Reviews at this point have
-  found real defects in plans that had passed every plan pass.
+  found real defects in plans that had passed every plan pass. This is a plan review, once per
+  batch, never per phase. No outside code reviewer reads between phases or batches unless the owner asks
+  for one. `/3p-review` runs once, when the plan is built: the last batch's session reviews every
+  phase and hands off, and the main model's review, outside readers included, follows. An earlier
+  batch ends on its build completion report, which you check yourself before the next batch, and
+  keep. A discrepancy goes back to that batch's session to fix, or through a plan amendment
+  where the plan is wrong, before the next batch launches.
+- **Every batch prompt names its phase range and the comparison base**: the commit the plan's first
+  batch started from. The last batch's prompt also carries the earlier batches' build completion
+  reports, so its review and handoff cover the whole build; your own `/3p-review` takes them with
+  the handoff summary.
 - **Every batch prompt tells it to re-read the plan file**, because a resumed thread carries the
   conversation, not the file.
 - **Batches do not overlap.** Say which earlier phases you verified, so finished work is not rebuilt.
