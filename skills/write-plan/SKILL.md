@@ -18,7 +18,7 @@ You are entering the **Planning Phase** of the Structured Agentic Development Wo
 > difference from the decision document, a business-sense question, a removal with no replacement,
 > a plan that outgrew the size they agreed to, a fix that needs rethinking (RL-7), what a reader could not check and no pass covered, and the
 > once-per-session question before `sawflow.yml` sends the work to another vendor's tool. A configured
-> reviewer list running is one line when it starts and one per reviewer. Everything else is one line (AW-28), such as
+> reviewer list running is one line when it starts and one per reviewer, naming the reviewer and what it found. Everything else is one line (AW-28), such as
 > "ten passes, two rounds, 14 found and fixed, nothing needs you". Passes are worked, not narrated one by
 > one, and any of them is theirs when they ask. Everything you emit is *said, not saved*, except the plan and, for a build that will span compactions, `WORKING-MEMORY.md` (AW-29).
 

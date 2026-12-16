@@ -15,12 +15,15 @@ You are entering the **Brainstorm Phase** of the Structured Agentic Development 
 
 > **How much of this reaches the user.** The approaches, the recommendation, its scenario table and
 > the questions they must answer are the brainstorm; say those in full. The audit and the lenses are worked, not
-> narrated: each result changes the recommendation, becomes an Open Question, or goes into the
-> decision document, and the user hears one line about what changed (AW-28); any of it is theirs
-> when they ask. A review that will not
+> narrated step by step: each result changes the recommendation, becomes an Open Question, or goes
+> into the decision document, and the user gets one line saying what changed (AW-28). The one
+> line is for brevity, not secrecy: the decision document records the audit's results (the `/existing-mechanisms`
+> ledger, the impact trace, what the lenses found), it is theirs to read, and any working behind a
+> one-line update is theirs in full whenever they ask. A review that will not
 > close (RL-6), a fix that needs rethinking (RL-7), and the once-per-session question before
-> `sawflow.yml` sends the work to another vendor's tool are questions for them, in full. A configured
-> reviewer list running is one line when it starts and one per reviewer. Everything you emit is
+> `sawflow.yml` sends the work to another vendor's tool are questions for them, in full. No CLI
+> reviewer runs before their yes to that question. A configured reviewer list is reported as one
+> line when it starts and one per reviewer, naming the reviewer and what it found. Everything you emit is
 > *said, not saved*, except the decision document (AW-29).
 
 <HARD-GATE>

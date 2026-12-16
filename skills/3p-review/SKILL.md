@@ -18,10 +18,13 @@ allowed-tools: Read, Grep, Glob, Edit, Bash
 > decision document, a fix that needs rethinking (RL-7), the once-per-session question before
 > `sawflow.yml` sends the work to another vendor's tool (`/review-lenses`, *Running a configured
 > list*), and the Part 3 sign-off, whose *For the owner* line carries the business-sense
-> questions. The outside-review brief is written out too, but only when they ask for it. Everything else is **one line** (AW-28): intake done,
-> a round finished, findings you are fixing yourself, a suite gone green. All of it is *said, not
-> saved* (AW-29). The ledger below is your working record, not a document on disk and not a
-> transcript for them, but it is theirs when they ask.
+> questions. The outside-review brief is written out too, when they ask for it. Everything else is
+> reported as it happens in **one line** each (AW-28): intake done, a round finished, the findings
+> you are fixing yourself with their counts, a suite gone green. The one line is for brevity, not
+> secrecy: the sign-off reports the disposition of every item the review took in, every run, each round's findings by
+> severity and the files the fixes touched, and the ledger itself is theirs to see in full at any
+> point. All of it is *said, not saved* (AW-29);
+> the ledger below is the working record the sign-off is written from, not a document on disk.
 
 **Structure of this skill:** **Part 1 — Intake** runs *once*, before any code is read. **Part 2 — Review Round** re-runs *in full, from disk, every round* until clean. **Part 3 — Sign-off** runs once at the end. Do not re-run intake each round; do not run a round without intake.
 

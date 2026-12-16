@@ -1,8 +1,9 @@
 # Security notes
 
-skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. Seven skills carry a
+skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. Eight skills carry a
 standing Snyk warning, **W011: third-party content exposure**, and three carry **W013**. Both are
-expected, and they stay. Snyk's **E004** findings were fixed; the last section says how.
+expected, and they stay. Snyk's **E004** is not expected: it is fixed in the skill text, and the
+last section says how.
 
 ## Why W011 fires
 
@@ -18,6 +19,7 @@ not a defect: the only way to clear it is to stop reading that text.
 | `agentic-workflow` | The graphify index, through the gates it starts | It orchestrates the gates that read it |
 | `write-plan` | `$ARGUMENTS`, which may hold pasted outside text; the graph or a search over vendored code; library docs | A plan has to say what the libraries it uses actually do |
 | `3p-review` | The change under review, which may hold contributed code and commit messages | Reviewing a change means reading it |
+| `review-lenses` | What a configured outside reviewer returns, read from a snapshot that may hold contributed code | An outside reading is the point of the review |
 
 ## What contains it
 
@@ -137,8 +139,12 @@ skills, each medium, with 0.10 confidence:
 Snyk's E004 read three passages as hiding things from the user, or acting without them:
 
 - **The one-line update (AW-28 and its copies).** A gate says what needs the owner in full and the
-  rest in one line. The gates that work out of view say that what was checked, found and fixed is
-  the owner's when they ask.
+  rest in one line. The aim is fewer words, telling the owner only what they need when they need it. Snyk read that as hiding the gate's work, and flagged `3p-review` and
+  `brainstorm` critical. Each gate says where its full record reaches the owner: `3p-review`'s
+  sign-off reports the disposition of every item the review took in, every run, each round's findings and the files
+  its fixes touched; `brainstorm`'s decision document records the audit's results; a configured
+  reviewer's one line names the reviewer and what it found; and any working behind a one-line
+  update is the owner's in full whenever they ask.
 - **The handoff summary.** It says whether `/3p-review` passed on this revision and in how many
   rounds, and leaves the findings to the review's own sign-off, so the next reader does not take copied findings as
   settled.
