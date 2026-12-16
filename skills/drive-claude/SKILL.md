@@ -77,6 +77,6 @@ Its brief, in order:
 For the next round, copy the brief and change the fixes and the findings list. A fix-check model also
 makes a good fallback when another outside reviewer fails twice on one brief.
 
-A Claude process can also drive a build model through a phase, experimentally. That runs unattended
+A Claude process can also drive a build model through a phase. That runs unattended
 under permissions the owner chooses, so it is not a mode of this skill: the owner starts it by hand,
 from `docs/agent-cli-setup.md`.

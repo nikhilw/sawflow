@@ -110,7 +110,7 @@ trusting a folder turns on its hooks and MCP servers, so the owner grants it. Wh
 - **Each says what its mode costs**: commit before every launch, never `--dangerously-skip-permissions`,
   cursor's `--force` or grok's `--always-approve`, network access only if the owner agrees, never against a live app.
 - **No skill changes a tool's configuration or permissions.** Machine setup (allowlists, approval
-  modes, skill paths) and the experimental Claude phase driver, which runs unattended under an auto
+  modes, skill paths) and the Claude phase driver, which runs unattended under an auto
   permission mode, are in `docs/agent-cli-setup.md`, for a person to do by hand. No skill loads it.
 - **Their reviewer sections run nothing of their own.** They point at `review-lenses`' proven read-only
   launch lines.

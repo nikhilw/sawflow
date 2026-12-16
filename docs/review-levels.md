@@ -12,7 +12,7 @@ the one before it cannot. Costs are rough orders of magnitude, to compare the le
 | 4. Re-review of closed phases | After rules change mid-plan | An outside model, against the new rules | Closed phases that break a rule added later | As level 2 |
 | 5. The driver's check of every build run | After each build-model run | Whoever drives the build: the planner, or a phase driver | Hollow tests, claims the build model did not do, files it should not touch | Driver's time |
 | 6. Mutation check | Once, after the run that wrote the test; again only if that test or its code changes | The driver, never the build model's word | Tests that pass with the code broken | Minutes per mutation |
-| 7. Deep post-build review | Once per `/3p-review`, at its first round, after the last phase is built; per phase only when the owner runs the experimental phase driver ([agent-cli-setup.md](agent-cli-setup.md)) | A capable model with none of the build's context (`/3p-review`'s deep read) | Behaviour changes from the main branch, missed rules, design problems in the built code | One to several dollars, growing with the diff |
+| 7. Deep post-build review | Once per `/3p-review`, at its first round, after the last phase is built; per phase only when the owner runs the phase driver ([agent-cli-setup.md](agent-cli-setup.md)) | A capable model with none of the build's context (`/3p-review`'s deep read) | Behaviour changes from the main branch, missed rules, design problems in the built code | One to several dollars, growing with the diff |
 | 8. Fix check | On each review round's fixes, once the reviewer's own lens review of them is done | The smallest model tier, fresh, given only the fixes and the findings (`/3p-review`'s fix check) | Findings not really fixed; new breakage in the rework | Cents |
 | 9. Close gates | End of phase | The planner itself: the full suite, type check, lint, and any mutation nothing first-party has witnessed | Anything the reviews and the driver did not run | The suite's wall time |
 
@@ -59,7 +59,7 @@ Each agent CLI has a skill, installed with the rest, with its modes as headings:
 - `drive-grok`: build model, and what goes wrong with any headless build model
 - `drive-cursor`: build model, on a machine where `cursor-agent` is still Cursor's own agent
 
-Machine setup for cursor-agent, grok and agy, and the experimental Claude phase driver, are in
+Machine setup for cursor-agent, grok and agy, and the Claude phase driver, are in
 [agent-cli-setup.md](agent-cli-setup.md).
 
 The read-only launch line every gate uses for a reviewer is in `review-lenses`, *Launch lines*.

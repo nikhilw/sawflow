@@ -195,11 +195,10 @@ Expect `DONE` and no `denied_actions` key in the JSON.
 
 ## A Claude CLI process as the phase driver
 
-Experimental: whether a mid-tier model can drive as well as the planner is an open question.
-
 The phase driver does the planner's build-time job for one phase: it writes the build model's briefs,
 launches and watches it, checks every run itself (the diff, every new test, the mutations), runs the
-reviews, amends the plan, and stops before the phase is closed. The planner then closes the phase: it
+reviews, and stops before the phase is closed. It never amends the plan: a halt the plan does not
+answer goes to the planner as a question, and the planner amends. The planner then closes the phase: it
 runs, once, any mutation nothing first-party has witnessed, runs the gates, and reads the driver's
 reviews and decisions.
 

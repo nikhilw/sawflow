@@ -37,6 +37,7 @@ the agent prove it?"
 - **No mock on the value path.** A path with neither a test across the real seam nor evidenced manual proof cannot pass review.
 - **Nothing finishes smaller than it started.** Every removal is audited with its replacement named.
 - **Evidence before claims.** No "done" without a run you made yourself this session.
+- **Opus plans, Sonnet drives, a cheap model types.** A Sonnet process drives each phase of a long build: it briefs the build model, checks every run itself and rules on its halts, while Opus plans, closes each phase and verifies. Anthropic's [advisor strategy](https://claude.com/resources/articles/the-advisor-strategy) pairs a frontier model with a cheaper executor; this takes it one tier further.
 - **Works with any agent.** Claude Code, Cursor, Gemini CLI, Copilot, and 40+ others.
 
 *Each of these is argued out in [what makes this different](#what-makes-this-different), further down.*
@@ -151,6 +152,7 @@ What I run day to day. Any capable model works in each seat; these are the ones 
 | Role | Model | CLI | Driven from Claude Code |
 |---|---|---|---|
 | Brainstorm, plan, review, verify | Opus | Claude Code | (the main session) |
+| Drive each phase of a long build | Sonnet | Claude Code (`claude -p`), started from the main session when you choose | [agent-cli-setup.md](docs/agent-cli-setup.md#a-claude-cli-process-as-the-phase-driver) |
 | Build | Composer | Cursor CLI, or the Grok Build CLI it is moving to | [`drive-cursor`](skills/drive-cursor/SKILL.md) / [`drive-grok`](skills/drive-grok/SKILL.md) |
 | Outside reviewer | Gemini Flash | Antigravity CLI (agy) | [`drive-agy`](skills/drive-agy/SKILL.md) |
 
@@ -158,7 +160,7 @@ Each agent CLI has a skill, installed with the rest, with its modes as headings:
 the build model or a reviewer ([`drive-codex`](skills/drive-codex/SKILL.md)), agy in either seat
 ([`drive-agy`](skills/drive-agy/SKILL.md)), and a separate `claude -p` process as a reviewer
 ([`drive-claude`](skills/drive-claude/SKILL.md)). [Review levels](docs/review-levels.md) maps which model runs which review
-on a long build. One-time machine setup, and the experimental Claude phase driver, are in
+on a long build. One-time machine setup, and how to run the phase driver, are in
 [agent-cli-setup.md](docs/agent-cli-setup.md).
 
 ### The skills
@@ -224,6 +226,11 @@ for typing. → [multi-model.md](docs/multi-model.md)
 > background. The whole build comes back to your expensive model as a few hundred bytes —
 > a result line, not a transcript. [Here's the exact
 > recipe.](skills/drive-grok/SKILL.md)*
+
+On a long build it goes one tier further: a Sonnet process drives each phase for the planner,
+writing the build model's briefs, checking every run and ruling on its halts, while Opus plans,
+closes each phase and verifies. It is the idea Anthropic calls the [advisor strategy](https://claude.com/resources/articles/the-advisor-strategy),
+with a third model doing the typing. → [the phase driver](docs/agent-cli-setup.md#a-claude-cli-process-as-the-phase-driver)
 
 **2 · A review gate that takes ownership.**
 `/3p-review` reviews as an independent Senior Architect who *owns the code on

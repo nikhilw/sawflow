@@ -58,6 +58,20 @@ costs you the rework it was supposed to save. And halts go up as the model's tol
 ambiguity goes down: on a thin plan, a cheaper model is not cheaper, it just fails earlier and
 more honestly. Fix the plan, not the tier.
 
+### The phase driver: a tier between planner and builder
+
+On a long build, much of the planner's build-time work is execution too: writing the build model's
+briefs, checking every run, ruling on its halts, running the reviews. A phase driver takes that on:
+a Sonnet process, started from the planner's session when the owner chooses, drives the build model through one phase and stops
+before the close. The planner then closes the phase: it runs the gates and reads the driver's
+reviews and decisions. Opus plans and closes, Sonnet drives, and a cheap model such as Composer
+types, each at the price of its job.
+
+This is the idea Anthropic calls the [advisor strategy](https://claude.com/resources/articles/the-advisor-strategy): a cheaper model does the work and
+escalates to a frontier model only when it needs to. Here the escalation is a file, not a tool
+call: the driver writes its question where the planner watches, and ends its run. How to launch
+it, what its prompt holds and what to expect are in [agent-cli-setup.md](agent-cli-setup.md#a-claude-cli-process-as-the-phase-driver).
+
 ### Subagents follow the same logic
 
 Inside a single session, `/brainstorm` and `/write-plan` may delegate exploration to
