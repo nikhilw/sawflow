@@ -1,7 +1,7 @@
 # Security notes
 
 skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. Seven skills carry a
-standing Snyk warning, **W011: third-party content exposure**, and two carry **W013**. Both are
+standing Snyk warning, **W011: third-party content exposure**, and three carry **W013**. Both are
 expected, and they stay. Snyk's **E004** findings were fixed; the last section says how.
 
 ## Why W011 fires
@@ -114,8 +114,8 @@ A build model has to write, so their build-model sections name modes a scanner f
 
 ## W013: the state the workflow changes
 
-Snyk's W013 flags instructions that change state beyond the files being worked on. It names two
-skills, both medium, with 0.10 confidence:
+Snyk's W013 flags instructions that change state beyond the files being worked on. It names three
+skills, each medium, with 0.10 confidence:
 
 - **`agentic-workflow`** moves plan files between `docs/plans/new/`, `docs/plans/` and
   `docs/plans/done/`, writes `WORKING-MEMORY.md` at the project root for a build that spans
@@ -123,6 +123,10 @@ skills, both medium, with 0.10 confidence:
   reversible.
 - **`drive-cursor`** starts and stops `cursor-agent` processes for the run it was handed. Changing
   cursor's own configuration is machine setup in `docs/agent-cli-setup.md`, for a person.
+- **`sawflow-setup`** writes `sawflow.yml`, whose settings can turn on GitHub issue tracking and
+  name the outside reviewers each gate starts. It writes that one file, on the owner's command, and
+  shows the change; what each setting then sends out is contained as *Gates start the outside
+  reviewers a project configures* and *The settings file*, above, describe.
 
 ## E004: one line is not a secret
 
