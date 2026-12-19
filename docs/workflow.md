@@ -264,7 +264,8 @@ explicit."
   the first with no new kind of finding or nothing major or worse. A third round meeting neither
   goes to the owner, because the change is bigger than the plan, with a proposal to split
   it into parts that are each reviewed and built on their own. Every pass records its findings on its own line
-  of the plan's **Review Passes** block
+  of the plan's **Review Passes** block, and each outside reviewer gets a line of its own: its findings
+  by kind, with the search behind each, and the fix review that ran before the next reader
 - A **hand-built or library** line: each mechanism the plan hand-builds, the library that could do it,
   and why it was or was not used. The logic pass also walks the exact bodies sent and answered, a load,
   save, save again, and the defect kinds reviews keep finding, before any code exists.
