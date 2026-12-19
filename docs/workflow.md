@@ -53,7 +53,7 @@ flowchart TD
     MovePlan -. "suggested" .-> CB1["/compact-brief<br/>compact slot 1<br/>optional, you run it"]
 
     ModelChoice -- "same session" --> PR
-    ModelChoice -- "hand off the plan file;<br/>long plan: in batches, plan reviewers<br/>read each later batch first, if configured" --> X1
+    ModelChoice -- "hand off the plan file;<br/>long plan: in batches" --> X1
 
     subgraph Build ["3 · Build — /build-phase · per phase, model-agnostic"]
         direction TB
@@ -83,7 +83,7 @@ flowchart TD
         X3 --> X4([" STOP — does not verify "])
     end
 
-    X1 -- "a batch before the last:<br/>report, stop" --> BCK["Main model checks the batch,<br/>keeps its report,<br/>next batch's plan review"]
+    X1 -- "a batch before the last:<br/>report, stop" --> BCK["Main model checks the batch,<br/>keeps its report"]
     BCK -- "launch the next batch" --> X1
     X4 --> ReturnSummary["User carries the handoff summary<br/>back to the main model"]
     ReturnSummary --> R1

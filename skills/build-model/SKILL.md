@@ -67,7 +67,7 @@ A halt suspends the sequence; it does not end your session and it does not skip 
    invalidate the plan, so building past an unresolved halt is building on the thing in question.
    The one exception is a phase the planning model explicitly tells you is independent of it.
 3. When the amended plan comes back: re-read it **from disk**, read the Amendment Log entry that
-   covers your halt, re-run the plan review against the amended sections, then resume at the phase
+   covers your halt, re-run the plan review against the amended sections, finish any part of the launch's plan review the halt cut short, then resume at the phase
    you stopped in. `/build-phase`'s *"Resuming After a Halt"* has the full sequence.
 4. **Every halt goes into the handoff**, with how it was resolved. A halt that was amended, a halt
    the user overruled, and a halt you withdrew after investigating are three different facts about

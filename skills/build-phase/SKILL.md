@@ -69,7 +69,7 @@ You MUST follow this loop for every phase. Do not skip steps. Every step produce
 
 **What this is not.** You are not re-brainstorming, not exploring alternatives, and not redesigning. Do not propose a different architecture because you would have picked one — the plan resolved its trade-offs with the user, and re-litigating them burns the cost advantage this session exists for. You read for things that are **wrong, missing, or unbuildable as written**, and you *surface* them; you do not fix them.
 
-**The mechanical half — does the plan match the codebase?** Look things up; do not answer from having skimmed the plan. This half is `/existing-mechanisms`' *"`/build-phase`, Plan Review"* row: questions 1, 3, 5 and 8, run against this phase's named files and symbols. Load that file if you have not this session.
+**The mechanical half: does the plan match the codebase?** Look things up; do not answer from having skimmed the plan. This half is `/existing-mechanisms`' *"`/build-phase`, Plan Review"* row: questions 1, 3, 5 and 8, run against the named files and symbols of each phase in scope (*Scope*, below); "this phase" in the checks below means each of them. Load that file if you have not this session.
 
 - **Does everything the plan names actually exist?** Walk this phase's file paths, functions, classes, signatures, routes, fixtures, config keys, and flags. Anything marked **new** is expected to be absent — everything else must be found. Building "the closest thing" to a name that does not exist is how an invented method that no other code expects gets written.
 - **Does the plan name every caller of what it changes?** (question 1) For each existing symbol this phase modifies, especially a changed signature or return type, find its call sites and check the plan accounts for them. Where an index exists (`graphify query`, `graphify path`), use it to find where to look; a grep finds the name. In typed code, count with the language server's *find references* or the type checker, because the graph matches names, not types, and misses calls made through an instance. **A caller the plan does not name is the single most common plan defect**: a function gains a keyword argument, six test doubles call it at the old arity, and none are in the plan's file list.
@@ -86,7 +86,7 @@ You MUST follow this loop for every phase. Do not skip steps. Every step produce
 - **Does anything fight the codebase?** A convention it breaks, a boundary it crosses without saying so, an invariant enforced at a layer that cannot actually enforce it.
 - **What is the plan silent about?** The silences are the danger, because you will fill them with the happy path without noticing: error and cancellation paths, expiry, cleanup, concurrency, what a second caller sees. A silence is not permission to guess.
 
-**Scope.** On the **first** phase, review the whole plan — a plan-wide defect should surface before any code exists. On later phases, scope to that phase and to anything upstream that changed since.
+**Scope.** On the plan's **first** phase, review the whole plan, so a plan-wide defect surfaces before any code exists; a first batch does this too. A later batch, a launch that starts past the first phase, reviews its own range of phases against the code as it stands now, earlier batches' work included. The scope holds for both halves, the mechanical one included: read each phase against the state the phases before it will leave, so a name an earlier phase creates counts as new, and check it against the tree again when that phase starts. On later phases within a launch, scope to that phase and to anything upstream that changed since.
 
 **Reporting.** Anything either half turns up: **halt before writing code**, per the Standing Rule below. Report what the plan says, what you found, and the fix you would recommend. Say explicitly that the plan review ran and what it found — a clean review is a claim the reviewing model will read in the handoff, so it should be one you actually made.
 
@@ -262,7 +262,8 @@ When the plan comes back amended:
    whether the change touched phases you have already built. An amendment with decision impact may
    invalidate work behind you.
 3. **Re-run the plan review** (Step 1) against the amended sections. Amended text is new plan text,
-   and no one has reviewed it with your eyes.
+   and no one has reviewed it with your eyes. Then finish any part of the launch's plan review the
+   halt cut short, before you write code.
 4. **Restore the tree to what your halt report described**, if anything was left half-done, before
    building on top of it.
 5. If the amendment does not actually resolve what you halted on, say so and halt again. A second

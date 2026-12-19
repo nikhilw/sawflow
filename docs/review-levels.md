@@ -7,9 +7,9 @@ the one before it cannot. Costs are rough orders of magnitude, to compare the le
 | Level | When | Who runs it | What it catches | Cost |
 |---|---|---|---|---|
 | 1. The plan's own passes | While writing the plan | The planner, `/write-plan`'s ten passes, with a caller trace from the type checker or graph | Design gaps, unnamed callers, plans that cannot build in order | Planner's time |
-| 2. Outside plan review | After level 1, per batch of phases | An outside model, read-only: a fresh subagent on another model, or another CLI | What the planner assumes: missed callers, wrong line ranges, rules that do not hold | About a dollar a round, or none on another provider's quota |
-| 3. Pre-build review of a phase group | Just before that group is built | An outside model; a small model when it fails twice on one brief | Drift between the plan and code that moved since; findings from earlier phases not yet applied | Cents to a dollar |
-| 4. Re-review of closed phases | After rules change mid-plan | An outside model, against the new rules | Closed phases that break a rule added later | As level 2 |
+| 2. Outside plan review | After level 1, before the plan is approved | An outside model, read-only: a fresh subagent on another model, or another CLI | What the planner assumes: missed callers, wrong line ranges, rules that do not hold | About a dollar a round, or none on another provider's quota |
+| 3. Pre-build review of a phase group | At the start of each launch: the whole plan for the first, the batch's phases for a later one | The build model itself (`/build-phase`, *Plan Review*), which can halt the build; never an outside model | Drift between the plan and code that moved since; findings from earlier phases not yet applied | Build model's time |
+| 4. Re-review of closed phases | After the planning model amends the plan's rules mid-build, in the owner's session | An outside model the planning model runs, against the new rules; never started by the build model | Closed phases that break a rule added later | As level 2 |
 | 5. The driver's check of every build run | After each build-model run | Whoever drives the build: the planner, or a phase driver | Hollow tests, claims the build model did not do, files it should not touch | Driver's time |
 | 6. Mutation check | Once, after the run that wrote the test; again only if that test or its code changes | The driver, never the build model's word | Tests that pass with the code broken | Minutes per mutation |
 | 7. Deep post-build review | Once per `/3p-review`, at its first round, after the last phase is built; per phase only when the owner runs the phase driver ([agent-cli-setup.md](agent-cli-setup.md)) | A capable model with none of the build's context (`/3p-review`'s deep read) | Behaviour changes from the main branch, missed rules, design problems in the built code | One to several dollars, growing with the diff |
@@ -18,8 +18,9 @@ the one before it cannot. Costs are rough orders of magnitude, to compare the le
 
 Levels 7 and 8 are built into `/3p-review`: on the models `sawflow.yml` names (`reviewers.deep_read`,
 `reviewers.fix_check`), or on models you choose at intake when the harness can start a fresh
-subagent. Level 2 runs on its own when `reviewers.plan` lists reviewers, and so does level 3, before each batch
-after the first (`drive-grok`, *Long plans must be launched in phase batches*). The rest are what a long build adds around the workflow's gates.
+subagent. Level 2 runs on its own when `reviewers.plan` lists reviewers, once, before approval. Level 3 is the
+build model's own, at the start of every launch; no outside reviewer runs between batches (`drive-grok`,
+*Long plans must be launched in phase batches*). The rest are what a long build adds around the workflow's gates.
 
 ## Rules that hold at every level
 

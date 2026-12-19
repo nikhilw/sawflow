@@ -243,14 +243,13 @@ fix that.
   history every turn. Resume a batch's session only for its own reworks. On a short plan, resuming across
   two or three batches is fine.
 - **An atomic phase gets its own batch**: a cutover that deletes modules or drops columns.
-- **Before each batch after the first, the plan's reviewers read that batch's phases**, with every
-  amendment since approval: `sawflow.yml`'s `reviewers.plan` list, run as at approval
-  (`/review-lenses`, *Running a configured list*). With no list, or with `reviewers.enabled` false,
-  `off` or `no`, skip it. Reviews at this point have
-  found real defects in plans that had passed every plan pass. This is a plan review, once per
-  batch, never per phase. No outside code reviewer reads between phases or batches unless the owner asks
-  for one. `/3p-review` runs once, when the plan is built: the last batch's session reviews every
-  phase and hands off, and the main model's review, outside readers included, follows. An earlier
+- **No outside reviewer runs between batches**, of the plan or of the code, unless the owner asks
+  for one. The plan was reviewed and approved before the build. Each batch's build model checks the
+  plan against the code as it stands, the whole plan in the first batch and its own phases in a
+  later one (`/build-phase`, *Plan Review*), and halts on what does not hold. A review the plan
+  needs mid-build, after an amendment, is the planning model's, in the owner's session.
+  `/3p-review` runs once, when the plan is built: the last batch's session reviews every phase and
+  hands off, and the main model's review, outside readers included, follows. An earlier
   batch ends on its build completion report, which you check yourself before the next batch, and
   keep. A discrepancy goes back to that batch's session to fix, or through a plan amendment
   where the plan is wrong, before the next batch launches.
