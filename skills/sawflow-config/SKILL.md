@@ -29,7 +29,8 @@ skill that reads a setting names its key and default in one line and points here
 |---|---|---|---|
 | `version` | `1` | `1` | every reader |
 | `testing.methodology` | `tdd`, `bdd` | `tdd` | `build-phase` |
-| `output.caveman` | `off`, `lite`, `full`, `ultra` | `off` | every skill that reports, but `decision-summary` and `sawflow-setup` |
+| `output.caveman` | `off`, `lite`, `full`, `ultra` | `off` | every skill that reports, but `ask-owner`, `decision-summary` and `sawflow-setup` |
+| `questions.style` | `rounds`, `single` | `rounds` | `ask-owner`, `brainstorm`, `write-plan` |
 | `github.issues` | `true`, `false` | `false` | `github-backlog` |
 | `github.repo` | `owner/name` | the `origin` remote | `github-backlog` |
 | `github.project` | a project number or ID | none | `github-backlog` |
@@ -47,6 +48,8 @@ testing:
   methodology: tdd
 output:
   caveman: full
+questions:
+  style: rounds
 github:
   issues: true
 reviewers:

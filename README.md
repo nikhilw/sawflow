@@ -103,6 +103,7 @@ globally and define the development lifecycle:
 
 - `agentic-workflow` — orchestrates the full lifecycle; suggests phase transitions automatically
 - `/brainstorm` — explore the problem space before planning (no code, no plans)
+- `/ask-owner` : puts the decisions that are yours to you, in short numbered rounds with recommendations; runs in brainstorm and planning, or any time you ask
 - `/decision-summary` : what has been decided so far, in plain words; ask any time, changes nothing
 - `/write-plan` — write phased plans to `docs/plans/new/` (agent-decoupled)
 - `/build-phase` — execute one plan phase: test-first → implement → scoped tests → self-review
@@ -114,7 +115,7 @@ globally and define the development lifecycle:
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
 - `review-lenses` : the perspectives every review looks through, which gate runs which, and the outside-review brief
-- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, GitHub issues, outside reviewers)
+- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, question style, GitHub issues, outside reviewers)
 - `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 
 Startup default: load `agentic-workflow` at startup.
@@ -169,6 +170,7 @@ on a long build. One-time machine setup, and how to run the phase driver, are in
 |---|---|
 | `agentic-workflow` | Orchestrates the lifecycle and drives phase transitions |
 | `/brainstorm` | Explores approaches, challenges the design, writes a decision document |
+| `/ask-owner` | Asks you for the decisions that are yours, in short numbered rounds with a recommendation on each. Runs before the approaches and before the plan's phases, or any time |
 | `/decision-summary` | Summarises what has been decided, in plain words: what you will get and how it works. A capability, not a phase |
 | `/write-plan` | Writes a phased, fully-decided plan to `docs/plans/new/` |
 | `/build-phase` | Executes one phase: test-first → implement → scoped tests → self-review |
@@ -182,7 +184,7 @@ on a long build. One-time machine setup, and how to run the phase driver, are in
 | `review-lenses` | The review perspectives (impact, removal, logic, behaviour, business sense, proof, coherence), which gate runs each, and the brief for an outside reviewer |
 | `sawflow-config` | How every skill reads `sawflow.yml`: its keys, their defaults, and what to do about a bad entry |
 | `/github-backlog` | Maintains features and bugs as GitHub issues |
-| `/sawflow-setup` | Sets this project's settings in `sawflow.yml`: TDD/BDD, output brevity, backlog source, outside reviewers |
+| `/sawflow-setup` | Sets this project's settings in `sawflow.yml`: TDD/BDD, output brevity, how questions are asked, backlog source, outside reviewers |
 
 Plus `test-driven-development` and `systematic-debugging` from
 [superpowers](https://github.com/obra/superpowers). `/verify-completion` replaces superpowers'
@@ -372,4 +374,5 @@ delegating a question and delegating a job.
 ## License
 
 MIT. Superpowers skills are vendored under their own MIT license — see
-`vendor/superpowers/LICENSE`.
+`vendor/superpowers/LICENSE`. `/ask-owner` adapts the approach of `grill-me` and `grilling` from
+[mattpocock/skills](https://github.com/mattpocock/skills) (MIT).

@@ -11,6 +11,7 @@ Set it up with `/sawflow-setup`:
 /sawflow-setup show                every setting, and whether it comes from the file or is the default
 /sawflow-setup use bdd
 /sawflow-setup caveman full
+/sawflow-setup one question at a time
 /sawflow-setup use github issues
 /sawflow-setup plan reviewers codex sol then agy
 /sawflow-setup reviewers off
@@ -26,6 +27,9 @@ testing:
 
 output:
   caveman: off              # off | lite | full | ultra      default: off
+
+questions:
+  style: rounds             # rounds | single                default: rounds
 
 github:
   issues: false             # true | false                   default: false
@@ -64,7 +68,7 @@ The core rule, **test first, always**, applies either way.
 ## Output style: `output.caveman`
 
 The workflow integrates with the [caveman](https://github.com/JuliusBrussee/caveman) brevity style.
-Each workflow skill that reports, `/decision-summary` and `/sawflow-setup` aside, reads this setting and adapts its own
+Each workflow skill that reports, `/ask-owner`, `/decision-summary` and `/sawflow-setup` aside, reads this setting and adapts its own
 output; the vendored superpowers skills do not.
 
 | Value | Style |
@@ -80,6 +84,18 @@ YAML, and `false` means `off` here.
 **This workflow does not bundle or vendor caveman.** Compatibility is built into each skill
 independently. If you also want caveman to govern the agent's output outside of workflow skills,
 install the caveman package separately.
+
+## Questions: `questions.style`
+
+`/ask-owner` puts the decisions that are yours to you: before `/brainstorm` proposes approaches, before
+`/write-plan` writes phases, or whenever you run it.
+
+| Value | Behaviour |
+|---|---|
+| `rounds` *(default)* | Every question that can be answered now, in one numbered message. Reply by number, or "yes to all" |
+| `single` | One question per message |
+
+What is asked is the same either way, and with nothing to ask there is no message.
 
 ## Backlog: `github`
 

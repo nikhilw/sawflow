@@ -50,7 +50,8 @@ any other time.
 3. **The owner's rulings, verbatim.** Standing criteria (AW-24), a risk accepted, a deviation
    accepted but not yet appended, an answer to a business-sense question. A paraphrase is a
    different ruling.
-4. **Open asks.** Anything put to the owner and not yet answered.
+4. **Open asks.** Anything put to the owner and not yet answered, with its number and the exact
+   recommendation if it had one, so a "yes" after the compaction accepts what was offered (AO-4).
 5. **What lived only in the chat** (AW-29: reports are said, not saved, so a compaction erases
    them). Before verification, that is the review's sign-off (its run's name, rung and counts, and
    anything deferred or risk-accepted and by whom), and the build's halts, deviations and
@@ -103,7 +104,7 @@ Gates owed: [/3p-review, /verify-completion, whichever has not produced its outp
 Next: [skill and argument], then [what follows].
 Files: decision doc [path]; plan [path]; working memory [path]; amendments [IDs].
 Rulings (verbatim): "[ruling]" ([what it governs]).
-Open asks: [question].
+Open asks: [number, question, recommendation as worded].
 From the chat, [who said it], claims not verified: [build report or handoff, and sign-off items].
 How to work with the owner: "[their words]"; [corrections they repeated].
 [Anything else the next step needs.]

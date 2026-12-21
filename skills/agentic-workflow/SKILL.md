@@ -14,6 +14,7 @@ Some aspects of this workflow are set per project in `sawflow.yml` at the projec
 
 - **Testing methodology** (`testing.methodology`): TDD (default) or BDD. When BDD is active, the build phase uses BDD-style test specifications (Given-When-Then, feature files) instead of unit-first TDD. The core rule, "test first, always", applies regardless of methodology.
 - **Output style** (`output.caveman`): normal (`off`, the default) or caveman (`lite`, `full`, `ultra`). When caveman is active, all workflow phases adapt their prose to the requested brevity level. Technical accuracy is never sacrificed; only verbosity changes. Caveman compatibility is built into this workflow and works independently of the separate Caveman skills package.
+- **Question style** (`questions.style`): `rounds` (the default) or `single`, one question per message. It changes how `/ask-owner`'s questions arrive, never what is asked.
 - **Outside reviewers** (`reviewers`): who reads the work at brainstorm, plan and code review, or `enabled: false` to turn every outside review off. A gate with a list runs those reviewers with no question per gate, one after another (the first that would send work to another vendor's tool asks once per session); a gate without one offers an outside review. `/3p-review`'s deep read and fix check follow `deep_read` and `fix_check`.
 
 ## Companion Skills
@@ -148,7 +149,8 @@ You MUST drive phase transitions forward automatically. Within the build loop (i
   - **Nothing gets mentioned unsized.** If it is worth a sentence, it is worth saying what it breaks
     and what it costs to fix. Anything that turns out to matter more than the sentence implied was
     hand-waved, whatever the intent was.
-  - **The asks this workflow does have are real and are not suppressed by this rule:** a build halt,
+  - **The asks this workflow does have are real and are not suppressed by this rule:** a round of
+    questions on what is the owner's to decide (`/ask-owner`), a build halt,
     a Rework Brief handed back, a decision-document departure (AW-27), a capability being removed
     (AW-26), a fix that needs rethinking (RL-7), a gate verdict that blocks completion, the level you are returning to (AW-25), a
     business-sense question about a decision, a plan that has outgrown the size the user agreed to, a document review that will not close (RL-6),
@@ -237,8 +239,9 @@ For best results, list the workflow skills in your project's config file (`CLAUD
 ```markdown
 ## Workflow Skills
 - `agentic-workflow` — orchestrates the structured development lifecycle
-- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, caveman output style, GitHub issues, outside reviewers)
+- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, caveman output style, question style, GitHub issues, outside reviewers)
 - `/brainstorm` — explore problem space, challenge the design, produce decision documents
+- `/ask-owner` : puts the decisions that are yours to you, in short numbered rounds with recommendations; runs in brainstorm and planning, usable any time
 - `/decision-summary` : plain-words summary of what has been decided so far; any time, changes nothing
 - `/write-plan` — write phased plans to docs/plans/new/
 - `/build-phase` — execute plan phases with test + self-review; produces a build completion report (no review/handoff)

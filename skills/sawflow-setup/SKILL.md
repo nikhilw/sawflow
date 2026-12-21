@@ -1,6 +1,6 @@
 ---
 name: sawflow-setup
-description: Set up this project's workflow settings in sawflow.yml - testing methodology (TDD or BDD), output brevity (caveman), GitHub issues, and the outside reviewers at each gate, including turning them off. Run with no words for a guided setup, with words for one change, or with "show" to see the settings.
+description: Set up this project's workflow settings in sawflow.yml - testing methodology (TDD or BDD), output brevity (caveman), how questions are asked (rounds or one at a time), GitHub issues, and the outside reviewers at each gate, including turning them off. Run with no words for a guided setup, with words for one change, or with "show" to see the settings.
 argument-hint: '[nothing for a guided setup | "show" | a change, e.g. "caveman full", "reviewers off", "plan reviewers codex sol then agy"]'
 user-invocable: true
 allowed-tools:
@@ -52,7 +52,7 @@ list skips the reviewer of the tool the session runs in. Show every reviewer too
 else; a teammate's machine may have the others, so they stay choices. Mark `subagent` by whether this
 harness can start a fresh subagent on a model you name.
 
-**Words: one change.** `caveman full`, `use bdd`, `use github issues`, `reviewers off`,
+**Words: one change.** `caveman full`, `use bdd`, `one question at a time`, `use github issues`, `reviewers off`,
 `no plan review`, `plan reviewers codex sol then agy`, `deep read codex sol`,
 `no fix check`, `keep own tool`: change that key only, keep every other
 line and comment as it is, and say the change in one line. If the words could mean two settings, ask
@@ -76,6 +76,7 @@ in, naming each. Settings live only in the file; write none to memory.
   # sawflow.yml: workflow settings for this project. Every key is optional; a missing one is its default.
   # testing.methodology  tdd | bdd                   default tdd
   # output.caveman       off | lite | full | ultra   default off
+  # questions.style      rounds | single            default rounds (single: one question per message)
   # github.issues        true | false                default false
   # github.repo          owner/name                  default: the origin remote
   # github.project       project number or ID        default: none
@@ -102,9 +103,15 @@ server, instead of the local `features.md` and `bugs.md`. The repository comes f
 remote unless `github.repo` names another; `github.project` names a GitHub Project (V2) board to add
 cards to.
 
+## Question style
+
+`questions.style` sets how `/ask-owner`'s questions arrive in a brainstorm, in planning or on their own:
+`rounds` sends every question that can be answered now in one numbered message, `single` sends one
+per message. What is asked is the same either way.
+
 ## Caveman brevity
 
-`output.caveman` sets how terse every workflow skill that reports is, this one and `/decision-summary`
+`output.caveman` sets how terse every workflow skill that reports is, this one, `/ask-owner` and `/decision-summary`
 aside: `lite` cuts filler, `full`
 prefers bullets and fragments, `ultra` keeps only what is essential. Technical accuracy never
 changes. The workflow does not bundle the separate Caveman skills package; if the user wants it to

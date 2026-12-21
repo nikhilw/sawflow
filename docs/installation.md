@@ -77,8 +77,9 @@ into your agent's skills directory.
 | Skill | Source | Description |
 |---|---|---|
 | `agentic-workflow` | this project | Orchestrates the full development lifecycle |
-| `sawflow-setup` | this project | Set this project's settings in `sawflow.yml`: TDD/BDD, caveman brevity, GitHub issues, outside reviewers |
+| `sawflow-setup` | this project | Set this project's settings in `sawflow.yml`: TDD/BDD, caveman brevity, question style, GitHub issues, outside reviewers |
 | `brainstorm` | this project | Explore approaches, challenge the design, estimate impact, produce decision documents |
+| `ask-owner` | this project | Asks you for the decisions that are yours, in numbered rounds with recommendations. Runs in `brainstorm` and `write-plan`, or any time |
 | `decision-summary` | this project | Plain-words summary of what has been decided, from what you get and how it works. Any time; changes nothing |
 | `write-plan` | this project | Write phased implementation plans |
 | `build-phase` | this project | Execute plan phases with test + self-review; emits a build completion report |

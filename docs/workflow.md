@@ -17,7 +17,8 @@ flowchart TD
 
     subgraph Brainstorm ["1 · Brainstorm — /brainstorm · planning model"]
         B1["Refresh graphify index once, if installed,<br/>then explore the problem space"] --> B1a["existing-mechanisms<br/>all 8 questions answered"]
-        B1a --> B2["Propose approaches<br/>minimal ↔ structural<br/>+ E: ideal, then adjusted<br/>each through the review lenses"]
+        B1a --> BQ["/ask-owner<br/>your decisions, in rounds,<br/>only if there is something to ask"]
+        BQ --> B2["Propose approaches<br/>minimal ↔ structural<br/>+ E: ideal, then adjusted<br/>each through the review lenses"]
         B2 --> B2a["Scenario table<br/>if a rule moves or users see a change"]
         B2a --> B3["Challenge the obvious solution"]
         B3 --> B4{"Human satisfied?"}
@@ -33,7 +34,8 @@ flowchart TD
     B6 -- "list done;<br/>no list: offer one" --> P1
 
     subgraph Plan ["2 · Plan — /write-plan · planning model"]
-        P1["Codebase analysis<br/>pattern scan · security · state · failure modes<br/>+ removal table, if anything is removed"] --> P2["Write phased plan<br/>zero ambiguity for external models<br/>+ Guarantees table, for a port or refactor"]
+        P1["Codebase analysis<br/>pattern scan · security · state · failure modes<br/>+ removal table, if anything is removed"] --> PQ["/ask-owner<br/>what nobody has decided,<br/>only if there is something to ask"]
+        PQ --> P2["Write phased plan<br/>zero ambiguity for external models<br/>+ Guarantees table, for a port or refactor"]
         P2 --> P3["Ten-pass plan review<br/>impact · consolidation · removal · logic · behaviour<br/>business sense · contracts · proof · coherence · runnable"]
         P3 -- "RL-6: another round" --> P3
         P3 -- "round 3 meets neither<br/>end condition" --> PS{"Owner: split the plan,<br/>or keep it whole?"}
@@ -171,6 +173,9 @@ The skill will:
 - Surface **contracts and constraints** (authority, identity, currentness, lifecycle,
   consumers, environment, the forms an outside format can take) *before* proposing approaches, because a contract discovered later
   invalidates the comparison rather than one option
+- **Ask you what is yours to decide, before proposing anything** (`/ask-owner`): what users see, scope,
+  cost, risk, anything hard to undo. It looks facts up itself, asks in short numbered rounds with a
+  recommendation on each, and never takes silence for a yes. With nothing to ask, it carries on
 - Propose 2–4 approaches spanning **minimal to structural**, each with its traced blast radius
   rather than a paragraph of adjectives
 - Derive one more, always last and always required: **the ideal, then adjusted**. Start from the
@@ -220,6 +225,10 @@ The AI writes a formal technical specification *before* any code. The plan must 
 *Prompt example:* "Write a detailed technical plan for the RxDB adapter. Divide it into
 isolated phases. Plan it specifically for a smaller model to execute — be hyper-granular and
 explicit."
+
+Before it writes a phase, it asks you about anything the decision document leaves open that is yours to decide
+(`/ask-owner`). A plan is not approved with a question open, and the notable choices it made itself are
+listed as assumptions for you to overrule.
 
 `/write-plan` requires, among other things:
 
@@ -410,9 +419,9 @@ Then the loop closes on the planning side:
    gets a clarification, and an explicit note that the plan's substance is unchanged. Every finding
    that amends the plan is a kind, not a case: every later phase it reaches says how it applies there.
 3. **Amend the plan and log it** in the plan's Amendment Log: trigger, what was reported, what
-   changed, decision impact, scope impact. If it supersedes something in the decision document,
-   name that decision here and put the change of intent to the user; the planning model does not
-   write to the decision document either.
+   changed, decision impact, scope impact. If it would supersede something in the decision document,
+   put the change of intent to the user first, before editing the plan or its log; the planning model
+   does not write to the decision document either.
 4. **Re-review the amendment** (it is new plan text that nobody has reviewed) and hand it back,
    telling the builder to re-read from disk rather than from its thread.
 

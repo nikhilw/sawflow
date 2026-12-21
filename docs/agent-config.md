@@ -37,6 +37,7 @@ globally and define the development lifecycle:
 
 - `agentic-workflow` — orchestrates the full lifecycle; suggests phase transitions automatically
 - `/brainstorm` — explore the problem space before planning (no code, no plans)
+- `/ask-owner` : puts the decisions that are yours to you, in short numbered rounds with recommendations; runs in brainstorm and planning, or any time you ask
 - `/decision-summary` : what has been decided so far, in plain words; ask any time, changes nothing
 - `/write-plan` — write phased plans to `docs/plans/new/` (agent-decoupled)
 - `/build-phase` — execute one plan phase: test-first → implement → scoped tests → self-review
@@ -48,7 +49,7 @@ globally and define the development lifecycle:
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
 - `review-lenses` : the perspectives every review looks through, which gate runs which, the outside-review brief, and how configured reviewers run
-- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, GitHub issues, outside reviewers)
+- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, question style, GitHub issues, outside reviewers)
 - `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 - `drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok`, `drive-claude` : how to run each agent CLI headless, as the build model or a reviewer; loaded when you hand it work
 
@@ -148,6 +149,7 @@ globally and define the development lifecycle:
 
 - `agentic-workflow` — orchestrates the full lifecycle; suggests phase transitions automatically
 - `/brainstorm` — explore the problem space before planning (no code, no plans)
+- `/ask-owner` : puts the decisions that are yours to you, in short numbered rounds with recommendations; runs in brainstorm and planning, or any time you ask
 - `/decision-summary` : what has been decided so far, in plain words; ask any time, changes nothing
 - `/write-plan` — write phased plans to `docs/plans/new/` (agent-decoupled)
 - `/build-phase` — execute one plan phase: test-first → implement → scoped tests → self-review
@@ -159,7 +161,7 @@ globally and define the development lifecycle:
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
 - `review-lenses` : the perspectives every review looks through, which gate runs which, the outside-review brief, and how configured reviewers run
-- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, GitHub issues, outside reviewers)
+- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, question style, GitHub issues, outside reviewers)
 - `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 - `drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok`, `drive-claude` : how to run each agent CLI headless, as the build model or a reviewer; loaded when you hand it work
 

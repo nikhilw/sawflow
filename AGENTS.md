@@ -109,6 +109,7 @@ The workflow is **Brainstorm → Plan → Build → 3p-Review → Verify**, with
 - `build-phase` — **model-agnostic**: builds phases via TDD → test → self-review, emits a build completion report. Owns no review/handoff.
 - `handoff-summary`: emits the fixed-format **Build Handoff Summary** (loaded at generation time for format reliability). `build-model` only: on the same-model route nothing is handed off, and the build completion report is the record.
 - `3p-review`, `brainstorm`, `write-plan`, `github-backlog`, `sawflow-setup`: the rest of the lifecycle. `sawflow-setup` writes the project's settings file, `sawflow.yml`.
+- `ask-owner` : a **shared method and a capability, not a phase**. Holds how the workflow puts a decision to the owner (AO-1 to AO-9): facts looked up and decisions asked, numbered rounds, a recommendation "yes" accepts, no answer ever assumed. It says **how** to ask, and the gate that asks says when, what waits and what is redone, so WP-14, AW-27, RL-7 and the other existing asks keep their own timing and wording. `brainstorm` (before the approaches) and `write-plan` (before the phases) load it and keep a binding copy of the rules inline, identical in both. The builder never loads it: it halts. It writes nothing. Adapted from `mattpocock/skills`' `grilling` (MIT).
 - `decision-summary` : a **capability, not a phase**: a plain-words summary of what has been decided, offered by `brainstorm` once a direction settles and invocable any time. It changes nothing and writes nothing.
 - `compact-brief` : a **capability, not a phase**: a one-line compact command plus a resume brief the user pastes after it, carrying the session past a context compaction (where the work stands, the owner's rulings verbatim, what lived only in chat, and, at the model's judgment, how the owner wants it to work). The main model **suggests** it in one line at two **compact slots**: plan approved, before the build (either route, `agentic-workflow` and `write-plan`), and before `verify-completion` (at that gate's entry, which a `/build-model` session never reaches). Skipping costs nothing; compacting before verify costs one full-suite run, because a run from before a compaction is not citable (`test-scope`). Invocable any time.
 - `verify-completion` — the final gate: fresh full-suite result, line-by-line plan-requirements tick-off, and the **drift audit** (decision doc → plan → code). Ours, and it **replaces** the upstream verification skill; see the note below.
@@ -156,14 +157,15 @@ A skill must not restate another skill's branch. The "stops after build" bug cam
 
 ### Invariant: shared definitions live in one file
 
-Four references exist because the definitions they hold were previously restated at every gate and
-drifted apart. Their tables are the **only** place their assignments are written down, and a skill
-that uses one names its row or column rather than repeating the content:
+Five skills exist to hold a definition that several gates share, because definitions restated at every
+gate drifted apart. Each is the **only** place its content is written out in full, and a skill
+that uses one names its row, column or rule rather than repeating the content (a binding copy aside):
 
 - `test-scope` holds the rung per gate, the citable-run rule, and what a run may execute.
 - `existing-mechanisms` holds the eight analysis questions and which gate answers which of them.
 - `review-lenses` holds the review perspectives and which gate runs which lens.
 - `sawflow-config` holds the settings' keys, their defaults, and the bad-entry rule.
+- `ask-owner` holds how a decision is put to the owner.
 
 If a skill restates the questions or the rungs, the two copies will drift, and the weaker copy wins
 wherever it is read first. The same applies to anything else that ends up shared: put it in one
@@ -193,7 +195,7 @@ is the whole point of the independence the review is paid for.
 
 - Plans live in `docs/plans/`: `new/` (staged) → `plans/` (active) → `done/` (archived). Move with plain `mv`, not `git mv` — plan files may be untracked.
 - Brainstorm decision docs go to `docs/discussions/YYYY-MM-DD-<topic>.md`.
-- **Rules carry a prefixed, stable id.** `agentic-workflow` uses `AW-N`, `write-plan` uses `WP-N`, `brainstorm` uses `BS-N`, `review-lenses` uses `RL-N`. Cite a rule by that tag from anywhere, including from another skill; an unprefixed "Rule 8" is ambiguous, because three skills have one. The tag is a name, not a position, so a rule is never renumbered: insert new rules at the end, and retire one by marking it retired in place. A skill that gains its own rules section takes a new two-letter prefix and says so here.
+- **Rules carry a prefixed, stable id.** `agentic-workflow` uses `AW-N`, `write-plan` uses `WP-N`, `brainstorm` uses `BS-N`, `review-lenses` uses `RL-N`, `ask-owner` uses `AO-N`. Cite a rule by that tag from anywhere, including from another skill; an unprefixed "Rule 8" is ambiguous, because several skills have one. The tag is a name, not a position, so a rule is never renumbered: insert new rules at the end, and retire one by marking it retired in place. A skill that gains its own rules section takes a new two-letter prefix and says so here.
 - **Report volume and destination are rules, and they live in `agentic-workflow`.** AW-28 (speak
   when the human has to act; the rest is one line) and AW-29 (every report this workflow names is
   said, not saved; a build that spans compactions also keeps `WORKING-MEMORY.md`, with its copy in

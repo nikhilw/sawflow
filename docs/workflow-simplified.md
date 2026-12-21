@@ -16,8 +16,8 @@ below.
 
 ```mermaid
 flowchart TD
-    Start([A feature, bug or task]) --> B["1 · Brainstorm<br/>capture your business intent,<br/>compare approaches, you pick one"]
-    B --> P["2 · Plan<br/>turns the intent into phases,<br/>reviewed before you see it"]
+    Start([A feature, bug or task]) --> B["1 · Brainstorm<br/>capture your business intent,<br/>ask what is yours to decide,<br/>compare approaches, you pick one"]
+    B --> P["2 · Plan<br/>asks what is still undecided,<br/>turns the intent into phases,<br/>reviewed before you see it"]
     P --> A{"You approve<br/>the plan?"}
     A -- "revise" --> P
     A -- "yes" --> BU["3 · Build<br/>this model or another one,<br/>one phase at a time"]
@@ -32,8 +32,8 @@ flowchart TD
 
 | Step | Skill | What happens | What it leaves behind |
 |---|---|---|---|
-| 1. Brainstorm | `/brainstorm` | Pins down your business intent: the problem, what the user should end up seeing, and why. Then looks at what the code already does, proposes a few approaches against that intent, and challenges the obvious one. You choose. No code. | A decision document in `docs/discussions/`: your intent, what you chose, what you rejected and what the user will see. The baseline verify audits against |
-| 2. Plan | `/write-plan` | Turns the decision into phases with exact files, names and test commands, and maps every decision to the phase that carries it. Reviews its own plan. You approve it. | A plan in `docs/plans/new/`, moved to `docs/plans/` on approval |
+| 1. Brainstorm | `/brainstorm` | Pins down your business intent: the problem, what the user should end up seeing, and why. Looks at what the code already does, asks you what only you can decide, then proposes a few approaches against that intent, and challenges the obvious one. You choose. No code. | A decision document in `docs/discussions/`: your intent, what you chose, what you rejected and what the user will see. The baseline verify audits against |
+| 2. Plan | `/write-plan` | Asks you what nobody has decided yet. Turns the decision into phases with exact files, names and test commands, and maps every decision to the phase that carries it. Reviews its own plan. You approve it. | A plan in `docs/plans/new/`, moved to `docs/plans/` on approval |
 | 3. Build | `/build-phase` | One phase at a time: write a failing test, make it pass, self-review, next phase. Full test suite at the end. | Code and tests |
 | 4. Review | `/3p-review` | A reviewer that treats the code as someone else's, now its own. Finds problems, fixes them, re-checks, until nothing is left. | Reviewed code |
 | 5. Verify | `/verify-completion` | Audits the finished work against your original intent: decision document to plan to code. Did we build what you meant, or something that drifted? Plus a fresh full test run and every plan requirement ticked off. | The plan moved to `docs/plans/done/` |
@@ -63,6 +63,7 @@ See [multi-model.md](multi-model.md) for how the work is split.
 
 ## Where you come in
 
+- Answering the questions that are yours, before the approaches and before the plan is written.
 - Choosing the direction at the end of brainstorm.
 - Approving the plan.
 - Ruling on a halt that changes what was decided.
@@ -72,6 +73,7 @@ Everything else runs on its own and tells you in one line.
 
 ## Optional extras
 
+- `/ask-owner`: have any idea or plan questioned, outside the steps above.
 - `/decision-summary`: a plain-words recap of what has been decided, any time.
 - `/compact-brief`: suggested before the build and before verify, so a long session can be
   compacted without losing its place.
