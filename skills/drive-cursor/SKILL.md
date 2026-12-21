@@ -11,8 +11,9 @@ allowed-tools: Read, Grep, Glob
 
 **First, check which CLI `cursor-agent` is on this machine.** Run `cursor-agent --version`, unless
 it already ran in this session. If it
-prints `grok ...`, Cursor has switched this machine to the Grok Build CLI: load `/drive-grok` instead,
-say so in one line, and use none of this skill. If it prints a date-style version
+prints `grok ...`, the command starts the Grok Build CLI here, a tool the owner did not name: ask them
+before anything launches, unless they have already agreed to grok for this work. On their yes, load
+`/drive-grok` and use none of this skill; on a no, launch nothing. If it prints a date-style version
 (`2026.12.02-8b70b6c`), this skill applies. If the command fails or prints neither, say so in one
 line and launch nothing.
 

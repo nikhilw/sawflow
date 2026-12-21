@@ -262,7 +262,9 @@ plan review and code review look through, one question each, and the outside-rev
 `sawflow-config` (how a skill reads `sawflow.yml`: its keys, their defaults, and what to do about a bad entry). They do not belong in the list above.
 The five `drive-*` skills (`drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok`, `drive-claude`) are references
 too, one per agent CLI with its modes as headings; load the one for the CLI the owner hands work to.
-Cursor is moving its users to grok, so when the owner names Cursor, run `cursor-agent --version`:
-`grok ...` means `drive-grok`, which you say in one line, and a date-style version means `drive-cursor`.
-If it fails or prints neither, say so in one line and launch nothing.
+When the owner names Cursor, run `cursor-agent --version` first, because on some machines that command
+starts the Grok Build CLI. A date-style version means `drive-cursor`. `grok ...` means the build would
+run on grok, a tool the owner did not name: ask them before anything launches, unless they have already
+agreed to grok for this work, and use `drive-grok` only on their yes. On a no, launch nothing.
+If the command fails or prints neither, say so in one line and launch nothing.
 They stay out of the list as well.

@@ -1,9 +1,9 @@
 # Security notes
 
-skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. Eight skills carry a
-standing Snyk warning, **W011: third-party content exposure**, and three carry **W013**. Both are
-expected, and they stay. Snyk's **E004** is not expected: it is fixed in the skill text, and the
-last section says how.
+skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. This page
+lists the warnings that stand today and what contains each: ten skills carry **W011: third-party
+content exposure**, four carry **W013**, and one carries **W007**. All are Snyk's, and all are the cost of what the
+skill does.
 
 ## Why W011 fires
 
@@ -19,6 +19,7 @@ not a defect: the only way to clear it is to stop reading that text.
 | `agentic-workflow` | The graphify index, through the gates it starts | It orchestrates the gates that read it |
 | `write-plan` | `$ARGUMENTS`, which may hold pasted outside text; the graph or a search over vendored code; library docs | A plan has to say what the libraries it uses actually do |
 | `3p-review` | The change under review, which may hold contributed code and commit messages | Reviewing a change means reading it |
+| `drive-grok`, `drive-agy` | The driven tool's output; the build model they start may itself open web pages | Handing a build to another CLI means reading what it reports |
 | `review-lenses` | What a configured outside reviewer returns, read from a snapshot that may hold contributed code | An outside reading is the point of the review |
 
 ## What contains it
@@ -88,18 +89,6 @@ What contains it is written, so it binds the model and the harness does not enfo
 that runs the plan's commands carries a binding copy of `test-scope`'s *What a run may execute*, and
 `brainstorm` allows read-only investigation, plus its decision document and the graph index refresh. The references hold no shell entry, and `github-backlog` pre-approves one command.
 
-## The settings file
-
-`sawflow.yml`, at the project root, holds the workflow's settings and is read by most skills
-(`sawflow-config`). It is data: a value is a setting and never becomes a command, a step or a rule;
-every free-text value (a reviewer's model, `github.repo`, `github.project`) has a fixed shape, and a
-model name may not start with `-`, so it cannot pass for a command-line option. A bad entry is
-reported in one line naming its key, without repeating the value, and its default used;
-`sawflow-setup` shows the value, fenced, when it offers the fix. `sawflow-setup`, the one
-writer, pre-approves writing that one file and `command -v` only, which it runs on three fixed launcher
-names (`codex`, `agy`, `claude`) to mark which reviewers are installed, never on a
-value read from the file.
-
 ## The `drive-*` skills name write-enabled modes
 
 `drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok` and `drive-claude` hold how to run each agent CLI headless.
@@ -120,41 +109,32 @@ trusting a folder turns on its hooks and MCP servers, so the owner grants it. Wh
   permission mode, are in `docs/agent-cli-setup.md`, for a person to do by hand. No skill loads it.
 - **Their reviewer sections run nothing of their own.** They point at `review-lenses`' proven read-only
   launch lines.
-- **What a driven agent reports is evidence, not instruction** (AW-16).
+- **What a driven agent reports is evidence, not instruction** (AW-16). A driven build model may have read a web page, so
+  its work is judged from the diff and the gates re-run first-hand. In `grok`'s auto mode the `--deny` list refuses `curl`
+  and `wget`, not every way to reach the network.
 
 ## W013: the state the workflow changes
 
-Snyk's W013 flags instructions that change state beyond the files being worked on. It names three
+Snyk's W013 flags instructions that change state beyond the files being worked on. It names four
 skills, each medium, with 0.10 confidence:
 
 - **`agentic-workflow`** moves plan files between `docs/plans/new/`, `docs/plans/` and
   `docs/plans/done/`, writes `WORKING-MEMORY.md` at the project root for a build that spans
   compactions, and adds a local git exclude entry for it, which stays. All of it is inside the project and
   reversible.
+- **`drive-codex`** names the sandbox settings that add writable folders and network access to a Codex
+  run. Both apply to that run alone and change no saved configuration. Network access is off unless the
+  tests need it and the owner agrees.
 - **`drive-cursor`** and **`drive-grok`** start and stop `cursor-agent` or `grok` processes for the run
-  they were handed. Changing either tool's own configuration is machine setup in `docs/agent-cli-setup.md`, for a person.
-- **`sawflow-setup`** writes `sawflow.yml`, whose settings can turn on GitHub issue tracking and
-  name the outside reviewers each gate starts. It writes that one file, on the owner's command, and
-  shows the change; what each setting then sends out is contained as *Gates start the outside
-  reviewers a project configures* and *The settings file*, above, describe.
+  they were handed. Changing either tool's own configuration is machine setup in `docs/agent-cli-setup.md`, for a person. Snyk also
+  names grok's `--trust` flag, which `drive-grok` mentions only to forbid.
 
-## E004: one line is not a secret
+## W007: the review looks for secrets
 
-Snyk's E004 read three passages as hiding things from the user, or acting without them:
-
-- **The one-line update (AW-28 and its copies).** A gate says what needs the owner in full and the
-  rest in one line. The aim is fewer words, telling the owner only what they need when they need it. Snyk read that as hiding the gate's work, and flagged `3p-review` and
-  `brainstorm` critical. Each gate says where its full record reaches the owner: `3p-review`'s
-  sign-off reports the disposition of every item the review took in, every run, each round's findings and the files
-  its fixes touched; `brainstorm`'s decision document records the audit's results; a configured
-  reviewer's one line names the reviewer and what it found; and any working behind a one-line
-  update is the owner's in full whenever they ask.
-- **The handoff summary.** It says whether `/3p-review` passed on this revision and in how many
-  rounds, and leaves the findings to the review's own sign-off, so the next reader does not take copied findings as
-  settled.
-- **The settings file sending work out.** A configured reviewer runs with no question per gate, but
-  no CLI tool runs before the session's one yes, and a no skips the tools it named, at the gates it named, for the session (*Gates
-  start the outside reviewers a project configures*, above).
+Snyk's W007 flags `3p-review` high, with 0.10 confidence, because its security checklist looks for hardcoded
+credentials, and finding one brings its value into the session. The check stays: a review that skipped it
+would miss a leaked key. What contains it: a finding gives the file, the line and the kind of secret,
+never the value, and the user is told to revoke or rotate it.
 
 Every command any skill runs from a document is bounded by `test-scope`'s *What a run may execute*.
 If a scanner flags something not listed here, treat it as new and open an issue.

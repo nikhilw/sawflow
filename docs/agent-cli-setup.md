@@ -16,7 +16,7 @@ skills through the prompt; grok reads both from the project, once the folder is 
 `cursor-agent --version` tells you: a date-style version (`2026.12.02-8b70b6c`) is Cursor's own agent
 (*cursor-agent*, below, and `drive-cursor`); `grok ...` means Cursor has switched this machine, and
 `cursor-agent` is now a link to `grok` (*grok*, below, and `drive-grok`). The skills check this
-themselves when you ask for Cursor.
+themselves when you ask for Cursor, and ask you before anything runs on grok.
 
 ## grok
 
