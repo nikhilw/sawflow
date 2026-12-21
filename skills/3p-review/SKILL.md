@@ -329,7 +329,7 @@ Enforce these as **engineering judgment, not a rulebook**: each item is a questi
 ### Security
 - [ ] Input validation at system boundaries
 - [ ] No injection risks (SQL, command, template)
-- [ ] No secrets or hardcoded credentials. A finding gives the file, the line and the kind of secret, never its value. The fix is taking it out of the code; revoking or rotating it is the user's, so tell them once, and it does not hold sign-off
+- [ ] No secrets or hardcoded credentials. A finding gives the file, the line and the kind of secret, never its value. The fix is taking it out of the code; revoking or rotating it is the user's, so it does not hold sign-off, and it goes on the sign-off's *Manual gates* line as owed by the user (under `/build-model`, also the handoff's Concerns)
 - [ ] Access control: can this be called by unauthorized users?
 - [ ] Can *stale* state — cache, index, session, permission copy — grant access that current state would deny?
 

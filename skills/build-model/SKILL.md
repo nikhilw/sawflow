@@ -53,7 +53,7 @@ Run these steps **in order**. Each step has a clear owner; do not collapse them 
 
 2. **Review: `/3p-review`.** Run a holistic third-person review of the **entire** implementation. This is a loop: if it raises any findings, fix them and re-review from scratch. Continue until **zero open findings**, with every row of its ledger settled. A criterion the plan marks manual, with WP-5's recorded check, that this session cannot perform is not a finding to loop on: it goes in the handoff's Unproven Criteria for the main model's review and the user (`/3p-review`, *Blocking Gates*). A path the plan gives no proof at all stays a finding. Completing the build is what triggers this step; do not stop after building.
 
-3. **Hand off: `/handoff-summary`.** Emit the Build Handoff Summary in its exact format. Review is a gate, not content: the summary says `/3p-review` passed and in how many rounds, and does not restate its findings.
+3. **Hand off: `/handoff-summary`.** Emit the Build Handoff Summary in its exact format. The summary says `/3p-review` passed and in how many rounds. It does not copy the findings: the review's sign-off, presented in this session, counts them per round and names the files its fixes touched, and the user can ask this session for any finding while it still holds them.
 
 4. **Pause.** Present the handoff summary and **STOP**. Do not run `/verify-completion`, do not archive the plan, do not start new work. The user carries the summary to the main model, which re-reviews and verifies. Say in one line that the work is not done until it has: this session never claims done (AW-30).
 
@@ -100,14 +100,13 @@ If an item is wrong or impossible as written, say so explicitly with the reason 
 - **Surface plan problems, don't paper over them.** This is the Standing Instruction above, and "If you halt" is the procedure. Anything still unresolved when you hand off goes in the handoff's Concerns.
 - **The review loop is a loop.** One clean pass is required; any fix triggers a fresh review. A `/3p-review` ask under RL-7 stops it until the user answers, and then it carries on.
 - **You pay for both mandatory full-suite runs, and you cannot net them out.** In this session you are the builder *and* the reviewer, so both of `/test-scope`'s "always" rows land on you: the one at Phase Completion and the one where `/3p-review` re-derives the builder's claims. They will often run minutes apart against an identical tree and that is not waste. The second exists precisely because the first was reported by the model being checked, which in this session is you. Scope the runs in between; never fold these two into one.
-- **A finished step is one line, not a report** (AW-28), and what is behind it is the user's when they ask. This session emits up to five things in full:
+- **A finished step is one line, not a report** (AW-28), for brevity, and what is behind it is the user's in full whenever they ask. This session emits up to five things in full:
   `/build-phase`'s build completion report, a Build Halt Report if you halt, a `/3p-review` ask under
   RL-7 if one comes, its sign-off, and the handoff summary. Each is *said, not saved* (AW-29). If
   this build will outlast a session, also keep `WORKING-MEMORY.md` at the project root, out of
   commits: where the build stands, the owner's rulings verbatim, the next step. Read it first after
   a compaction. Phases built, review rounds run and
   suites gone green get one line each: what you found, and that nothing is needed from the user.
-  Narrating progress is seeking an approval nobody asked you to seek, and it buries this session's
-  real asks: a halt, an RL-7 ask, and the pause at step 4.
+  Short updates keep this session's real asks easy to see: a halt, an RL-7 ask, and the pause at step 4.
 - **Never skip the handoff.** Building and reviewing without emitting the summary leaves the main model blind to what changed and what to watch.
 - **Stop means stop.** After the handoff, your job is done. Do not continue into verification or the next plan.

@@ -76,8 +76,10 @@ a run from before an edit, a narrower run described in wider words, is not evide
 must have signed off on it, in its own output: reading the diff or an inline check is not that gate.
 If it has not, and the owner has not waived it by name for this change, it comes first. Every such
 change owes it, whatever its size. "Go ahead", "commit" or accepting a test run waives nothing. A
-sign-off carried past a compaction in the resume brief counts as having run; the review is not owed
-again, and this gate still takes its own run.
+sign-off carried past a compaction in the resume brief counts for the code it read; that review is not owed
+again, code changed since the sign-off still owes one, and so does a brief that cannot say what changed. Check
+the list against `git status` and `git diff` from the commit the brief names: a file there that is neither in
+the change the review read nor in the list owes the review too. This gate still takes its own run.
 
 ## The Gate Function
 

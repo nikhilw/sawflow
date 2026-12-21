@@ -248,7 +248,8 @@ Look through each of these separately:
 **Report only what is broken, possibly broken, or doubtful, and whether there is a better
 approach.** Do not tell me what is fine. For each finding, give the file and line you opened and
 confirmed (for a decision document, the passage, plus code only where it is the evidence), who or
-what is affected, and why. Do not repeat points already answered unless new code
+what is affected, and why. A secret found in the material is named by file, line and kind, never
+quoted. Do not repeat points already answered unless new code
 changes the answer. Put every finding in your final message, as a numbered list: not in a tool, a
 file or a summary of a longer list. **End with a Coverage section:** what you read, which of the
 five looks you ran, which kinds of defect you checked for, and what you did not cover and why.

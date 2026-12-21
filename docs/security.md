@@ -1,7 +1,7 @@
 # Security notes
 
 skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. This page
-lists the warnings that stand today and what contains each: ten skills carry **W011: third-party
+lists the warnings that stand today and what contains each: eleven skills carry **W011: third-party
 content exposure**, four carry **W013**, and one carries **W007**. All are Snyk's, and all are the cost of what the
 skill does.
 
@@ -20,6 +20,7 @@ not a defect: the only way to clear it is to stop reading that text.
 | `write-plan` | `$ARGUMENTS`, which may hold pasted outside text; the graph or a search over vendored code; library docs | A plan has to say what the libraries it uses actually do |
 | `3p-review` | The change under review, which may hold contributed code and commit messages | Reviewing a change means reading it |
 | `drive-grok`, `drive-agy` | The driven tool's output; the build model they start may itself open web pages | Handing a build to another CLI means reading what it reports |
+| `compact-brief` | `$ARGUMENTS`, which may hold pasted outside text; the session's build reports and review sign-offs | Carrying a session past a compaction means quoting what was said in it |
 | `review-lenses` | What a configured outside reviewer returns, read from a snapshot that may hold contributed code | An outside reading is the point of the review |
 
 ## What contains it
@@ -103,7 +104,8 @@ trusting a folder turns on its hooks and MCP servers, so the owner grants it. Wh
   each opens by saying it is started only when the owner hands it work; the launch options and
   allowlists are the owner's choice.
 - **Each says what its mode costs**: commit before every launch, never `--dangerously-skip-permissions`,
-  cursor's `--force` or grok's `--always-approve`, network access only if the owner agrees, never against a live app.
+  cursor's `--force` or grok's `--always-approve`, never against a live app, and for `codex` network access only if
+  the owner agrees. `grok`'s auto mode is the owner's choice, and its `--deny` list stops only the network commands it names.
 - **No skill changes a tool's configuration or permissions.** Machine setup (allowlists, approval
   modes, skill paths) and the Claude phase driver, which runs unattended under an auto
   permission mode, are in `docs/agent-cli-setup.md`, for a person to do by hand. No skill loads it.
