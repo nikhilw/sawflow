@@ -90,13 +90,16 @@ own but not `CLAUDE.md`, so point to whatever holds your conventions.
 ## Reviewer
 
 Use its higher model for reviews and keep the smaller one for building. The launch line is
-`/review-lenses`' *Launch lines* row for `codex`, the one proven against a planted write; run it in a
+`/review-lenses`' *Launch lines* row for `codex`, proven against a planted write; run it in a
 snapshot, never in the repo (*The snapshot a CLI reviewer reads*). The brief is the outside-review
 brief from the same skill.
 
-- `-o` holds the review. Check it is not empty before counting the review as run.
+- `-o` holds the review. Check it is not empty, and that it read the material, before counting the review as run
+  (`/review-lenses`, *A failed run*).
 - Use that line exactly. `-s read-only` alone stops writes but reads the whole disk, and leaves the
   owner's account apps on.
+- **On a Mac, name the snapshot in the launch line** (`/review-lenses`). Without that Codex reads its permission
+  notice, takes the copy for denied, and answers that it could review nothing: a failed run.
 - **More than one Codex can be installed.** `timeout` and scripts skip shell functions and can start
   an older one. The log's first lines name the version and the model that ran.
 - Its findings are claims, like any reviewer's: verify each one.

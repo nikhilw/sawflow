@@ -143,7 +143,8 @@ committed is not your consent to send your work to another vendor. The first tim
 a gate would start a CLI reviewer, it asks once, naming the repo and what each tool is sent at which gate; your answer holds for the
 session. A CLI reviewer reads a copy of the repo made outside it, holding the tracked files, the
 change under review and the documents its brief names, and no other untracked or ignored file. It
-runs from a fixed launch line proven to refuse writes and reads outside that copy (`review-lenses`); `cursor-agent` and `grok` have no
+runs from a fixed launch line proven to refuse writes and reads outside that copy (`review-lenses`; for `agy`, the reads are proven on a Mac only so far). `agy` can also search the web, which
+cannot be switched off, and the question says so. `cursor-agent` and `grok` have no
 proven line yet, so a list entry for either is skipped with a note. A failed run gets one retry; a quota
 error moves straight to the next reviewer.
 

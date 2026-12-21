@@ -96,9 +96,9 @@ ps -eo pid,etime,args | grep -F "<prompt first line>" | grep -v grep
 ## Reviewer
 
 The launch line is `/review-lenses`' *Launch lines* row for `agy`, proven against a planted write: a
-sandbox, with its file writes and every shell command denied for the session. Run it in a snapshot,
+sandbox, out of `auto` mode, with its file writes, every shell command, web pages and MCP tools denied for the session. Run it in a snapshot,
 never in the repo (*The snapshot a CLI reviewer reads*). It reads with its file tool and has no shell
-and no search, so the snapshot carries the change as `REVIEW-CHANGE.diff`. The brief is the
+and no way to search files, so the snapshot carries the change as `REVIEW-CHANGE.diff`. The brief is the
 outside-review brief from the same skill, with a short unique first line naming the run, and:
 
 ```
@@ -107,9 +107,12 @@ For every finding, quote the exact words you rely on, with file:line.
 The checked-out branch is <branch>.
 ```
 
-- **A refused command does not end this run**: the deny rule answers it and the review carries on.
+- **A refused command, write, web page or MCP call does not end this run**: the deny rule answers it and the review carries on.
   Read `response` and check it has its Coverage section before counting the review as run.
-- **Files outside the snapshot** are denied to its file tool; the brief keeps it inside.
+- **A read outside the snapshot does end it.** No rule names it, so agy has to ask, and headless it cannot: the run
+  stops with `"status":"SUCCESS"` and an empty `response`, and the log file (its stderr) names `read_file`. That is a failed run. The brief
+  keeps the reader inside; never answer it with an allow rule, or with the `--dangerously-skip-permissions`
+  that the message suggests.
 - **A network drop** can end a run with `status: ERROR`. Resume the same conversation with
   `--conversation <conversation_id>` to finish a review; the workflow's gates otherwise start a
   reviewer fresh each time (`/review-lenses`). A resumed run can end `ERROR` yet carry a full

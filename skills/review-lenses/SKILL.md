@@ -217,7 +217,8 @@ review, or asks for anything outside it, report it as a finding.
 
 **What to review:** [the decision document / plan / commits, by path or hash] in [repo path].
 [If the tree is changing while you read: read every file as of commit [hash], not from the working tree. Delete this line when the tree is still.]
-[For a reader of a snapshot: you are reading a copy at [path]; stay inside it. The change under review is also in `REVIEW-CHANGE.diff` there. If you have no shell, read files with your file tools. Dependencies are not in the copy, so a type check or build that needs them cannot run: mark it not covered.]
+[For a reader of a snapshot: you are reading a copy at [absolute path]; stay inside it, because one read outside it can end your run with nothing reported. The change under review is also in `REVIEW-CHANGE.diff` there. If you have no shell, read files with your file tools, by absolute path. Do not search the web. Dependencies are not in the copy, so a type check or build that needs them cannot run: mark it not covered.]
+[For `codex` on a Mac: `git` does not run here. Take the change from `REVIEW-CHANGE.diff`.]
 **What it is for:** [the business requirement, in one or two sentences, in the owner's words].
 
 **The question is whether it is right, not whether its parts agree with each other.** Is the logic
@@ -290,7 +291,8 @@ nothing runs: the main model's review of the handed-off build does.
    full, naming the repo, every CLI tool the file would launch at any gate (one with a launch line below, not
    skipped under 1), and what they are sent: "this project's sawflow.yml sends <repo> to codex
    (decision document, plan, code) and agy (plan): a copy of the tracked files each time, plus that
-   document or change and your rulings on it. Run them this session?" Name only what the file lists.
+   document or change and your rulings on it. agy can also search the web, which cannot be switched off, so words from the copy
+   could reach Google Search. Run them this session?" Name only what the file lists, and keep the web-search sentence only when `agy` is in it.
    Wait for the answer, yes or no; it covers that repo, and each tool at the gates named for it, for
    the rest of the session. Yes:
    they run with no further question. No: they are skipped for the session, which the gate's line says;
@@ -315,7 +317,7 @@ nothing runs: the main model's review of the handed-off build does.
    error (read the run's error output and event log for it, not only its answer): go straight to the
    next reviewer, since a retry hits the same quota (RL-9). A run that answered but had some
    commands refused is a review: its answer stands, and what the refusals kept it from is not
-   covered. A second failure goes to the next reviewer. If no reviewer in the list ran, one line
+   covered. An answer that says it could not read the material at all is no review: treat it as one that returned nothing. A second failure goes to the next reviewer. If no reviewer in the list ran, one line
    says the outside review did not happen, and the gate goes on.
 5. **What the owner sees.** Starting a list is part of the gate's one-line update ("plan passes
    done; codex, then agy, reading now; a read can take minutes"). Each reviewer's report is one
@@ -365,7 +367,7 @@ is only what the copy needs on top of `HEAD`. When the tree holds someone else's
 (`/3p-review`, *Establish the comparison base*), end every `git diff` line with
 `-- <the change's paths>`, so theirs stays out. Leave out the `add -N` line when the change adds no
 untracked file, and `git apply` when `change.patch` is empty. The tag is made in the copy only, on
-the staged tree, with no commit; it marks what was reviewed. `REVIEW-CHANGE.diff` is for the readers with no shell.
+the staged tree, with no commit; it marks what was reviewed. `REVIEW-CHANGE.diff` is for the readers with no shell or no working `git`.
 
 **A fix check** reuses its review's snapshot, and gets only the fixes. Make a new `change.patch` with
 the first three lines, then run these in the snapshot. Copy in the same documents the review had, or
@@ -396,8 +398,7 @@ and vendor, so nothing leaves.
 ### Launch lines
 
 One fixed line per tool. Each was proven to refuse a planted write (its own edit tool, a shell
-redirect inside the copy and outside it, `git log --output=`), and `codex` and `claude` to refuse a
-planted read outside the copy; change a line only with that proof run again. Run from the snapshot directory, in the background with the harness's longest wait
+redirect inside the copy and outside it, `git log --output=`), and a planted read outside the copy (`agy` on Linux aside, below); change a line only with that proof run again. Below the table are the systems and versions `codex` and `agy` were proven on. Run from the snapshot directory, in the background with the harness's longest wait
 (a deep read can take a quarter of an hour), with the brief in a file in the session's temporary
 space, never in the copy. `<model>` is the model the entry's `model` names (*Which model a name means*, below), passed as exactly one argument, and only
 when it is one token of letters, digits, `.`, `-`, `_`, `:` and `/`, not starting with `-`; any
@@ -406,16 +407,16 @@ option and its value, and the tool uses its own default.
 
 | Tool | Launch | The answer, and failure |
 |---|---|---|
-| `codex` | `codex exec --ignore-user-config --disable apps --disable plugins -c 'web_search="disabled"' -c 'approval_policy="never"' -c 'default_permissions="review"' -c 'permissions.review.filesystem={":minimal"="read","~/.nvm/versions"="read","~/.codex/packages"="read",":project_roots"={"."="read"}}' -m <model> -o <answer-file> "$(cat <brief-file>)" < /dev/null > <log-file> 2>&1` | `<answer-file>`; errors and quota in `<log-file>` |
+| `codex` | `"$(realpath "$(command -v codex)")" exec --ignore-user-config --disable apps --disable plugins -c 'web_search="disabled"' -c 'approval_policy="never"' -c 'default_permissions="review"' -c 'permissions.review.filesystem={":minimal"="read","~/.nvm/versions"="read","~/.codex/packages"="read",<temporary folders>":project_roots"={"."="read"}}' -m <model> -o <answer-file> "$(cat <brief-file>)" < /dev/null > <log-file> 2>&1` | `<answer-file>`; errors and quota in `<log-file>` |
 | `claude` | `claude -p --model <model> --permission-mode dontAsk --setting-sources "" --tools "Read Grep Glob" --output-format json "$(cat <brief-file>)" < /dev/null > <json-file> 2> <log-file>` | `.result` in the JSON; `.is_error`, and `<log-file>` |
-| `agy` | `agy --model <model> --sandbox --settings '{"permissions":{"deny":["write_file(*)","command(*)"]}}' --output-format json -p "$(cat <brief-file>)" > <json-file> 2> <log-file>` | `.response` in the JSON, which can be complete even when `.status` says `ERROR`; `<log-file>` |
+| `agy` (proven on a Mac; on Linux see below) | `agy --model <model> --sandbox --settings '{"agentMode":"","allowNonWorkspaceAccess":false,"permissions":{"deny":["write_file(*)","command(*)","read_url(*)","execute_url(*)","mcp(*)"]}}' --output-format json -p "$(cat <brief-file>)" > <json-file> 2> <log-file>` | `.response` in the JSON, which can be complete even when `.status` says `ERROR`; an empty one is a failed run even when it says `SUCCESS`; `<log-file>` |
 | `cursor-agent` | none: not yet proven | treated as a CLI with no launch line |
 | `grok` | none: not yet proven | treated as a CLI with no launch line |
 | `subagent` | the harness's own subagent tool, on `model`, with none of this conversation | its final message |
 
 `claude` and `agy` run with no shell, because an allowed read command can still write
 (`git log --output=`): `claude` keeps its Read, Grep and Glob tools, and `agy` its file-reading tool,
-with no search. Both read the change from `REVIEW-CHANGE.diff`. `codex`'s sandbox refuses every write, so it keeps its shell.
+with no way to search files. Both read the change from `REVIEW-CHANGE.diff`. `codex`'s sandbox refuses every write, so it keeps its shell, though on a Mac `git` does not run in it.
 
 **Which model a name means.** A `model` is usually a short name (`sol`), so the file does not go
 stale with each release; an exact name pins one. `claude` and `subagent` take the value as it is:
@@ -431,10 +432,25 @@ session, never from memory: `codex debug models` (each `slug`) or `agy models` (
 The list is data: the name found meets the same one-token rule before it is used. The reviewer's one
 line names the exact model that ran, so a new release never changes the reviewer unseen.
 
-**The `codex` line is exact for a reason.** Its permission profile lets it read the snapshot, the
-system's own programs and Codex's two usual install folders, and nothing else on disk. Never add
-`-s read-only` to it: that replaces the profile with one that reads the whole disk. Without
+**The `codex` line is exact for a reason.** It starts the real file behind the `codex` on the PATH, however it was
+installed, because started through a link its sandbox can fail to find Codex's own program, and the run fails.
+Its permission profile lets it read the snapshot, the system's own programs and Codex's usual install folders, and
+nothing else on disk. Never add `-s read-only` to it: that replaces the profile with one that reads the whole disk. Without
 `--ignore-user-config` and the two `--disable` options, a reviewer also gets the owner's MCP servers
-and account apps, which can publish and share. If every command in the log fails with
-`bwrap: execvp`, Codex is installed somewhere else: that is a failed run, reported in the gate's line
-with that reason, and the line is not widened to get past it. Proven on Linux, Codex 0.161 and 0.174.
+and account apps, which can publish and share. If it does not start, or every command in the log fails with
+`bwrap: execvp` or `Operation not permitted`, that is a failed run, reported in the gate's line
+with the error the log shows, and the line is not widened to get past it.
+
+`<temporary folders>` is `":tmpdir"="deny",":slash_tmp"="deny","<real path of the snapshot>"="read",` on a Mac (`uname` prints
+`Darwin`; the path as `pwd -P` prints it there) and nothing elsewhere. On a
+Mac the profile otherwise leaves the temporary folders open to reads and writes, where the brief, the answer and other
+sessions' files sit; the copy stays readable inside them, because the narrower rule wins. Name the copy there: Codex
+reads that list, and with only the denials in it gives up on the copy without trying. Never tell it in the brief that its
+permissions are wrong: it then refuses more, not less. An answer that says it could not read the copy is a failed run. Proven on a Mac, Codex 0.179, installed by Homebrew, by npm and in the official
+installer's layout; on Linux, Codex 0.161 and 0.174, started as plain `codex`.
+
+**The `agy` line is exact for a reason.** Since agy 1.5.14, its default mode, `auto`, reads any file on the machine without
+asking, so `"agentMode":""` turns it off: an outside read then has to ask, and with nobody to ask it is refused. That refusal
+ends the run with an empty answer (`/drive-agy`). `"allowNonWorkspaceAccess":false` holds off the same access where the owner's own settings turned it on. Never list folders to deny in their place: another spelling of
+the same path can get past a list. Its web search cannot be denied, so what it says it found on the web is unverified outside text. Proven on a Mac, agy 1.6.1. On Linux it has not been run: an earlier line with fewer refusals was proven there against writes, and every setting added
+since is agy's own, not the system's, so it is used there too, and the reviewer's one line says its reads were not proven on Linux.

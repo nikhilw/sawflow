@@ -152,7 +152,7 @@ tool's own list, never from memory, as that file's *Which model a name means* sa
 means it does not run; the model goes in as exactly
 one argument, and only when it is one token of letters, digits, `.`, `-`, `_`, `:`, `/`, not
 starting with `-`; and the first CLI reader of a session asks the user once before any work leaves
-the harness, naming the repo and what each tool is sent at which gate, and again only for a repo, or a tool at a
+the harness, naming the repo and what each tool is sent at which gate, and for `agy` that its web search cannot be switched off, and again only for a repo, or a tool at a
 gate, it did not name (declined: it does not run this session and is not asked about again).
 
 - **The deep read, once, in the first Round 1.** Reviewers you start run in sequence: the next only after the last one's findings are settled, fixed and through your fix review, and never two on this change at once, whatever their quotas (RL-9). Start it alongside your own Round 1, with

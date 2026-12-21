@@ -53,10 +53,10 @@ What contains it:
   first CLI run of a session asks once, naming the repo and what each tool is sent at which gate,
   because the file may be a teammate's or a cloned repo's. A repo, or a tool at a gate, the question
   did not name is asked about again.
-- **A fixed launch line per tool, proven to refuse writes.** Each line in `review-lenses` was run
+- **A fixed launch line per tool, proven to refuse writes** (`agy`'s current one on a Mac only so far). Each line in `review-lenses` was run
   against a planted write (the tool's edit tool, a shell redirect inside and outside the copy,
   `git log --output=`): `codex` under a read-only permission profile; `claude` with only Read, Grep and Glob, no
-  shell, and no user settings; `agy` under `--sandbox` with `write_file` and every shell command
+  shell, and no user settings; `agy` under `--sandbox` with `write_file`, every shell command, web pages and MCP tools
   denied for the session. `agy`'s plan mode alone, and `claude` with read-only git commands allowed,
   both let a write through, which is why neither is used. `cursor-agent` and `grok` have no line until one is
   proven. A gate never composes a command of its own.
@@ -65,10 +65,14 @@ What contains it:
 - **A copy, and no reading outside it.** The reviewer runs in a snapshot outside the repo with the
   tracked files, their git history, the change and the documents its brief names: no working notes,
   no `.env`. Its launch line refuses reads elsewhere on disk: `codex` by a permission profile,
-  `claude` by its no-prompt mode, `agy` by its file tool. A secret that was ever committed is in the
+  `claude` by its no-prompt mode, `agy` by leaving its `auto` mode, which since 1.5.14 reads the whole disk
+  unasked. On a Mac the `codex` profile also denies the temporary folders, which it otherwise leaves open. A secret that was ever committed is in the
   copy.
 - **No account tools.** `codex` runs without the owner's MCP servers, plugins, account apps or web
-  search, so text planted in a change has nothing to publish with.
+  search, so text planted in a change has nothing to publish with. `agy` has no MCP tools and opens no web page, but
+  its built-in web search cannot be denied: planted text could put words from the copy, a committed secret included, into a query to
+  Google Search, and bring untrusted web text back into the review. Its brief says not to search, which binds the model and
+  is not enforced; the session's one question says it before anything is sent; its findings are verified first-party like any reviewer's.
 - **No links out.** Tracked symlinks become plain text in the snapshot, so the copy commands cannot be
   made to write elsewhere, and a document that is a link to anything but a tracked file of this repo is
   neither copied nor quoted.
