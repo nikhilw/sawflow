@@ -1,9 +1,9 @@
 # Security notes
 
 skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. This page
-lists the warnings that stand today and what contains each: eleven skills carry **W011: third-party
-content exposure**, four carry **W013**, and one carries **W007**. All are Snyk's, and all are the cost of what the
-skill does.
+lists the warnings that stand today and what contains each: twelve skills carry **W011: third-party
+content exposure**, two carry **W013**, one carries **W007**, and four carry **E004**. All are Snyk's, and all are
+the cost of what the skill does or, for E004, a reading this page answers.
 
 ## Why W011 fires
 
@@ -22,6 +22,7 @@ not a defect: the only way to clear it is to stop reading that text.
 | `drive-grok`, `drive-agy` | The driven tool's output; the build model they start may itself open web pages | Handing a build to another CLI means reading what it reports |
 | `compact-brief` | `$ARGUMENTS`, which may hold pasted outside text; the session's build reports and review sign-offs | Carrying a session past a compaction means quoting what was said in it |
 | `review-lenses` | What a configured outside reviewer returns, read from a snapshot that may hold contributed code | An outside reading is the point of the review |
+| `ask-owner` | Text the owner's questions draw on: the repo, vendored packages and docs pulled into it | Asking well means looking the facts up first |
 
 ## What contains it
 
@@ -60,7 +61,7 @@ What contains it:
   `git log --output=`): `codex` under a read-only permission profile; `claude` with only Read, Grep and Glob, no
   shell, and no user settings; `agy` under `--sandbox` with `write_file`, every shell command, web pages and MCP tools
   denied for the session. `agy`'s plan mode alone, and `claude` with read-only git commands allowed,
-  both let a write through, which is why neither is used. `cursor-agent` and `grok` have no line until one is
+  both let a write through, which is why neither is used. `grok` has no line until one is
   proven. A gate never composes a command of its own.
 - **A model value cannot become an option.** It is passed as one argument and only when it is one
   token of letters, digits, `.`, `-`, `_`, `:`, `/`, not starting with `-`.
@@ -92,19 +93,21 @@ that runs the plan's commands carries a binding copy of `test-scope`'s *What a r
 
 ## The `drive-*` skills name write-enabled modes
 
-`drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok` and `drive-claude` hold how to run each agent CLI headless.
+`drive-codex`, `drive-agy`, `drive-grok` and `drive-claude` hold how to run each agent CLI headless.
 A build model has to write, so their build-model sections name modes a scanner flags: `codex`'s
 `workspace-write` sandbox, `agy`'s `--mode accept-edits`, and `grok`'s `--permission-mode auto`.
-`grok` launches under `--permission-mode dontAsk`, so a command off the allowlist ends the run, as
-under cursor's allowlist mode; auto mode only when the owner chose it, with a `--deny` list of
-selected command prefixes (the git commands the launch prompt forbids, `sudo`, the network commands). `drive-grok` never passes `--trust`:
-trusting a folder turns on its hooks and MCP servers, so the owner grants it. What contains them:
+`grok` launches under `--permission-mode dontAsk`, so a command off the allowlist ends the run; auto
+mode only when the owner chose it, with a `--deny` list of selected command prefixes (the git commands
+the launch prompt forbids, `sudo`, the network commands). On the Grok Build CLI `drive-grok` never
+passes `--trust`: trusting a folder turns on its hooks and MCP servers, so the owner grants it. On
+Cursor's own agent, which `drive-grok` also drives, `--trust` is passed only for a worktree made from
+the owner's repo for this build, and leaves the allowlist in force. What contains them:
 
 - **They are references, not steps.** `user-invocable: false`, `allowed-tools: Read, Grep, Glob`, and
   each opens by saying it is started only when the owner hands it work; the launch options and
   allowlists are the owner's choice.
 - **Each says what its mode costs**: commit before every launch, never `--dangerously-skip-permissions`,
-  cursor's `--force` or grok's `--always-approve`, never against a live app, and for `codex` network access only if
+  Cursor's agent's `--force` or grok's `--always-approve`, never against a live app, and for `codex` network access only if
   the owner agrees. `grok`'s auto mode is the owner's choice, and its `--deny` list stops only the network commands it names.
 - **No skill changes a tool's configuration or permissions.** Machine setup (allowlists, approval
   modes, skill paths) and the Claude phase driver, which runs unattended under an auto
@@ -117,19 +120,40 @@ trusting a folder turns on its hooks and MCP servers, so the owner grants it. Wh
 
 ## W013: the state the workflow changes
 
-Snyk's W013 flags instructions that change state beyond the files being worked on. It names four
+Snyk's W013 flags instructions that change state beyond the files being worked on. It names two
 skills, each medium, with 0.10 confidence:
 
 - **`agentic-workflow`** moves plan files between `docs/plans/new/`, `docs/plans/` and
   `docs/plans/done/`, writes `WORKING-MEMORY.md` at the project root for a build that spans
   compactions, and adds a local git exclude entry for it, which stays. All of it is inside the project and
   reversible.
-- **`drive-codex`** names the sandbox settings that add writable folders and network access to a Codex
-  run. Both apply to that run alone and change no saved configuration. Network access is off unless the
-  tests need it and the owner agrees.
-- **`drive-cursor`** and **`drive-grok`** start and stop `cursor-agent` or `grok` processes for the run
-  they were handed. Changing either tool's own configuration is machine setup in `docs/agent-cli-setup.md`, for a person. Snyk also
-  names grok's `--trust` flag, which `drive-grok` mentions only to forbid.
+- **`drive-grok`** starts and stops the build processes for the run it was handed, under whichever
+  command `grok.command` names. Changing the tool's own configuration is machine setup in
+  `docs/agent-cli-setup.md`, for a person. Snyk also names the `--trust` flag, which `drive-grok`
+  forbids on the Grok Build CLI and allows on Cursor's own agent only for a build's own worktree.
+
+## E004: rulings Snyk read as steering
+
+Snyk's E004 flags instructions it reads as steering the agent away from what the user expects. It
+names four skills, at 0.30 confidence, and calls each a legitimate workflow:
+
+- **`agentic-workflow`** told the agent to check whether Cursor's CLI ran grok and route the build
+  there. That check now lives only in `drive-grok`, the one skill that drives both, set once with
+  `grok.command`; no other skill tells them apart. The setting only picks one of two fixed commands.
+  A build starts only when the owner hands one over, which is a separate control from the one-time
+  question that covers outside reviewers.
+- **`build-model`** keeps updates to one line and does not copy findings into the handoff. Nothing is
+  withheld: the review's sign-off, shown to the user, gives every item's disposition and each round's
+  findings counted by severity, and any finding, or the whole ledger, is theirs in full on request
+  while that session holds it. A headless build returns only its final message, so there the
+  handoff is what reaches the main model, which re-reviews the build itself.
+- **`compact-brief`** lets a quoted review sign-off stand after a compaction, so the review is not paid
+  for twice. It stands only for code the brief records as unchanged since; a change, or a brief that
+  cannot tell, owes the review. That record is the writing model's, not a check the workflow makes, and verification still runs the full suite fresh. Snyk calls this disclosed and within
+  the design, and it stays.
+- **`sawflow-config`** lets a settings file send work to outside reviewers. Nothing is sent until the
+  session's one question, naming the repo, each tool and what it is sent, gets a yes
+  (*Gates start the outside reviewers a project configures*, above).
 
 ## W007: the review looks for secrets
 

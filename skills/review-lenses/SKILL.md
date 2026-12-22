@@ -282,7 +282,7 @@ A list for a gate runs when that gate's artifact is ready, in place of the offer
 nothing runs: the main model's review of the handed-off build does.
 
 1. **Who reads, in list order.** Skip an entry whose `tool` is the tool this session runs in
-   (`claude` in Claude Code, `codex` in Codex, `agy` in agy, `cursor-agent` in Cursor, `grok` in Grok): it is the
+   (`claude` in Claude Code, `codex` in Codex, `agy` in agy, `grok` in grok or Cursor): it is the
    same vendor reading its own work. `reviewers.skip_own_tool: false` keeps it, and a session that
    cannot tell which tool it runs in skips nothing. A `subagent` entry is never skipped, and neither
    are `/3p-review`'s deep read and fix check.
@@ -411,7 +411,6 @@ option and its value, and the tool uses its own default.
 | `codex` | `"$(realpath "$(command -v codex)")" exec --ignore-user-config --disable apps --disable plugins -c 'web_search="disabled"' -c 'approval_policy="never"' -c 'default_permissions="review"' -c 'permissions.review.filesystem={":minimal"="read","~/.nvm/versions"="read","~/.codex/packages"="read",<temporary folders>":project_roots"={"."="read"}}' -m <model> -o <answer-file> "$(cat <brief-file>)" < /dev/null > <log-file> 2>&1` | `<answer-file>`; errors and quota in `<log-file>` |
 | `claude` | `claude -p --model <model> --permission-mode dontAsk --setting-sources "" --tools "Read Grep Glob" --output-format json "$(cat <brief-file>)" < /dev/null > <json-file> 2> <log-file>` | `.result` in the JSON; `.is_error`, and `<log-file>` |
 | `agy` (proven on a Mac; on Linux see below) | `agy --model <model> --sandbox --settings '{"agentMode":"","allowNonWorkspaceAccess":false,"permissions":{"deny":["write_file(*)","command(*)","read_url(*)","execute_url(*)","mcp(*)"]}}' --output-format json -p "$(cat <brief-file>)" > <json-file> 2> <log-file>` | `.response` in the JSON, which can be complete even when `.status` says `ERROR`; an empty one is a failed run even when it says `SUCCESS`; `<log-file>` |
-| `cursor-agent` | none: not yet proven | treated as a CLI with no launch line |
 | `grok` | none: not yet proven | treated as a CLI with no launch line |
 | `subagent` | the harness's own subagent tool, on `model`, with none of this conversation | its final message |
 

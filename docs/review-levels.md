@@ -57,8 +57,7 @@ Each agent CLI has a skill, installed with the rest, with its modes as headings:
 - `drive-claude`: the reviewer (deep read and fix check)
 - `drive-agy`: build model and reviewer
 - `drive-codex`: build model and reviewer, on its higher model
-- `drive-grok`: build model, and what goes wrong with any headless build model
-- `drive-cursor`: build model, on a machine where `cursor-agent` is still Cursor's own agent
+- `drive-grok`: build model, on the Grok Build CLI or Cursor's CLI, and what goes wrong with any headless build model
 
 Machine setup for cursor-agent, grok and agy, and the Claude phase driver, are in
 [agent-cli-setup.md](agent-cli-setup.md).

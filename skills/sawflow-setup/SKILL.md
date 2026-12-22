@@ -1,6 +1,6 @@
 ---
 name: sawflow-setup
-description: Set up this project's workflow settings in sawflow.yml - testing methodology (TDD or BDD), output brevity (caveman), how questions are asked (rounds or one at a time), GitHub issues, and the outside reviewers at each gate, including turning them off. Run with no words for a guided setup, with words for one change, or with "show" to see the settings.
+description: Set up this project's workflow settings in sawflow.yml - testing methodology (TDD or BDD), output brevity (caveman), how questions are asked (rounds or one at a time), GitHub issues, the outside reviewers at each gate, including turning them off, and the command that starts grok. Run with no words for a guided setup, with words for one change, or with "show" to see the settings.
 argument-hint: '[nothing for a guided setup | "show" | a change, e.g. "caveman full", "reviewers off", "plan reviewers codex sol then agy"]'
 user-invocable: true
 allowed-tools:
@@ -47,14 +47,17 @@ read, which then run with no question per gate (the first CLI run of a session a
 stops only the outside review at sign-off; `/3p-review`'s own fresh readers follow `deep_read` and
 `fix_check` (a reviewer: runs with no question per review; `false`: never; absent: asked at intake), and stop
 only when outside review is off (`reviewers.enabled: false`). Show `skip_own_tool` too: by default a
-list skips the reviewer of the tool the session runs in. Show every reviewer tool. List `cursor-agent` and `grok` as *no reviewer launch line yet*, not as choices: an entry for either is skipped at every gate, so it would leave that gate with no review. If the owner names one in a change, say so in one line and write it only if they still want it. Mark as *found* the ones installed here, looked up with
+list skips the reviewer of the tool the session runs in. Show every reviewer tool. List `grok` as *no reviewer launch line yet*, not as a choice: an entry for it is skipped at every gate, so it would leave that gate with no review. If the owner names it in a change, say so in one line and write it only if they still want it. Mark as *found* the ones installed here, looked up with
 `command -v codex`, `command -v agy` and `command -v claude` and nothing
 else; a teammate's machine may have the others, so they stay choices. Mark `subagent` by whether this
-harness can start a fresh subagent on a model you name.
+harness can start a fresh subagent on a model you name. Show `grok.command`, the command `/drive-grok`
+starts a grok build with. Its choices are `grok`, `cursor-agent`, or *automatic* (the key left out:
+each machine uses `grok` if it has it, otherwise `cursor-agent`); mark the two commands *found* with
+`command -v grok` and `command -v cursor-agent`.
 
 **Words: one change.** `caveman full`, `use bdd`, `one question at a time`, `use github issues`, `reviewers off`,
 `no plan review`, `plan reviewers codex sol then agy`, `deep read codex sol`,
-`no fix check`, `keep own tool`: change that key only, keep every other
+`no fix check`, `keep own tool`, `grok command cursor-agent`, `grok command automatic`: change that key only, keep every other
 line and comment as it is, and say the change in one line. If the words could mean two settings, ask
 which.
 
@@ -69,6 +72,8 @@ in, naming each. Settings live only in the file; write none to memory.
 
 - **A setting left at its default stays out of the file**, so a later change to the default still
   reaches it. `version: 1` is the exception: it is always written, so a later version can tell the file apart.
+  `grok.command` has no fixed default, only a lookup on each machine, so a command the owner chose is
+  always written; only *automatic* leaves it out, and removes a command written before.
 - **The file opens with a comment** listing every key, its choices and its default, so even a
   near-empty file explains itself:
 
@@ -83,10 +88,11 @@ in, naming each. Settings live only in the file; write none to memory.
   # reviewers.enabled    true | false                default true (false turns every outside review off)
   # reviewers.brainstorm / plan / code: a list of { tool, model }, read in order; [] = none here;
   #   absent = a one-line offer. A list runs with no question per gate; the first CLI run of a session asks once.
-  #   tool: codex | agy | claude | cursor-agent | grok | subagent
+  #   tool: codex | agy | claude | grok | subagent
   # reviewers.skip_own_tool  true | false            default true (a list skips the session's own tool)
   # reviewers.deep_read / fix_check: { tool, model } or false; absent = /3p-review asks at intake
   #   code: [] stops /3p-review's sign-off review only; enabled: false also stops its fresh readers
+  # grok.command         grok | cursor-agent         default: grok if on the PATH, else cursor-agent
   version: 1
   ```
 

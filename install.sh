@@ -33,9 +33,11 @@ RETIRED_SKILLS=(
 #
 # workflow-config: renamed to sawflow-setup; settings moved from agent memory to sawflow.yml.
 # triage: removed.
+# drive-cursor: folded into drive-grok, which picks the command and its flags.
 OWN_RETIRED_SKILLS=(
     workflow-config
     triage
+    drive-cursor
 )
 
 # Every skill directory under skills/, minus anything retired. A retired skill can

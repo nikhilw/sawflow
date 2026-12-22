@@ -51,7 +51,7 @@ globally and define the development lifecycle:
 - `review-lenses` : the perspectives every review looks through, which gate runs which, the outside-review brief, and how configured reviewers run
 - `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, question style, GitHub issues, outside reviewers)
 - `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
-- `drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok`, `drive-claude` : how to run each agent CLI headless, as the build model or a reviewer; loaded when you hand it work
+- `drive-codex`, `drive-agy`, `drive-grok`, `drive-claude` : how to run each agent CLI headless, as the build model or a reviewer; loaded when you hand it work
 
 Startup default: load `agentic-workflow` at startup.
 
@@ -163,7 +163,7 @@ globally and define the development lifecycle:
 - `review-lenses` : the perspectives every review looks through, which gate runs which, the outside-review brief, and how configured reviewers run
 - `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, question style, GitHub issues, outside reviewers)
 - `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
-- `drive-codex`, `drive-agy`, `drive-cursor`, `drive-grok`, `drive-claude` : how to run each agent CLI headless, as the build model or a reviewer; loaded when you hand it work
+- `drive-codex`, `drive-agy`, `drive-grok`, `drive-claude` : how to run each agent CLI headless, as the build model or a reviewer; loaded when you hand it work
 
 Startup default: load `agentic-workflow` at startup.
 

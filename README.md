@@ -154,10 +154,10 @@ What I run day to day. Any capable model works in each seat; these are the ones 
 |---|---|---|---|
 | Brainstorm, plan, review, verify | Opus | Claude Code | (the main session) |
 | Drive each phase of a long build | Sonnet | Claude Code (`claude -p`), started from the main session when you choose | [agent-cli-setup.md](docs/agent-cli-setup.md#a-claude-cli-process-as-the-phase-driver) |
-| Build | Composer | Cursor CLI, or the Grok Build CLI it is moving to | [`drive-cursor`](skills/drive-cursor/SKILL.md) / [`drive-grok`](skills/drive-grok/SKILL.md) |
+| Build | Composer | Grok Build CLI, or Cursor's CLI | [`drive-grok`](skills/drive-grok/SKILL.md) |
 | Outside reviewer | Gemini Flash | Antigravity CLI (agy) | [`drive-agy`](skills/drive-agy/SKILL.md) |
 
-Each agent CLI has a skill, installed with the rest, with its modes as headings: the Codex CLI as
+Each agent tool has a skill, installed with the rest, with its modes as headings: the Codex CLI as
 the build model or a reviewer ([`drive-codex`](skills/drive-codex/SKILL.md)), agy in either seat
 ([`drive-agy`](skills/drive-agy/SKILL.md)), and a separate `claude -p` process as a reviewer
 ([`drive-claude`](skills/drive-claude/SKILL.md)). [Review levels](docs/review-levels.md) maps which model runs which review
@@ -360,7 +360,7 @@ memory store extends it to work that is not phase-shaped.
 take the build lane, which is the point of making the plan a file rather than a conversation.
 Driving the Grok Build CLI headless in the background is written up end to end, including the
 launch prompt, the failure modes and the lines that prevent them, in
-the [`drive-grok`](skills/drive-grok/SKILL.md) skill ([`drive-cursor`](skills/drive-cursor/SKILL.md) where Cursor's own agent remains), and the same for
+the [`drive-grok`](skills/drive-grok/SKILL.md) skill, which also drives Cursor's CLI, and the same for
 Google's Antigravity CLI in [`drive-agy`](skills/drive-agy/SKILL.md) and the Codex CLI in [`drive-codex`](skills/drive-codex/SKILL.md).
 
 **Long-lived subagents for long-running work.** A one-off subagent starts cold every time: it

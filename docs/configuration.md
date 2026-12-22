@@ -45,6 +45,9 @@ reviewers:
     - { tool: codex, model: sol }
   code:
     - { tool: codex, model: sol }
+
+grok:
+  command: grok             # grok | cursor-agent           default: grok if on the PATH, else cursor-agent
 ```
 
 **A bad entry** (a value outside its choices, a misspelt key, a file that does not parse) does not
@@ -133,7 +136,7 @@ who reads, and whether they run on their own.
 
 The gates are `brainstorm` (the decision document), `plan`, and `code` (read at `/3p-review`, once,
 before its sign-off). A reviewer is `{ tool, model }`; `tool` is `codex`, `agy`, `claude`,
-`cursor-agent`, `grok` or `subagent` (a fresh reader in the same harness), and `model` is optional. A short name such as `sol` means
+`grok` or `subagent` (a fresh reader in the same harness), and `model` is optional. A short name such as `sol` means
 the newest model of that name the tool lists, so the file does not go stale; an exact name pins one
 version. Each review's line names the model that ran. Turning
 reviews off keeps the lists in the file, so turning them back on is one change.
@@ -144,9 +147,22 @@ a gate would start a CLI reviewer, it asks once, naming the repo and what each t
 session. A CLI reviewer reads a copy of the repo made outside it, holding the tracked files, the
 change under review and the documents its brief names, and no other untracked or ignored file. It
 runs from a fixed launch line proven to refuse writes and reads outside that copy (`review-lenses`; for `agy`, the reads are proven on a Mac only so far). `agy` can also search the web, which
-cannot be switched off, and the question says so. `cursor-agent` and `grok` have no
-proven line yet, so a list entry for either is skipped with a note. A failed run gets one retry; a quota
+cannot be switched off, and the question says so. `grok` has no
+proven line yet, so a list entry for it is skipped with a note. A failed run gets one retry; a quota
 error moves straight to the next reviewer.
+
+---
+
+## The grok command: `grok.command`
+
+Which command starts a grok build on your team's machines. Cursor's CLI and the Grok Build CLI are
+both driven as grok, by `drive-grok`, which picks each command's flags itself.
+
+| Value | Effect |
+|---|---|
+| absent *(default)* | `grok` when it is on the PATH, otherwise `cursor-agent` |
+| `grok` | The Grok Build CLI |
+| `cursor-agent` | Cursor's CLI, whether it still runs Cursor's own agent or has been switched to grok |
 
 ---
 

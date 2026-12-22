@@ -14,15 +14,17 @@ skills through the prompt; grok reads both from the project, once the folder is 
 
 **Cursor or grok.** Cursor is moving its users to the Grok Build CLI, so a machine may have either.
 `cursor-agent --version` tells you: a date-style version (`2026.12.02-8b70b6c`) is Cursor's own agent
-(*cursor-agent*, below, and `drive-cursor`); `grok ...` means Cursor has switched this machine, and
-`cursor-agent` is now a link to `grok` (*grok*, below, and `drive-grok`). The skills check this
-themselves when you ask for Cursor, and ask you before anything runs on grok.
+(*cursor-agent*, below); `grok ...` means Cursor has switched this machine, and `cursor-agent` is now
+a link to `grok` (*grok*, below). The skills drive both as grok, through `drive-grok`: set the command
+once with `grok.command` in `sawflow.yml` (`docs/configuration.md`), and `drive-grok` picks that
+command's flags from its version.
 
 ## grok
 
 The Grok Build CLI, signed in with the same Cursor account. It reads nothing in
 `$HOME/.cursor/cli-config.json`, so after the switch the allowlist has to be written again, below. `grok inspect`, run in a project, shows what grok loads
-there: the instructions, the skills and every permission rule, with where each came from.
+there: the instructions, the skills and every permission rule, with where each came from. On a
+switched machine with only `cursor-agent`, run each `grok` command in this section as `cursor-agent`.
 
 **Trust each project yourself, once**, by opening `grok` in it and accepting (or `/hooks-trust`).
 Until then grok skips the project's `AGENTS.md`, its skills and its permission rules, and a headless
@@ -30,7 +32,8 @@ run starts anyway without them. Trust also turns on the project's hooks, MCP ser
 rules, which can run commands, so trust only a repo whose `.grok/`, `.claude/` and `.cursor/`
 files, committed or local (such as `.claude/settings.local.json`), you have read. Read them
 directly: before trust, `grok inspect` leaves the project's own sources out of its list. The grant is saved in `$HOME/.grok/trusted_folders.toml`, and a git
-worktree needs its own. `drive-grok` never passes `--trust`; it asks you.
+worktree needs its own. On the Grok Build CLI `drive-grok` never passes `--trust`; it asks you.
+(On Cursor's own agent it passes `--trust` only for a worktree made from your repo for the build.)
 
 **Permissions**, in `$HOME/.grok/config.toml`. `drive-grok` launches with `--permission-mode dontAsk`,
 so a command no rule allows is refused and ends the run, as under cursor's allowlist mode. File edits need a rule too (`Edit(./**)`),
@@ -227,7 +230,7 @@ claude -p --model <model> --output-format json --max-budget-usd <cap> \
 ### Its prompt
 
 - **A reading list, in order:** the project's instructions, the build's state notes and the driver's
-  checklist, the build model's skill (`/drive-cursor`, `/drive-grok`, `/drive-codex` or `/drive-agy`), then the plan
+  checklist, the build model's skill (`/drive-grok`, `/drive-codex` or `/drive-agy`), then the plan
   sections and the phase.
 - **Scope:** exactly which amendments and which phase, and what it must not touch.
 - **How to run things headless:** the build model with the harness's background option rather than
