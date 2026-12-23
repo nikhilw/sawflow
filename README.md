@@ -48,8 +48,8 @@ the agent prove it?"
 
 ### 1. Install graphify (recommended)
 
-Powers codebase search in `/brainstorm` and `/write-plan`. The workflow runs without it —
-both skills fall back to grep after saying so once — but this is where a lot of the quality
+Powers codebase search in `/brainstorm` and `/write-plan`. The workflow runs without it
+(both skills fall back to grep after saying so once), but this is where a lot of the quality
 comes from.
 
 You should follow the setup instructions as per the [graphify repo](https://github.com/Graphify-Labs/graphify), but for a quick reference we are including them here:
@@ -80,7 +80,7 @@ code](skills/knowledge-graph/SKILL.md#counting-in-typed-code) for how each is us
 # Works with Claude Code, Cursor, Gemini CLI, Copilot, and 40+ other agents
 npx skills add nikhilw/sawflow
 
-# superpowers supplies TDD and systematic debugging — strongly recommended
+# superpowers supplies TDD and systematic debugging; strongly recommended
 npx skills add obra/superpowers -s test-driven-development -s systematic-debugging
 ```
 
@@ -101,16 +101,16 @@ workflow exists and can suggest phase transitions itself:
 ALWAYS follow the Structured Agentic Development Workflow. These skills are installed
 globally and define the development lifecycle:
 
-- `agentic-workflow` — orchestrates the full lifecycle; suggests phase transitions automatically
-- `/brainstorm` — explore the problem space before planning (no code, no plans)
+- `agentic-workflow` : orchestrates the full lifecycle; suggests phase transitions automatically
+- `/brainstorm` : explore the problem space before planning (no code, no plans)
 - `/ask-owner` : puts the decisions that are yours to you, in short numbered rounds with recommendations; runs in brainstorm and planning, or any time you ask
 - `/decision-summary` : what has been decided so far, in plain words; ask any time, changes nothing
-- `/write-plan` — write phased plans to `docs/plans/new/` (agent-decoupled)
-- `/build-phase` — execute one plan phase: test-first → implement → scoped tests → self-review
-- `/build-model` — dedicated build-model session: build → 3p-review → handoff-summary → stop
-- `/3p-review` — independent code review; the reviewer owns the code
-- `/handoff-summary` — emit the fixed-format Build Handoff Summary
-- `/verify-completion` — the final gate: fresh suite, requirements tick-off, plan-drift audit
+- `/write-plan` : write phased plans to `docs/plans/new/` (agent-decoupled)
+- `/build-phase` : execute one plan phase: test-first → implement → scoped tests → self-review
+- `/build-model` : dedicated build-model session: build → 3p-review → handoff-summary → stop
+- `/3p-review` : independent code review; the reviewer owns the code
+- `/handoff-summary` : emit the fixed-format Build Handoff Summary
+- `/verify-completion` : the final gate: fresh suite, requirements tick-off, plan-drift audit
 - `/compact-brief` : a one-line compact command and a resume brief to paste after it; suggested at the compact slots, any time
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
@@ -121,8 +121,8 @@ globally and define the development lifecycle:
 Startup default: load `agentic-workflow` at startup.
 ```
 
-A fuller template — standing quality bar, architecture facts, hard rules, and what to keep
-*out* of the file — is in [agent-config.md](docs/agent-config.md).
+A fuller template (standing quality bar, architecture facts, hard rules, and what to keep
+*out* of the file) is in [agent-config.md](docs/agent-config.md).
 
 ---
 
@@ -213,19 +213,19 @@ Law and adds the requirements tick-off and the drift audit.
 
 ## What makes this different
 
-There are other agent-skill libraries — [obra/superpowers](https://github.com/obra/superpowers)
+There are other agent-skill libraries. [obra/superpowers](https://github.com/obra/superpowers)
 is the best known, and this workflow composes with it rather than competing. Eight things set
 this one apart ([side by side with the alternatives](docs/comparison.md)):
 
 **1 · The build model doesn't have to be the planning model.**
 Because the plan is a *file* that resolves every decision, you can plan with Opus and build
-with Sonnet — or hand the plan to Cursor, Gemini Flash, Copilot, or a local model entirely. Frontier reasoning is the scarcest resource in agentic development, and most of
-the tokens a coding agent burns are not reasoning at all — they are reading files, writing
+with Sonnet, or hand the plan to Cursor, Gemini Flash, Copilot, or a local model entirely. Frontier reasoning is the scarcest resource in agentic development, and most of
+the tokens a coding agent burns are not reasoning at all: they are reading files, writing
 boilerplate, and re-running tests. This workflow is built so you stop paying frontier prices
 for typing. → [multi-model.md](docs/multi-model.md)
 
 > *Concretely: plan with Opus, then let the Grok Build CLI build the plan headless in the
-> background. The whole build comes back to your expensive model as a few hundred bytes —
+> background. The whole build comes back to your expensive model as a few hundred bytes:
 > a result line, not a transcript. [Here's the exact
 > recipe.](skills/drive-grok/SKILL.md)*
 
@@ -239,7 +239,7 @@ with a third model doing the typing. → [the phase driver](docs/agent-cli-setup
 sign-off*, loops until **zero findings of any severity** (minors get fixed, not waved), and
 cannot pass without a no-mock test across the real integration seam, or evidenced manual proof where no
 harness exists. Past a volume threshold
-it refuses to fix things itself and emits a **Rework Brief** instead — a reviewer who rewrites
+it refuses to fix things itself and emits a **Rework Brief** instead; a reviewer who rewrites
 half the feature has become its author.
 
 **3 · An enforced lifecycle, not a toolbox.**
@@ -373,6 +373,6 @@ delegating a question and delegating a job.
 
 ## License
 
-MIT. Superpowers skills are vendored under their own MIT license — see
+MIT. Superpowers skills are vendored under their own MIT license; see
 `vendor/superpowers/LICENSE`. `/ask-owner` adapts the approach of `grill-me` and `grilling` from
 [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
