@@ -1,7 +1,7 @@
 ---
 name: sawflow-setup
-description: Set up this project's workflow settings in sawflow.yml - testing methodology (TDD or BDD), output brevity (caveman), how questions are asked (rounds or one at a time), GitHub issues, the outside reviewers at each gate, including turning them off, and the command that starts grok. Run with no words for a guided setup, with words for one change, or with "show" to see the settings.
-argument-hint: '[nothing for a guided setup | "show" | a change, e.g. "caveman full", "reviewers off", "plan reviewers codex sol then agy"]'
+description: Set up this project's workflow settings in sawflow.yml - testing methodology (TDD or BDD), output brevity (caveman), how questions are asked (rounds or one at a time), GitHub issues, the outside reviewers at each gate, including turning them off, and the command that starts grok. Run with no words for a guided setup, with words for one change or a named setup (one model, fresh readers only), or with "show" to see the settings.
+argument-hint: '[nothing for a guided setup | "show" | a change, e.g. "caveman full", "one model", "plan reviewers codex sol then agy"]'
 user-invocable: true
 allowed-tools:
   - Read
@@ -53,13 +53,28 @@ else; a teammate's machine may have the others, so they stay choices. Mark `suba
 harness can start a fresh subagent on a model you name. Show `grok.command`, the command `/drive-grok`
 starts a grok build with. Its choices are `grok`, `cursor-agent`, or *automatic* (the key left out:
 each machine uses `grok` if it has it, otherwise `cursor-agent`); mark the two commands *found* with
-`command -v grok` and `command -v cursor-agent`.
+`command -v grok` and `command -v cursor-agent`. Name, in one line, the two setups below
+(`one model`, `fresh readers only`) as the reviewer choices for a team with one vendor.
 
 **Words: one change.** `caveman full`, `use bdd`, `one question at a time`, `use github issues`, `reviewers off`,
 `no plan review`, `plan reviewers codex sol then agy`, `deep read codex sol`,
 `no fix check`, `keep own tool`, `grok command cursor-agent`, `grok command automatic`: change that key only, keep every other
 line and comment as it is, and say the change in one line. If the words could mean two settings, ask
 which.
+
+**Words naming a setup**, for a team with one model or one vendor. Each sets the reviewers only and
+can be combined with `grok command cursor-agent` for a Cursor build model:
+
+- `one model`: the same as `reviewers off` (`reviewers.enabled: false`). No reader at any gate, and
+  `/3p-review` runs no fresh readers.
+- `fresh readers only`: no outside review at any gate, and `/3p-review`'s deep read and fix check run
+  as subagents in this harness, with no other vendor. Writes `brainstorm: []`, `plan: []`, `code: []`,
+  `deep_read: { tool: subagent }` and `fix_check: { tool: subagent }`, and removes
+  `enabled: false` if the file has it. A gate list, `deep_read` or `fix_check` already in the file is
+  named in the same message, and replaced only if the user says so. Show the lines that changed,
+  and say in one line that each reader runs on
+  the harness's default model, that `deep read subagent sonnet` names one, and, if this harness cannot
+  start a fresh subagent, that neither reader will run here.
 
 **`show`:** every setting, its value, and whether it came from the file or is the default. Change
 nothing.

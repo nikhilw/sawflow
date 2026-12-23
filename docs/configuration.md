@@ -15,6 +15,8 @@ Set it up with `/sawflow-setup`:
 /sawflow-setup use github issues
 /sawflow-setup plan reviewers codex sol then agy
 /sawflow-setup reviewers off
+/sawflow-setup one model           the same as reviewers off; see "One model, or two" below
+/sawflow-setup fresh readers only
 ```
 
 You can also edit the file by hand. A file with everything set looks like this:
@@ -49,6 +51,10 @@ reviewers:
 grok:
   command: grok             # grok | cursor-agent           default: grok if on the PATH, else cursor-agent
 ```
+
+None of it is needed: with no file at all, each gate offers an outside review in one line and
+nothing runs unless you say yes. To run with one model, or one vendor, see
+[One model, or two](#one-model-or-two).
 
 **A bad entry** (a value outside its choices, a misspelt key, a file that does not parse) does not
 stop anything: each skill that reads the file says in one line which entry is bad and uses that
@@ -150,6 +156,50 @@ runs from a fixed launch line proven to refuse writes and reads outside that cop
 cannot be switched off, and the question says so. `grok` has no
 proven line yet, so a list entry for it is skipped with a note. A failed run gets one retry; a quota
 error moves straight to the next reviewer.
+
+### One model, or two
+
+Outside review is optional at every gate. With it off, nothing waits on a reader: the model that
+planned reviews its own build with `/3p-review`, loops until clean, and `/verify-completion` still
+runs in full. What you give up is a reader with no stake in the reasoning.
+
+**One model, no outside readers** (`/sawflow-setup one model`). The same model plans, builds, reviews
+and verifies:
+
+```yaml
+version: 1
+reviewers:
+  enabled: false
+```
+
+**One vendor, with fresh readers** (`/sawflow-setup fresh readers only`). No other vendor sees the
+work, but `/3p-review` starts two subagents in your own harness, with none of the conversation: a
+deep read of the change, and a check of each round's fixes. They cost tokens on your own account.
+The shortcut writes both readers with no `model`, so each runs on your harness's default; naming a
+smaller model for the fix check keeps the cost down (`/sawflow-setup fix check subagent haiku`):
+
+```yaml
+version: 1
+reviewers:
+  brainstorm: []
+  plan: []
+  code: []
+  deep_read: { tool: subagent, model: sonnet }
+  fix_check: { tool: subagent, model: haiku }
+```
+
+**Two models: Claude plans, Cursor builds.** Add the build command to either file above. Claude
+writes the plan and hands it to Cursor's CLI through `drive-grok`. Cursor runs `/build-model` (the
+build, its own `/3p-review`, the handoff summary) and stops; Claude then reviews the handoff with
+`/3p-review` and runs `/verify-completion`. No outside reader runs inside the Cursor session.
+
+```yaml
+grok:
+  command: cursor-agent   # can be left out where grok is not installed
+```
+
+Cursor reads the skills installed for Claude Code ([installation](installation.md)), and its CLI
+setup is in [agent-cli-setup](agent-cli-setup.md#cursor-agent).
 
 ---
 

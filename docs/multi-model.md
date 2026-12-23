@@ -12,7 +12,7 @@ on checking the work against it, and cheaper models do the typing in between.
 ## The problem it solves
 
 Frontier-model reasoning is the scarcest resource in agentic development. It is the most
-expensive per token, the first thing you run out of under a usage limit, and — awkwardly —
+expensive per token, the first thing you run out of under a usage limit, and, awkwardly,
 it is *also* the thing that makes the difference between a good architecture and a mess.
 
 Meanwhile, most of the tokens a coding agent burns are not reasoning at all. They are
@@ -31,10 +31,11 @@ Three roles. Two of them are mandatory; they are allowed to be the same model.
 |---|---|---|---|
 | **Planning model** | `/brainstorm`, `/write-plan`: explores the problem, challenges the design, resolves every decision, writes the plan file | Deep reasoning, long context, architectural judgment | Your best available model: Opus, or whatever you reserve for hard thinking |
 | **Build model** | `/build-model` → `/build-phase` per phase → `/3p-review` → `/handoff-summary` | Accurate code generation, tool use, patience | **Sonnet is the default choice**: it executes a well-specified plan without needing to design. Also: Cursor, Copilot, Gemini Flash, or a local model |
-| **Review model** *(optional)* | `/3p-review` on the returning change set, then `/verify-completion` | Fresh eyes, no authorship bias | Usually the planning model. Occasionally a *third*, deliberately different model — a reviewer that shares no blind spots with either author |
+| **Review model** *(optional)* | `/3p-review` on the returning change set, then `/verify-completion` | Fresh eyes, no authorship bias | Usually the planning model. Occasionally a *third*, deliberately different model, a reviewer that shares no blind spots with either author |
 
 By default the planning model also reviews and verifies. Splitting the reviewer out is an
-upgrade, not a requirement.
+upgrade, not a requirement. The settings for one model, or Claude planning with Cursor building,
+are in [configuration](configuration.md#one-model-or-two).
 
 ### Picking a tier
 
@@ -44,7 +45,7 @@ the less judgment the build model needs, and the further down the tiers you can 
 - **Opus: planning.** Buy its reasoning once, for the work that decides the architecture.
   Using it to type out a plan it already wrote is the waste this whole split exists to stop.
 - **Sonnet: building.** The default build model. A `/write-plan` output that names exact
-  files, signatures, and test commands leaves execution, not design — which is what this tier
+  files, signatures, and test commands leaves execution, not design, which is what this tier
   is good at. It also has the judgment to run the plan review at the top of `/build-phase`
   and to halt on a defect rather than building around it.
 - **Haiku: mechanical work.** Genuinely viable as a build model when the plan is
@@ -52,8 +53,8 @@ the less judgment the build model needs, and the further down the tiers you can 
   which is the fence working rather than a failure. Its more reliable home is subagent work,
   below.
 
-Two things to watch as you go down-tier. The build model still owns a real quality gate — it
-runs `/3p-review` on its own work before handing off — so a tier that cannot hold that bar
+Two things to watch as you go down-tier. The build model still owns a real quality gate: it
+runs `/3p-review` on its own work before handing off. So a tier that cannot hold that bar
 costs you the rework it was supposed to save. And halts go up as the model's tolerance for
 ambiguity goes down: on a thin plan, a cheaper model is not cheaper, it just fails earlier and
 more honestly. Fix the plan, not the tier.
@@ -75,11 +76,11 @@ it, what its prompt holds and what to expect are in [agent-cli-setup.md](agent-c
 ### Subagents follow the same logic
 
 Inside a single session, `/brainstorm` and `/write-plan` may delegate exploration to
-subagents, and the same cost argument applies one level down. Mechanical breadth work — grep,
-enumerate call sites, list what exists, summarize a module — is clerical, and a subagent that
+subagents, and the same cost argument applies one level down. Mechanical breadth work (grep,
+enumerate call sites, list what exists, summarize a module) is clerical, and a subagent that
 inherits its parent's model by default charges planning-model rates for it. Pin the cheapest
 tier that can do the job (Haiku-class for clerical sweeps), and brief it to return findings
-rather than raw file contents — the saving is that you read a short report instead of forty
+rather than raw file contents. The saving is that you read a short report instead of forty
 files, so a subagent that dumps everything back into your context has cost you money instead
 of saving it.
 
@@ -90,14 +91,14 @@ stay with the model you are paying for judgment.
 flowchart LR
     Start([Task]) --> P
 
-    subgraph P ["1 · Planning model — frontier, high reasoning"]
+    subgraph P ["1 · Planning model: frontier, high reasoning"]
         direction TB
         P1["/brainstorm<br/>explore · challenge · decide"] --> P2["/write-plan<br/>resolve every decision"]
     end
 
     P -->|"plan file<br/>the forward contract"| B
 
-    subgraph B ["2 · Build model — cheap and fast, or another tool"]
+    subgraph B ["2 · Build model: cheap and fast, or another tool"]
         direction TB
         B1["/build-model"] --> B2["/build-phase × N<br/>TDD · test · self-review"]
         B2 --> B3["/3p-review<br/>loop until clean"]
@@ -119,14 +120,14 @@ flowchart LR
 Nothing is passed between the models except two documents. Neither model ever needs the
 other's conversation history.
 
-**Forward contract — the plan file (`docs/plans/<feature>.md`).** `/write-plan` is written
+**Forward contract: the plan file (`docs/plans/<feature>.md`).** `/write-plan` is written
 to be paranoid about this: exact file paths, exact function signatures, exact test commands
 with expected output, named seam tests for every value path, an explicit failure-mode and
 interaction analysis, and a hard rule against writing "choose an appropriate X". Anything
 left ambiguous is a decision the build model will make silently, at the worst possible
 moment. The plan is where the expensive model's foresight gets *stored*.
 
-**Return contract — the Build Handoff Summary.** `/handoff-summary` emits a fixed-format
+**Return contract: the Build Handoff Summary.** `/handoff-summary` emits a fixed-format
 record of the plan revision built against, whether the build's own `/3p-review` passed, every halt and how it was resolved, every deviation
 from the plan, the verification runs with their rungs and the mutation checks witnessed, the
 criteria left unproven, and every open
@@ -151,7 +152,7 @@ The honest accounting:
   thorough, and thoroughness is tokens. A plan detailed enough to hand to a small model
   costs more than a plan you keep in your head.
 - **Building gets much cheaper.** The bulk-token phase moves off the frontier model
-  entirely — and it is the phase with the most tokens in it by a wide margin.
+  entirely, and it is the phase with the most tokens in it by a wide margin.
 - **Rework nearly disappears.** The expensive failure was never the token spend; it was
   discovering in phase 4 that the data model was wrong.
 
@@ -167,12 +168,12 @@ implementation velocity stop being the same number.
    yourself. On approval, `mv docs/plans/new/<feature>.md docs/plans/`.
 2. **Hand off.** Open a session in the build tool/model. Point it at the plan and start with
    `/build-model docs/plans/<feature>.md`. It runs every phase, reviews, emits the handoff
-   summary, and **stops** — it does not verify.
+   summary, and **stops**. It does not verify.
 3. **Return.** Back in the planning model, paste the handoff summary. It runs `/3p-review`
    with the summary as argument, loops until clean, then
    `/verify-completion`, then archives the plan to `docs/plans/done/`.
 
-The build model needs the workflow skills installed in *its* environment too — every skill
+The build model needs the workflow skills installed in *its* environment too. Every skill
 here is a plain `SKILL.md`, which Claude Code, Cursor, Gemini CLI, and Copilot all read.
 
 > **A worked example:** [The `drive-grok`
@@ -187,18 +188,18 @@ here is a plain `SKILL.md`, which Claude Code, Cursor, Gemini CLI, and Copilot a
 
 The build model is fenced in: it builds what the plan names and halts rather than inventing a
 way around a gap. That fence converts every gap in the plan into a halt, so budget for a
-relaunch or two — and read a halt as a defect in *your plan*, not as the build model
+relaunch or two, and read a halt as a defect in *your plan*, not as the build model
 underperforming. A halt with an accurate diagnosis and no workaround is the fence working, at
 the cheapest possible moment. The failure you are buying protection from is the opposite: a
 model that hits the gap, routes around it inside the files the plan *did* name, and hands back
 something that passes every gate while doing the wrong thing.
 
-Most of those halts are front-loaded, because `/build-phase` opens with a **plan review** —
+Most of those halts are front-loaded, because `/build-phase` opens with a **plan review**,
 the mirror image of `/3p-review`. The build model did not write the plan, so it reads it with
 exactly the independence that makes the code review worth running, at a fraction of the cost:
 one document, before any code exists. It checks that the plan matches the codebase and that it
 is buildable as written, then surfaces defects and halts. It does not redesign or
-re-brainstorm — that would burn the cost advantage this session exists for.
+re-brainstorm; that would burn the cost advantage this session exists for.
 
 It cannot catch how a third-party library behaves at runtime, which is what the plan's gate
 phase is for.
@@ -218,14 +219,14 @@ drift audit at the end has nothing to compare against.
 
 `/3p-review` has a volume threshold. Past roughly eight findings, findings spread across
 most phases, a repeated systemic defect, or a missing/unwired phase, it does **not** fix
-things in place — it emits a **Rework Brief** for the build model instead. A reviewer who
+things in place; it emits a **Rework Brief** for the build model instead. A reviewer who
 rewrites half the feature has become its author and can no longer review it.
 
 ### Guardrails when models change hands
 
 - **Read the diff you did not write.** When a plan or an implementation comes back revised
   by another model, read every change before building, reviewing, or verifying against it. A
-  revision that *removes* a constraint is the dangerous one — nothing downstream notices its
+  revision that *removes* a constraint is the dangerous one: nothing downstream notices its
   absence.
 - **An external review is evidence, not a verdict.** Verify another model's claims
   first-party before acting on them. Multi-model workflows fail most often by laundering
@@ -249,4 +250,4 @@ rewrites half the feature has become its author and can no longer review it.
   ([configuration](configuration.md#outside-reviewers-reviewers)).
 - **Never put a secret in the plan.** The plan file is committed and read by every
   downstream model and tool. `/write-plan` requires credentials to appear as
-  `<from env: API_KEY>` — a named source, never a value.
+  `<from env: API_KEY>`, a named source, never a value.

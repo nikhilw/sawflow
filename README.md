@@ -316,14 +316,14 @@ situation, what the user does, what they see and what happens.
 flowchart LR
     Start([Task]) --> P
 
-    subgraph P ["1 · Planning model — frontier, high reasoning"]
+    subgraph P ["1 · Planning model: frontier, high reasoning"]
         direction TB
         P1["/brainstorm<br/>explore · challenge · decide"] --> P2["/write-plan<br/>resolve every decision"]
     end
 
     P -->|"plan file<br/>the forward contract"| B
 
-    subgraph B ["2 · Build model — cheap and fast, or another tool"]
+    subgraph B ["2 · Build model: cheap and fast, or another tool"]
         direction TB
         B1["/build-model"] --> B2["/build-phase × N<br/>TDD · test · self-review"]
         B2 --> B3["/3p-review<br/>loop until clean"]
