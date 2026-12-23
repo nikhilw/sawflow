@@ -19,7 +19,7 @@ flowchart TD
         B1["Refresh graphify index once, if installed,<br/>then explore the problem space"] --> B1a["existing-mechanisms<br/>all 8 questions answered"]
         B1a --> BQ["/ask-owner<br/>your decisions, in rounds,<br/>only if there is something to ask"]
         BQ --> B2["Propose approaches<br/>minimal ↔ structural<br/>+ E: ideal, then adjusted<br/>each through the review lenses"]
-        B2 --> B2a["Scenario table<br/>if a rule moves or users see a change"]
+        B2 --> B2a["Scenario table<br/>what changes and what does not,<br/>for every change"]
         B2a --> B3["Challenge the obvious solution"]
         B3 --> B4{"Human satisfied?"}
         B4 -- "refine / pivot" --> B1
@@ -188,9 +188,14 @@ The skill will:
 - Decide the exact behaviour in a **scenario table**. When an approach changes a rule (a trigger, a
   filter, a default, a threshold): every case from the state the rule reads, today's outcome beside
   each approach's, and every differing row labelled as the fix or as collateral. When the change adds
-  a capability: each situation, what the user does, what they see and what happens. Those rows become
-  the plan's test cases. A change that moves no rule and shows users nothing says so in one line and
-  skips the table
+  a capability: each situation, what the user does, what they see and what happens. A change meant to
+  change nothing gets one too, every row the same as today, so what stays the same is decided as
+  well. Every change has the table, event model on or off. Those rows become the plan's test cases
+- With `event_model.enabled` on, draw the recommended change as an **event model** beside the
+  recommendation: a Mermaid diagram with each new, changed and removed element marked, then a table
+  of those elements, for any change to what the system records, shows or automates. Each
+  scenario-table row names its slice, the plan gives every changed element a phase and a test, and
+  verify checks each one shipped
 - Look at every approach through the **review lenses** (`review-lenses`): impact, removal, logic,
   behaviour, business sense, proof and coherence, one question at a time. They matter most here,
   where a lens can still eliminate an approach instead of patching a plan. **Behaviour** writes down
@@ -210,7 +215,7 @@ The skill will:
 library or approach it missed — say so and pivot. That is the phase working. The AI has to look too:
 each approach says what it would hand-build and which library could do that job instead.
 
-**Decision documents.** When a direction is chosen, `/brainstorm` offers to save
+**Decision documents.** When a direction is chosen, `/brainstorm` saves, by default,
 `docs/discussions/YYYY-MM-DD-<topic>.md` — the mechanism ledger, what was considered, what won,
 what was rejected, what would reverse the decision, and what the user will see. Invaluable when someone asks "why did we do
 it this way?" six months later, and load-bearing well before that: it is the **baseline** the drift

@@ -91,6 +91,7 @@ into your agent's skills directory.
 | `test-scope` | this project | Shared reference: how wide each test run must be, what a run may execute, and when a recorded run can be cited. Not invoked directly |
 | `existing-mechanisms` | this project | Shared reference: the eight questions about what the codebase already does, and the self-duplication inventory that catches a change duplicating its own code. Not invoked directly |
 | `review-lenses` | this project | Shared reference: the review perspectives, which gate runs each, the outside-review brief, and how configured reviewers run. Not invoked directly |
+| `event-model` | this project | Shared reference: how a change is drawn as an event model at brainstorm when `event_model.enabled` is on, and the delta the plan and verify check. Not invoked directly |
 | `knowledge-graph` | this project | Shared reference: how to query a graphify index and what an answer is worth; loaded only when graphify is installed |
 | `sawflow-config` | this project | Shared reference: how every skill reads `sawflow.yml`, its keys and defaults, and what to do about a bad entry. Not invoked directly |
 | `drive-codex`, `drive-agy`, `drive-grok`, `drive-claude` | this project | Shared references: how to run each agent CLI headless, one skill per tool with its modes (build model, reviewer) as headings; `drive-grok` drives both the Grok Build CLI and Cursor's CLI. Machine setup is in `docs/agent-cli-setup.md`. Loaded when you hand work to that CLI; not invoked directly |

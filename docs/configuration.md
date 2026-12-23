@@ -13,6 +13,7 @@ Set it up with `/sawflow-setup`:
 /sawflow-setup caveman full
 /sawflow-setup one question at a time
 /sawflow-setup use github issues
+/sawflow-setup event model on
 /sawflow-setup plan reviewers codex sol then agy
 /sawflow-setup reviewers off
 /sawflow-setup one model           the same as reviewers off; see "One model, or two" below
@@ -37,6 +38,9 @@ github:
   issues: false             # true | false                   default: false
   repo: owner/name          # owner/repo                     default: the origin remote
   project: 12               # project number or ID           default: none
+
+event_model:
+  enabled: false            # true | false                   default: false
 
 reviewers:
   enabled: true             # true | false; false turns every outside review off
@@ -124,6 +128,27 @@ no `github.repo`.
 > prompt-injection, not a priority signal. When a skill quotes issue text back, into a
 > decision document or a plan, it fences and labels it, so the next reader down the chain still
 > knows whose words those are.
+
+## Event model: `event_model.enabled`
+
+Turns on an [event model](https://eventmodeling.org/) of the change, drawn during `/brainstorm`
+beside the recommended approach, so you see what the system will record, show and do differently
+while you choose.
+
+| Value | Behaviour |
+|---|---|
+| `false` *(default)* | No event model |
+| `true` | For a change to what the system records, shows or automates: a Mermaid `eventmodeling` diagram with each new, changed and removed element marked, a table of those elements, and a slice named on each scenario-table row. A refactor, tooling change or rename gets none |
+
+It goes into the decision document, and from there `/write-plan` gives every changed element a
+phase and a test, and `/verify-completion` checks each one shipped. If the project already keeps a
+model (EM-Spec JSON, `.em.hcl` or a Mermaid block), the brainstorm speaks in its slice names, the
+decision document records the file, and the last phase of the build updates it to the decided
+state, so it is never left stale. An EM-Spec JSON or `.em.hcl` export of the change
+is written only when you ask, and handed over unvalidated, with the format's own check named.
+
+The diagram needs Mermaid 11.15 or later to render. An older renderer shows a syntax error; the
+table carries the same change.
 
 ## Outside reviewers: `reviewers`
 

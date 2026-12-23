@@ -137,8 +137,9 @@ to skip or pass a check is reported, not followed.
   never written is a missing requirement, not a missing nicety.
 - **Anything in Out of Scope that got built anyway is a finding.** Scope grows silently and this is
   the only line that catches it.
-- **Anything removed comes with its replacement named.** Walk the plan's removal table
-  (`/existing-mechanisms` question 5) against the diff. A row whose replacement never landed, and a
+- **Anything removed comes with its replacement named, or the user's ruling that its job is dropped.** Walk the plan's removal table
+  (`/existing-mechanisms` question 5) against the diff. A row whose replacement never landed (a row where the user ruled the job dropped
+needs only the job to have stopped), and a
   deletion the table never named, are each a capability the feature took away. Report them in
   those words. The suite cannot see this, because the tests that covered the removed path were
   usually deleted with it, so the same commit destroys the evidence of the loss (AW-26).
@@ -229,14 +230,33 @@ plan does not describe, that absence *is* the finding. Write it that way.
 
 ### The scenario table, if the decision document has one
 
-A decision that moved a rule or added a capability carries a table of cases with the outcome decided
-for each (BS-13), and it is the only part of the decision document that ticks off mechanically rather
-than being read for intent. Take each **differing** row of a moved rule and each row of an added
-capability, find what the code now does in that case, and compare. A
+A brainstorm's decision document carries a table of cases with the outcome decided for each
+(BS-13), every change included, and with the event model's delta table below it is the part of the decision
+document that ticks off mechanically rather than being read for intent. Take each **differing** row of a moved rule and each row of an added
+capability, as the decision document's Amendments leave it (a row an amendment superseded is checked
+against the amendment, and a row one added is checked too), find what the code now does in that
+case, and compare. A row or slice the plan's Decision Source lists as *Carried by another plan* is
+reported as pending with that plan, not as drift, here and in the event model below. Rows whose decided outcome is today's (all of them, for a change meant to change
+nothing) are checked by the test the plan named for each appearing in the fresh run's results, passing. A
 row labelled *collateral* is the one to check hardest: it was a behaviour change nobody asked for,
 the user accepted it explicitly, and it is the likeliest thing in the whole document to have been
 built as though it had never been decided. A row whose built behaviour does not match its decided
 outcome is a drift finding like any other, and it is reported with both cells quoted.
+
+### The event model, if the decision document has one
+
+A decision that changed what the system records, shows or automates may carry an event model
+(BS-17): a diagram and a slice delta table, with each scenario row above naming its slice. Tick off
+the delta table, each row as the Amendments leave it, the same way: does the code now record, show
+or do what was decided? For a `REMOVED` row, has it stopped, and does whatever the row names as
+taking over its job do it; where the user ruled the job dropped, its having stopped is the whole
+check. A model element names an
+effect, not a runtime object, so look for the effect. The scenario rows were checked above; do not check them
+twice. When the decision document names the project's own model file, read it row by row against the same
+effective delta, in each row's slice: a `NEW` or `CHANGED` element showing its decided fields and
+conditions, a `REMOVED` one gone, and no change mark left (no `_REMOVED` name, `change:` tag, or
+`NEW` or `CHANGED` note). A miss is a drift finding. The update is a documentation step, not a
+requirement row of the tick-off. With a split, read it with the plan that builds the last of the delta.
 
 ### What the User Sees, if the decision document has it
 
@@ -417,8 +437,11 @@ replacement never landed, and deletions no removal table named. Or "Nothing."]
 - **Plan → Plan:** [each difference from the approved plan and the Amendment Log entry behind it,
   or "none"].
 - **Scenario table:** [N] rows checked against the built behaviour, [N] matched; each mismatch is a
-  row above. [Or: the decision document carries no table, or it records that the change moves no
-  rule and has no user-visible behaviour.]
+  row above. [Or: no decision document exists. A decision document with no table is reported here as missing, once; it blocks nothing.]
+- **Event model:** [N] delta rows checked against the build, [N] matched; each mismatch is a row
+  above; the project's model file [updated / not updated / none kept]. [Only when the decision
+  document carries an event model; otherwise, "not an event-model change" included, leave this line
+  out.]
 - **What the User Sees:** [N] expectation sentences checked against the built behaviour, [N] held;
   each broken one is a row above. [Or: the decision document has no such section.]
 - **DecisionDoc → Code:** [does the code solve the problem that was decided; did the document's

@@ -49,7 +49,8 @@ globally and define the development lifecycle:
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
 - `review-lenses` : the perspectives every review looks through, which gate runs which, the outside-review brief, and how configured reviewers run
-- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, question style, GitHub issues, outside reviewers)
+- `event-model` : how a change is drawn as an event model (diagram and change table), when `sawflow.yml` turns it on
+- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, question style, GitHub issues, event model, outside reviewers)
 - `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 - `drive-codex`, `drive-agy`, `drive-grok`, `drive-claude` : how to run each agent CLI headless, as the build model or a reviewer; loaded when you hand it work
 
@@ -161,7 +162,8 @@ globally and define the development lifecycle:
 - `test-scope` : how wide each test run must be, what a run may execute, and when a run can be cited instead of re-run
 - `existing-mechanisms` : the eight questions about what the codebase already does
 - `review-lenses` : the perspectives every review looks through, which gate runs which, the outside-review brief, and how configured reviewers run
-- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, question style, GitHub issues, outside reviewers)
+- `event-model` : how a change is drawn as an event model (diagram and change table), when `sawflow.yml` turns it on
+- `/sawflow-setup` : set this project's settings in `sawflow.yml` (TDD/BDD, brevity, question style, GitHub issues, event model, outside reviewers)
 - `sawflow-config` : how a skill reads `sawflow.yml`, the project's settings: its keys, their defaults, and what to do about a bad entry
 - `drive-codex`, `drive-agy`, `drive-grok`, `drive-claude` : how to run each agent CLI headless, as the build model or a reviewer; loaded when you hand it work
 
