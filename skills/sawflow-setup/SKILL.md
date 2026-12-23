@@ -1,7 +1,7 @@
 ---
 name: sawflow-setup
-description: Set up this project's workflow settings in sawflow.yml - testing methodology (TDD or BDD), output brevity (caveman), how questions are asked (rounds or one at a time), GitHub issues, the outside reviewers at each gate, including turning them off, and the command that starts grok. Run with no words for a guided setup, with words for one change, or with "show" to see the settings.
-argument-hint: '[nothing for a guided setup | "show" | a change, e.g. "caveman full", "reviewers off", "plan reviewers codex sol then agy"]'
+description: Set up this project's workflow settings in sawflow.yml - testing methodology (TDD or BDD), output brevity (caveman), how questions are asked (rounds or one at a time), GitHub issues, event-model diagrams at brainstorm, the outside reviewers at each gate, including turning them off, and the command that starts grok. Run with no words for a guided setup, with words for one change, or with "show" to see the settings.
+argument-hint: '[nothing for a guided setup | "show" | a change, e.g. "caveman full", "event model on", "reviewers off", "plan reviewers codex sol then agy"]'
 user-invocable: true
 allowed-tools:
   - Read
@@ -53,9 +53,11 @@ else; a teammate's machine may have the others, so they stay choices. Mark `suba
 harness can start a fresh subagent on a model you name. Show `grok.command`, the command `/drive-grok`
 starts a grok build with. Its choices are `grok`, `cursor-agent`, or *automatic* (the key left out:
 each machine uses `grok` if it has it, otherwise `cursor-agent`); mark the two commands *found* with
-`command -v grok` and `command -v cursor-agent`.
+`command -v grok` and `command -v cursor-agent`. Show `event_model.enabled` with what it does: on, a
+brainstorm draws the recommended change as an event model when it alters what the system records,
+shows or automates.
 
-**Words: one change.** `caveman full`, `use bdd`, `one question at a time`, `use github issues`, `reviewers off`,
+**Words: one change.** `caveman full`, `use bdd`, `one question at a time`, `use github issues`, `event model on`, `event model off`, `reviewers off`,
 `no plan review`, `plan reviewers codex sol then agy`, `deep read codex sol`,
 `no fix check`, `keep own tool`, `grok command cursor-agent`, `grok command automatic`: change that key only, keep every other
 line and comment as it is, and say the change in one line. If the words could mean two settings, ask
@@ -85,6 +87,7 @@ in, naming each. Settings live only in the file; write none to memory.
   # github.issues        true | false                default false
   # github.repo          owner/name                  default: the origin remote
   # github.project       project number or ID        default: none
+# event_model.enabled  true | false                default false (true: brainstorm draws the change as an event model)
   # reviewers.enabled    true | false                default true (false turns every outside review off)
   # reviewers.brainstorm / plan / code: a list of { tool, model }, read in order; [] = none here;
   #   absent = a one-line offer. A list runs with no question per gate; the first CLI run of a session asks once.
@@ -108,6 +111,12 @@ in, naming each. Settings live only in the file; write none to memory.
 server, instead of the local `features.md` and `bugs.md`. The repository comes from the `origin`
 remote unless `github.repo` names another; `github.project` names a GitHub Project (V2) board to add
 cards to.
+
+## Event model
+
+`event_model.enabled: true` makes `/brainstorm` draw the recommended change as an event model, a
+Mermaid diagram and a table of what is new, changed or removed, when the change alters what the system
+records, shows or automates (`/event-model`). A refactor still gets none. Off, nothing is drawn.
 
 ## Question style
 

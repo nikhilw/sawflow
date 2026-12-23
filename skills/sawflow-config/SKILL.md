@@ -43,6 +43,7 @@ skill that reads a setting names its key and default in one line and points here
 | `reviewers.skip_own_tool` | `true`, `false` | `true` | `brainstorm`, `write-plan`, `3p-review` |
 | `reviewers.deep_read` | a reviewer, or `false` | absent: `/3p-review` asks at intake | `3p-review` |
 | `reviewers.fix_check` | a reviewer, or `false` | absent: `/3p-review` asks at intake | `3p-review` |
+| `event_model.enabled` | `true`, `false` | `false` | `brainstorm` |
 | `grok.command` | `grok`, `cursor-agent` | `grok` when it is on the PATH, otherwise `cursor-agent` | `drive-grok` |
 
 ```yaml
@@ -55,6 +56,8 @@ questions:
   style: rounds
 github:
   issues: true
+event_model:
+  enabled: true
 reviewers:
   enabled: true
   brainstorm:
