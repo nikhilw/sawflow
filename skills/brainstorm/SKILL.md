@@ -444,7 +444,7 @@ Run this audit against your own recommendation before you write anything down. I
 
 - **Last, the coherence lens over the whole document** (`/review-lenses`; RL-1, on its own). The document was written in pieces and the audit above edited it again. Read it top to bottom once: does the Decision agree with the Consequences, the scenario table, the event model and What the User Sees; does the diagram show what the delta table says, row for row; is anything left whose reason a later revision removed; is each thing called by one name?
 
-If the audit changes your mind, say so out loud and revise the recommendation. A reversal here is the process working, not a mistake to hide. **Do not write the decision document until everything above the second sweep passes, and do not transition to `/write-plan` until the second sweep and the coherence lens, which need the written document, have passed too** — the plan inherits every unexamined assumption in the decision, and the build inherits them from the plan.
+If the audit changes your mind, say so out loud and revise the recommendation. A reversal here is the process working, not a mistake to hide. **Do not write the decision document until everything above the second sweep passes, and do not transition to `/write-plan` until the second sweep and the coherence lens, which need the written document (or, where the user asked for no files, the decision as written in chat), have passed too**, because the plan inherits every unexamined assumption in the decision, and the build inherits them from the plan.
 
 ## After the Audit — Save the Decision Document
 
@@ -577,7 +577,9 @@ Once the decision document is saved, **`sawflow.yml` decides its outside review*
 3. **Design the fixes as one set**, each the simplest change that removes its cause (RL-11), checked against the others. An RL-7 or RL-11 ask goes to the owner and is answered before its fix.
 4. **Edit the document.**
 5. **Review the fixes through the lenses, one at a time, in order** (RL-1): impact (the trace over what changed), removal, logic, behaviour, business sense, proof, the second sweep, then coherence. Each starts from what the fixes changed and records its line; none is skipped, and a lens with little to check says what it checked. That is a round, and rounds go on until RL-6 ends that review, counting rounds and kinds from the reviewer's findings; each reviewer is an outside round for RL-6, whoever reads. A check of a few cases is not this step, and is not recorded as a fix review.
-6. **Only then** does the next reviewer read. After the last one, write any export the user asked for (§6), and then `/write-plan` may start.
+6. **Only then** does the next reviewer read.
+
+Once the outside review is over, or none runs, write any export the user asked for (§6). Then `/write-plan` may start.
 
 When the human picks a direction, suggest transitioning to `/write-plan` to formalize the approach into a phased implementation plan.
 

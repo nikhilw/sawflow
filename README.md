@@ -31,7 +31,8 @@ the agent prove it?"
 ## Highlights
 
 - **Redundant full-suite runs retired.** A four-rung test ladder, scoped per gate, instead of the same suite six or seven times per feature.
-- **A rule change is a table, not a paragraph.** Every case the rule can meet, today's outcome beside each proposal's; the rows that differ are the change, and they become the plan's test cases.
+- **Every change is a table, not a paragraph.** Every case the change can meet, today's outcome beside each proposal's; the rows that differ are the change, and they become the plan's test cases. A refactor's table shows what stays the same.
+- **An event model of the change, if you want one.** Turn on `event_model.enabled` and brainstorm draws what the system will record, show or automate differently as a Mermaid diagram, each new, changed and removed element marked.
 - **One set of review lenses, from first idea to finished code.** Impact, removal, logic, behaviour, business sense, proof and coherence, one question each, on the approaches, the plan and the built code.
 - **A review that owns the code.** `/3p-review` loops to zero findings at every severity, minors included.
 - **No mock on the value path.** A path with neither a test across the real seam nor evidenced manual proof cannot pass review.
@@ -305,14 +306,17 @@ see is written into the decision document and checked at every later gate, and e
 filled-in brief to another model, because the reader who never heard the reasoning is the one who
 spots what makes no business sense.
 
-**8 · A rule change is a table, not a paragraph.**
+**8 · Every change is a table, not a paragraph.**
 Some changes move *when* something happens: a trigger, a filter, a default, a threshold. Prose
 describes the cases someone thought of, and the case nobody thought of is the one that ships. So
 `/brainstorm` enumerates the cases from the state the rule reads, puts today's outcome
 beside each approach's, and labels every row that differs as the fix or as collateral nobody asked
 for. Two proposals that sound equally targeted turn out to move three rows and nine, and the
 differing rows become the plan's test cases. A change that adds a capability gets a table too: each
-situation, what the user does, what they see and what happens.
+situation, what the user does, what they see and what happens. And a change meant to change
+nothing, a refactor or a rename, gets one with every decided outcome equal to today's, so what
+stays the same is decided rather than assumed. With `event_model.enabled` on, a change to what the
+system records, shows or automates is also drawn as an event model, and each row names its slice.
 
 ```mermaid
 flowchart LR

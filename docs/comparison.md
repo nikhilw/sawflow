@@ -5,7 +5,8 @@ Most agent workflows stop at "does the code match the spec?". This one practises
 before it counts as done. Does what shipped match what you meant, and can the agent prove it? Here
 is how that lands next to the best-known alternatives.
 
-*Compared from each project's public documentation as of September 2026. Tools move fast; if a
+*Compared from each project's public documentation as of September 2026; the event-model row and
+the scenario-table row as of December 2026. Tools move fast; if a
 cell is out of date, open an issue and it gets fixed.*
 
 ## What you only get here
@@ -21,8 +22,12 @@ cell is out of date, open an issue and it gets fixed.*
 - **Seven review lenses, one question at a time, from first idea to finished code.** Impact,
   removal, logic, behaviour, business sense, proof and coherence, each run on its own, on the
   approaches, the plan and the built code.
-- **A rule change is a table, not a paragraph.** Every case the rule can meet, today's outcome beside
-  each proposal's, with every changed row marked as the fix or as collateral nobody asked for.
+- **Every change is a table, not a paragraph.** Every case the change can meet, today's outcome
+  beside each proposal's, with every changed row marked as the fix or as collateral nobody asked
+  for. A refactor gets one too, every row unchanged, so what stays the same is decided as well.
+- **The change drawn as an event model, if you turn it on.** A Mermaid diagram of what the system
+  will record, show or automate differently, each new, changed and removed element marked, with a
+  table of them that the plan builds and verify ticks off.
 - **Nothing finishes smaller than it started.** Every removal names what replaces it and the test
   that proves its job is still done.
 
@@ -41,7 +46,8 @@ cell is out of date, open an issue and it gets fixed.*
 | Review by another vendor's model | ✅ runs the configured reviewers, or a ready-made brief | – | – | – | – | ✅ built in | – | – |
 | Separate single-question review passes, idea to code | ✅ | – | – | ◐ personas | ◐ two-stage | ◐ role reviews | ◐ multi-agent | – |
 | Business-sense review, owner's own decisions included | ✅ | – | – | ◐ PM persona | – | ✅ CEO review | – | – |
-| Rule changes tabled case by case, today against proposed | ✅ | ◐ scenarios | ◐ EARS criteria | – | – | – | – | – |
+| Every change tabled case by case, today against proposed | ✅ | ◐ scenarios | ◐ EARS criteria | – | – | – | – | – |
+| Change drawn as an event model, new, changed and removed marked | ✅ opt-in | – | ◐ sequence diagrams | – | – | – | – | – |
 | Every removal audited, replacement named | ✅ | – | – | – | – | – | – | – |
 | Scoped test runs, full suite only where it counts | ✅ | – | – | – | – | – | – | – |
 | Test-first enforced | ✅ | ◐ via constitution | – | – | ✅ | ◐ | – | – |

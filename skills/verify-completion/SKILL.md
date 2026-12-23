@@ -237,7 +237,7 @@ capability, as the decision document's Amendments leave it (a row an amendment s
 against the amendment, and a row one added is checked too), find what the code now does in that
 case, and compare. A row or slice the plan's Decision Source lists as *Carried by another plan* is
 reported as pending with that plan, not as drift, here and in the event model below. Rows whose decided outcome is today's (all of them, for a change meant to change
-nothing) are checked by the test the plan named for each appearing in the fresh run's results, passing. A
+nothing) are checked by the test the plan named for each: it exists, is not skipped, and is in the suite the fresh run ran and passed. No extra run is needed for this. A
 row labelled *collateral* is the one to check hardest: it was a behaviour change nobody asked for,
 the user accepted it explicitly, and it is the likeliest thing in the whole document to have been
 built as though it had never been decided. A row whose built behaviour does not match its decided
@@ -439,7 +439,7 @@ replacement never landed, and deletions no removal table named. Or "Nothing."]
 - **Scenario table:** [N] rows checked against the built behaviour, [N] matched; each mismatch is a
   row above. [Or: no decision document exists. A decision document with no table is reported here as missing, once; it blocks nothing.]
 - **Event model:** [N] delta rows checked against the build, [N] matched; each mismatch is a row
-  above; the project's model file [updated / not updated / none kept]. [Only when the decision
+  above; the project's model file [updated / not updated / deferred to the plan that builds the last of the delta / none kept]; rows carried by another plan [pending with that plan, named]. [Only when the decision
   document carries an event model; otherwise, "not an event-model change" included, leave this line
   out.]
 - **What the User Sees:** [N] expectation sentences checked against the built behaviour, [N] held;

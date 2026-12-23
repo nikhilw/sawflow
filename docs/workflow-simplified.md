@@ -32,7 +32,7 @@ flowchart TD
 
 | Step | Skill | What happens | What it leaves behind |
 |---|---|---|---|
-| 1. Brainstorm | `/brainstorm` | Pins down your business intent: the problem, what the user should end up seeing, and why. Looks at what the code already does, asks you what only you can decide, then proposes a few approaches against that intent, and challenges the obvious one. You choose. No code. | A decision document in `docs/discussions/`: your intent, what you chose, what you rejected and what the user will see. The baseline verify audits against |
+| 1. Brainstorm | `/brainstorm` | Pins down your business intent: the problem, what the user should end up seeing, and why. Looks at what the code already does, asks you what only you can decide, then proposes a few approaches against that intent, and challenges the obvious one. You choose. No code. | A decision document in `docs/discussions/`: your intent, what you chose, what you rejected, what the user will see, and a table of what changes and what does not; with the event model on, a diagram of the change too. The baseline verify audits against |
 | 2. Plan | `/write-plan` | Asks you what nobody has decided yet. Turns the decision into phases with exact files, names and test commands, and maps every decision to the phase that carries it. Reviews its own plan. You approve it. | A plan in `docs/plans/new/`, moved to `docs/plans/` on approval |
 | 3. Build | `/build-phase` | One phase at a time: write a failing test, make it pass, self-review, next phase. Full test suite at the end. | Code and tests |
 | 4. Review | `/3p-review` | A reviewer that treats the code as someone else's, now its own. Finds problems, fixes them, re-checks, until nothing is left. | Reviewed code |

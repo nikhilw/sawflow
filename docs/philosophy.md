@@ -176,7 +176,7 @@ findings, it is designed again from the requirement rather than patched once mor
 ### 10. Brainstorm Decides; the Plan Makes It Concrete
 
 Brainstorm is where you decide what gets built and how: the business decisions first, then the
-exact behaviour (what each user action does, what the user sees), then the approach, library choice
+exact behaviour (what each user action does, what the user sees, and what stays the same), then the approach, library choice
 included. The plan turns those decisions into code-level form: method names, file layout, exact
 request bodies. A plan never settles a business or behaviour question alone; a difference goes back
 to you, because a decision made while writing the implementation is one nobody chose.

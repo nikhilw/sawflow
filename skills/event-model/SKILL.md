@@ -147,7 +147,8 @@ One row per element the change touches. This is the change, stated completely.
 ```
 slice            element            kind      change     today                 decided
 Add item         AddItem            command   CHANGED    sku                   sku, qty
-Add item         ItemAdded          event     CHANGED    sku                   sku, qty
+Add item         ItemAdded          event     CHANGED    sku, any line count   sku, qty, under 20
+                                                                               lines
 Add item         CartLimitReached   event     NEW        (none)                on AddItem at 20 lines
 Clear cart       CartEmptied        event     NEW        (none)                on ClearCart
 Clear cart       CartCleared        event     REMOVED    emitted on clear      (gone; CartEmptied
