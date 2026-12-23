@@ -2,7 +2,7 @@
 
 skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. This page
 lists the warnings that stand today and what contains each: twelve skills carry **W011: third-party
-content exposure**, two carry **W013**, one carries **W007**, and four carry **E004**. All are Snyk's, and all are
+content exposure**, two carry **W013**, one carries **W007**, and four carry **E004**, which Snyk rates critical. All are Snyk's, and all are
 the cost of what the skill does or, for E004, a reading this page answers.
 
 ## Why W011 fires
@@ -135,7 +135,8 @@ skills, each medium, with 0.10 confidence:
 ## E004: rulings Snyk read as steering
 
 Snyk's E004 flags instructions it reads as steering the agent away from what the user expects. It
-names four skills, at 0.30 confidence, and calls each a legitimate workflow:
+names four skills, each rated **critical** with 0.30 confidence in its December 21, 2026 audit, and calls
+each a legitimate workflow:
 
 - **`agentic-workflow`** told the agent to check whether Cursor's CLI ran grok and route the build
   there. That check now lives only in `drive-grok`, the one skill that drives both, set once with
