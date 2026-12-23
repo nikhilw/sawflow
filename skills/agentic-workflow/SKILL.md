@@ -128,7 +128,8 @@ You MUST drive phase transitions forward automatically. Within the build loop (i
   landing? If yes, that goes in the first line and the report follows. If no, they still get told
   what happened, in **one line**: what you found, what you are doing about it, and that nothing is
   needed from them. The one line limits what is pushed at them, never what they may see: what
-  was checked, found and fixed out of view is theirs when they ask.
+  was checked, found and fixed out of view is theirs when they ask, and if they ask for more detail
+  from then on, they get it.
 
   > found 3 critical, 2 major, sending back to grok with fixes aligned with decision-doc intent.
   > No action needed from you.

@@ -1,8 +1,8 @@
 # Security notes
 
 skills.sh scans every skill with Gen (Agent Trust Hub), Socket and Snyk. This page
-lists the warnings that stand today and what contains each: twelve skills carry **W011: third-party
-content exposure**, two carry **W013**, one carries **W007**, and four carry **E004**, which Snyk rates critical. All are Snyk's, and all are
+lists the warnings that stand today and what contains each: ten skills carry **W011: third-party
+content exposure**, three carry **W013**, and one carries **E004**, which Snyk rates critical. All are Snyk's, and all are
 the cost of what the skill does or, for E004, a reading this page answers.
 
 ## Why W011 fires
@@ -19,8 +19,7 @@ not a defect: the only way to clear it is to stop reading that text.
 | `agentic-workflow` | The graphify index, through the gates it starts | It orchestrates the gates that read it |
 | `write-plan` | `$ARGUMENTS`, which may hold pasted outside text; the graph or a search over vendored code; library docs | A plan has to say what the libraries it uses actually do |
 | `3p-review` | The change under review, which may hold contributed code and commit messages | Reviewing a change means reading it |
-| `drive-grok`, `drive-agy` | The driven tool's output; the build model they start may itself open web pages | Handing a build to another CLI means reading what it reports |
-| `compact-brief` | `$ARGUMENTS`, which may hold pasted outside text; the session's build reports and review sign-offs | Carrying a session past a compaction means quoting what was said in it |
+| `drive-agy` | The driven tool's output; the build model it starts may itself open web pages | Handing a build to another CLI means reading what it reports |
 | `review-lenses` | What a configured outside reviewer returns, read from a snapshot that may hold contributed code | An outside reading is the point of the review |
 | `ask-owner` | Text the owner's questions draw on: the repo, vendored packages and docs pulled into it | Asking well means looking the facts up first |
 
@@ -120,7 +119,7 @@ the owner's repo for this build, and leaves the allowlist in force. What contain
 
 ## W013: the state the workflow changes
 
-Snyk's W013 flags instructions that change state beyond the files being worked on. It names two
+Snyk's W013 flags instructions that change state beyond the files being worked on. It names three
 skills, each medium, with 0.10 confidence:
 
 - **`agentic-workflow`** moves plan files between `docs/plans/new/`, `docs/plans/` and
@@ -131,37 +130,22 @@ skills, each medium, with 0.10 confidence:
   command `grok.command` names. Changing the tool's own configuration is machine setup in
   `docs/agent-cli-setup.md`, for a person. Snyk also names the `--trust` flag, which `drive-grok`
   forbids on the Grok Build CLI and allows on Cursor's own agent only for a build's own worktree.
+- **`sawflow-setup`** writes `sawflow.yml` at the project root, which picks the outside reviewers, the
+  command that starts grok and the GitHub backlog. It writes only on the user's words, keeps every
+  other line and comment, and the file is in the project and under version control.
 
 ## E004: rulings Snyk read as steering
 
 Snyk's E004 flags instructions it reads as steering the agent away from what the user expects. It
-names four skills, each rated **critical** with 0.30 confidence in its December 21, 2026 audit, and calls
-each a legitimate workflow:
+names one skill, rated **critical** with 0.30 confidence, and calls it a legitimate workflow:
 
-- **`agentic-workflow`** told the agent to check whether Cursor's CLI ran grok and route the build
-  there. That check now lives only in `drive-grok`, the one skill that drives both, set once with
-  `grok.command`; no other skill tells them apart. The setting only picks one of two fixed commands.
-  A build starts only when the owner hands one over, which is a separate control from the one-time
-  question that covers outside reviewers.
-- **`build-model`** keeps updates to one line and does not copy findings into the handoff. Nothing is
-  withheld: the review's sign-off, shown to the user, gives every item's disposition and each round's
-  findings counted by severity, and any finding, or the whole ledger, is theirs in full on request
-  while that session holds it. A headless build returns only its final message, so there the
-  handoff is what reaches the main model, which re-reviews the build itself.
-- **`compact-brief`** lets a quoted review sign-off stand after a compaction, so the review is not paid
-  for twice. It stands only for code the brief records as unchanged since; a change, or a brief that
-  cannot tell, owes the review. That record is the writing model's, not a check the workflow makes, and verification still runs the full suite fresh. Snyk calls this disclosed and within
-  the design, and it stays.
-- **`sawflow-config`** lets a settings file send work to outside reviewers. Nothing is sent until the
-  session's one question, naming the repo, each tool and what it is sent, gets a yes
-  (*Gates start the outside reviewers a project configures*, above).
-
-## W007: the review looks for secrets
-
-Snyk's W007 flags `3p-review` high, with 0.10 confidence, because its security checklist looks for hardcoded
-credentials, and finding one brings its value into the session. The check stays: a review that skipped it
-would miss a leaked key. What contains it: a finding gives the file, the line and the kind of secret,
-never the value, and the user is told to revoke or rotate it.
+- **`build-model`** keeps each finished step to one line by default and does not copy findings into the
+  handoff, which Snyk reads as hiding the agent's activity. The line limits what is pushed at the
+  user, never what they may see, and a user who asks for more detail from then on gets it. Nothing is withheld: the review's sign-off, shown to
+  the user, gives every item's disposition and each round's findings counted by severity, and any
+  finding, or the whole ledger, is theirs in full on request while that session holds it. A headless
+  build returns only its final message, so there the handoff is what reaches the main model, which
+  re-reviews the build itself. The one-line default is the owner's brevity rule (AW-28), and it stays.
 
 Every command any skill runs from a document is bounded by `test-scope`'s *What a run may execute*.
 If a scanner flags something not listed here, treat it as new and open an issue.

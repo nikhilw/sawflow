@@ -100,13 +100,16 @@ If an item is wrong or impossible as written, say so explicitly with the reason 
 - **Surface plan problems, don't paper over them.** This is the Standing Instruction above, and "If you halt" is the procedure. Anything still unresolved when you hand off goes in the handoff's Concerns.
 - **The review loop is a loop.** One clean pass is required; any fix triggers a fresh review. A `/3p-review` ask under RL-7 stops it until the user answers, and then it carries on.
 - **You pay for both mandatory full-suite runs, and you cannot net them out.** In this session you are the builder *and* the reviewer, so both of `/test-scope`'s "always" rows land on you: the one at Phase Completion and the one where `/3p-review` re-derives the builder's claims. They will often run minutes apart against an identical tree and that is not waste. The second exists precisely because the first was reported by the model being checked, which in this session is you. Scope the runs in between; never fold these two into one.
-- **A finished step is one line, not a report** (AW-28), for brevity. Brevity hides nothing: what is behind a line is the user's in full whenever they ask while this session holds it, every halt and run is in one of the reports below, and every finding is counted in the sign-off and shown in full on request. This session emits up to five things in full:
-  `/build-phase`'s build completion report, a Build Halt Report if you halt, a `/3p-review` ask under
-  RL-7 if one comes, its sign-off, and the handoff summary. Each is *said, not saved* (AW-29). If
-  this build will outlast a session, also keep `WORKING-MEMORY.md` at the project root, out of
-  commits: where the build stands, the owner's rulings verbatim, the next step. Read it first after
-  a compaction. Phases built, review rounds run and
-  suites gone green get one line each: what you found, and that nothing is needed from the user.
-  Short updates keep this session's real asks easy to see: a halt, an RL-7 ask, and the pause at step 4.
+- **Volume follows need** (AW-28). When the user must act, the ask opens the report. When they need
+  not, a finished step (a phase built, a review round run, a suite gone green) gets one line by
+  default: what you found, and that nothing is needed from them. The line limits what is pushed at
+  them, never what they may see: any step is theirs in full when they ask while this session holds
+  it, and if they ask for more detail from then on, they get it. This session always emits five
+  things in full: `/build-phase`'s build completion report, a Build Halt Report if you halt, a
+  `/3p-review` ask under RL-7 if one comes, its sign-off, and the handoff summary. Each is *said, not
+  saved* (AW-29). If this build will outlast a session, also keep `WORKING-MEMORY.md` at the project
+  root, out of commits: where the build stands, the owner's rulings verbatim, the next step. Read it
+  first after a compaction. Short updates keep this session's real asks easy to see: a halt, an RL-7
+  ask, and the pause at step 4.
 - **Never skip the handoff.** Building and reviewing without emitting the summary leaves the main model blind to what changed and what to watch.
 - **Stop means stop.** After the handoff, your job is done. Do not continue into verification or the next plan.
